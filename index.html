@@ -2,31 +2,238 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15803D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>OcuDerma AI</title>
 <style>
-:root{--ink:#172b2b;--muted:#718181;--teal:#0f9b8e;--teal2:#e8f7f4;--line:#e5eeee;--bg:#f7fbfa;--white:#fff;--warn:#fff7e6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input{font:inherit}.app{max-width:520px;margin:auto;min-height:100dvh;background:#fff;position:relative;padding-bottom:86px}
-header{height:68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}
-.brand{display:flex;align-items:center;gap:10px}.logo{height:40px;width:40px;border-radius:14px;background:var(--teal2);display:grid;place-items:center;color:var(--teal);font-size:22px}.brand b{font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:1px}
-.lang{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 11px;color:var(--ink);font-size:12px}
-main{padding:20px 18px}.welcome{background:linear-gradient(135deg,#e9f8f5,#f7fcfb);border:1px solid #d9f0eb;border-radius:22px;padding:20px;margin-bottom:20px}
-.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.3px}.welcome h1{font-size:25px;line-height:1.18;margin:9px 0 8px;letter-spacing:-.8px}.welcome p{margin:0;color:#617675;font-size:13px;line-height:1.55}.welcome .pill{display:inline-flex;margin-top:15px;background:white;border:1px solid #d7eee8;padding:7px 10px;border-radius:30px;font-size:11px;color:#26796f}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
-.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scan-card{border:1px solid var(--line);border-radius:18px;padding:15px;background:#fff;min-height:158px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;transition:.15s}.scan-card:active{transform:scale(.98)}.scan-icon{width:43px;height:43px;border-radius:14px;background:var(--teal2);display:grid;place-items:center;font-size:23px;margin-bottom:12px}.scan-card b{font-size:15px}.scan-card small{font-size:11px;color:var(--muted);line-height:1.4;margin-top:5px}.scan-card .go{margin-top:auto;color:var(--teal);font-size:12px;font-weight:700;padding-top:12px}
-.info{margin-top:18px;border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;gap:11px}.info-icon{font-size:20px}.info b{font-size:12px}.info p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
-.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--teal);padding:0;margin:2px 0 16px;font-weight:700;cursor:pointer}.view h1{font-size:23px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px}
-.upload{border:1.5px dashed #9bcfc6;background:#f7fcfb;border-radius:18px;padding:22px 16px;text-align:center}.upload .big{font-size:34px}.upload b{display:block;margin:7px 0 4px;font-size:14px}.upload p{font-size:11px;color:var(--muted);margin:0 0 13px}.primary{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:13px;cursor:pointer}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:11px 14px;font-size:12px;cursor:pointer}
-.preview{display:none;margin-top:14px}.preview img{width:100%;max-height:280px;object-fit:contain;background:#f4f7f7;border-radius:14px}.preview .secondary{margin-top:10px}
-.notice{background:var(--warn);border:1px solid #f1dfb7;border-radius:14px;padding:12px;margin-top:15px;font-size:11px;line-height:1.5;color:#775b20}
-.result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px}.result h3{font-size:14px;margin:0 0 7px}.result p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
-.feature-list{display:grid;gap:10px}.feature{border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;gap:12px}.feature .ico{font-size:21px}.feature b{font-size:13px}.feature p{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
-footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:70px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:6;backdrop-filter:blur(12px)}
-.nav{border:0;background:none;color:#8a9998;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:60px;cursor:pointer}.nav strong{font-size:20px;font-weight:500}.nav.active{color:var(--teal);font-weight:800}
+:root{
+  --ink:#0f172a;
+  --muted:#475569;
+  --green:#15803D;
+  --green-dark:#14532D;
+  --green-light:#DCFCE7;
+  --line:#BBF7D0;
+  --bg:#F0FDF4;
+  --white:#ffffff;
+  --warn:#fff7e6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+.app{
+  width:100%;
+  min-height:100dvh;
+  background:var(--bg);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+header{
+  height:68px;
+  padding:0 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--green);
+  color:var(--white);
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 10px rgba(21,128,61,0.28);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  height:40px;
+  width:40px;
+  border-radius:14px;
+  background:var(--white);
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-size:22px;
+  font-weight:900;
+}
+.brand b{font-size:18px;letter-spacing:-.3px;color:var(--white)}
+.brand small{display:block;color:#DCFCE7;font-size:10px;letter-spacing:1.4px;margin-top:1px}
+.lang{
+  border:1px solid rgba(255,255,255,0.45);
+  background:rgba(255,255,255,0.18);
+  border-radius:20px;
+  padding:7px 12px;
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+main{
+  flex:1;
+  width:100%;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+}
+.view{display:none;flex:1}
+.view.active{display:flex;flex-direction:column;justify-content:space-between}
+.welcome{
+  background:linear-gradient(135deg,#DCFCE7,#FFFFFF);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:14px;
+}
+.eyebrow{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1.3px}
+.welcome h1{font-size:24px;line-height:1.22;margin:8px 0;letter-spacing:-.5px;color:var(--green-dark)}
+.welcome p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.welcome .pill{
+  display:inline-flex;
+  margin-top:14px;
+  background:var(--green);
+  color:var(--white);
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:11.5px;
+  font-weight:600;
+}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:10px 0 12px}
+.section-title h2{font-size:16.5px;margin:0;color:var(--green-dark)}
+.section-title span{font-size:12px;color:var(--muted)}
+.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.scan-card{
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  background:var(--white);
+  min-height:168px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  cursor:pointer;
+  transition:.15s;
+  box-shadow:0 4px 12px rgba(21,128,61,0.06);
+}
+.scan-card:active{transform:scale(.98);background:var(--green-light)}
+.scan-icon{
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:var(--green-light);
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  margin-bottom:12px;
+}
+.scan-card b{font-size:15.5px;color:var(--green-dark)}
+.scan-card small{font-size:12px;color:var(--muted);line-height:1.45;margin-top:5px}
+.scan-card .go{margin-top:auto;color:var(--green);font-size:12.5px;font-weight:700;padding-top:14px}
+.info{
+  margin-top:16px;
+  background:var(--white);
+  border:1.5px solid var(--line);
+  border-radius:17px;
+  padding:15px;
+  display:flex;
+  gap:11px;
+}
+.info-icon{font-size:21px}
+.info b{font-size:13px;color:var(--green-dark)}
+.info p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.back{border:0;background:none;color:var(--green);padding:0;margin:2px 0 14px;font-weight:700;font-size:14px;cursor:pointer;align-self:flex-start}
+.view h1{font-size:23px;margin:0 0 7px;color:var(--green-dark)}
+.sub{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+.upload{
+  border:2px dashed var(--green);
+  background:var(--white);
+  border-radius:18px;
+  padding:24px 16px;
+  text-align:center;
+}
+.upload .big{font-size:36px}
+.upload b{display:block;margin:8px 0 4px;font-size:15px;color:var(--green-dark)}
+.upload p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.primary{
+  width:100%;
+  border:0;
+  background:var(--green);
+  color:var(--white);
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:700;
+  font-size:14.5px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(21,128,61,0.28);
+}
+.primary:active{background:var(--green-dark)}
+.secondary{
+  width:100%;
+  border:1.5px solid var(--green);
+  background:var(--white);
+  color:var(--green);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+.preview{display:none;margin-top:14px;background:var(--white);padding:12px;border-radius:16px;border:1px solid var(--line)}
+.preview img{width:100%;max-height:280px;object-fit:contain;background:#f4f7f7;border-radius:12px}
+.preview .secondary{margin-top:10px}
+.notice{background:var(--warn);border:1px solid #f1dfb7;border-radius:14px;padding:13px;margin-top:14px;font-size:12px;line-height:1.5;color:#775b20}
+.result{display:none;margin-top:14px;background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:15px}
+.result h3{font-size:15px;margin:0 0 7px;color:var(--green-dark)}
+.result p{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0}
+.feature-list{display:grid;gap:12px;flex:1}
+.feature{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.feature .ico{font-size:23px}
+.feature b{font-size:14px;color:var(--green-dark)}
+.feature p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:calc(68px + env(safe-area-inset-bottom));
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:var(--green);
+  border-top:1px solid var(--green-dark);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:10;
+  box-shadow:0 -3px 10px rgba(21,128,61,0.22);
+}
+.nav{
+  border:0;
+  background:none;
+  color:rgba(255,255,255,0.72);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  font-size:11px;
+  min-width:64px;
+  padding:6px 10px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.nav strong{font-size:20px;font-weight:600;line-height:1}
+.nav.active{
+  color:var(--white);
+  background:rgba(255,255,255,0.18);
+  font-weight:800;
+}
 .hidden{display:none!important}
-@media(min-width:600px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:25px;overflow:hidden;min-height:calc(100dvh - 36px)}footer{bottom:18px;border-radius:0 0 25px 25px}}
 </style>
 </head>
 <body>
@@ -37,51 +244,59 @@ footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520
 </header>
 <main>
 <section id="home" class="view active">
-  <div class="welcome">
-    <div class="eyebrow" data-en="AI-ASSISTED HEALTH INFORMATION" data-hi="AI आधारित स्वास्थ्य जानकारी">AI-ASSISTED HEALTH INFORMATION</div>
-    <h1 data-en="Care for your skin.<br>Look after your eyes." data-hi="त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।">Care for your skin.<br>Look after your eyes.</h1>
-    <p data-en="Explore educational guidance for skin and eye wellness in one simple place." data-hi="त्वचा और आंखों की देखभाल से जुड़ी सामान्य जानकारी एक ही जगह पाएँ।">Explore educational guidance for skin and eye wellness in one simple place.</p>
-    <span class="pill">✦ <span data-en="Bilingual experience" data-hi="हिंदी और अंग्रेज़ी">Bilingual experience</span></span>
-  </div>
-  <div class="section-title"><h2 data-en="Choose a scan" data-hi="जांच का प्रकार चुनें">Choose a scan</h2><span data-en="Start with a photo" data-hi="फोटो से शुरुआत करें">Start with a photo</span></div>
-  <div class="scan-grid">
-    <button class="scan-card" onclick="openScan('skin')"><div class="scan-icon">🧴</div><b data-en="Skin Analysis" data-hi="त्वचा विश्लेषण">Skin Analysis</b><small data-en="General skin wellness information" data-hi="त्वचा की सामान्य देखभाल की जानकारी">General skin wellness information</small><span class="go" data-en="Open scanner →" data-hi="स्कैनर खोलें →">Open scanner →</span></button>
-    <button class="scan-card" onclick="openScan('eye')"><div class="scan-icon">👁️</div><b data-en="Eye Wellness" data-hi="आंखों की देखभाल">Eye Wellness</b><small data-en="Learn about eye health and screening" data-hi="आंखों के स्वास्थ्य और जांच की जानकारी">Learn about eye health and screening</small><span class="go" data-en="Open scanner →" data-hi="स्कैनर खोलें →">Open scanner →</span></button>
+  <div>
+    <div class="welcome">
+      <div class="eyebrow" data-en="AI-ASSISTED HEALTH INFORMATION" data-hi="AI आधारित स्वास्थ्य जानकारी">AI-ASSISTED HEALTH INFORMATION</div>
+      <h1 data-en="Care for your skin.<br>Look after your eyes." data-hi="त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।">Care for your skin.<br>Look after your eyes.</h1>
+      <p data-en="Explore educational guidance for skin and eye wellness in one simple place." data-hi="त्वचा और आंखों की देखभाल से जुड़ी सामान्य जानकारी एक ही जगह पाएँ।">Explore educational guidance for skin and eye wellness in one simple place.</p>
+      <span class="pill">✦ <span data-en="Bilingual experience" data-hi="हिंदी और अंग्रेज़ी">Bilingual experience</span></span>
+    </div>
+    <div class="section-title"><h2 data-en="Choose a scan" data-hi="जांच का प्रकार चुनें">Choose a scan</h2><span data-en="Start with a photo" data-hi="फोटो से शुरुआत करें">Start with a photo</span></div>
+    <div class="scan-grid">
+      <button class="scan-card" onclick="openScan('skin')"><div class="scan-icon">🧴</div><b data-en="Skin Analysis" data-hi="त्वचा विश्लेषण">Skin Analysis</b><small data-en="General skin wellness information" data-hi="त्वचा की सामान्य देखभाल की जानकारी">General skin wellness information</small><span class="go" data-en="Open scanner →" data-hi="स्कैनर खोलें →">Open scanner →</span></button>
+      <button class="scan-card" onclick="openScan('eye')"><div class="scan-icon">👁️</div><b data-en="Eye Wellness" data-hi="आंखों की देखभाल">Eye Wellness</b><small data-en="Learn about eye health and screening" data-hi="आंखों के स्वास्थ्य और जांच की जानकारी">Learn about eye health and screening</small><span class="go" data-en="Open scanner →" data-hi="स्कैनर खोलें →">Open scanner →</span></button>
+    </div>
   </div>
   <div class="info"><div class="info-icon">🛡️</div><div><b data-en="Your health comes first" data-hi="आपका स्वास्थ्य सबसे पहले">Your health comes first</b><p data-en="This starter app provides educational information only. It does not diagnose, rule out, or treat any disease." data-hi="यह शुरुआती ऐप केवल शैक्षणिक जानकारी देता है। यह किसी बीमारी की पुष्टि, उसे खारिज या उसका इलाज नहीं करता।">This starter app provides educational information only. It does not diagnose, rule out, or treat any disease.</p></div></div>
 </section>
 
 <section id="scan" class="view">
-  <button class="back" onclick="showView('home')">← <span data-en="Back" data-hi="वापस">Back</span></button>
-  <div class="eyebrow">OCUDERMA AI</div>
-  <h1 id="scanTitle">Skin Analysis</h1>
-  <p class="sub" id="scanSub">Upload a clear photo to view general educational guidance.</p>
-  <div class="upload">
-    <div class="big" id="scanEmoji">🧴</div>
-    <b data-en="Add a photo" data-hi="फोटो जोड़ें">Add a photo</b>
-    <p data-en="Choose an image from your device. Avoid including personal details." data-hi="अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।">Choose an image from your device. Avoid including personal details.</p>
-    <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
-    <button class="primary" onclick="document.getElementById('photoInput').click()" data-en="Choose photo" data-hi="फोटो चुनें">Choose photo</button>
+  <div>
+    <button class="back" onclick="showView('home')">← <span data-en="Back" data-hi="वापस">Back</span></button>
+    <div class="eyebrow">OCUDERMA AI</div>
+    <h1 id="scanTitle">Skin Analysis</h1>
+    <p class="sub" id="scanSub">Upload a clear photo to view general educational guidance.</p>
+    <div class="upload">
+      <div class="big" id="scanEmoji">🧴</div>
+      <b data-en="Add a photo" data-hi="फोटो जोड़ें">Add a photo</b>
+      <p data-en="Choose an image from your device. Avoid including personal details." data-hi="अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।">Choose an image from your device. Avoid including personal details.</p>
+      <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+      <button class="primary" onclick="document.getElementById('photoInput').click()" data-en="Choose photo" data-hi="फोटो चुनें">Choose photo</button>
+    </div>
+    <div class="preview" id="preview"><img id="previewImg" alt="Selected photo preview"><button class="secondary" onclick="clearPhoto()" data-en="Remove photo" data-hi="फोटो हटाएँ">Remove photo</button></div>
+    <div class="result" id="result"><h3 data-en="Photo selected" data-hi="फोटो चुनी गई">Photo selected</h3><p data-en="Your image is only previewed on this device. AI analysis is not connected yet. A secure, clinically validated service must be integrated before showing any analysis." data-hi="आपकी फोटो अभी केवल इसी डिवाइस पर दिखाई जा रही है। AI विश्लेषण अभी जुड़ा नहीं है। कोई विश्लेषण दिखाने से पहले सुरक्षित और चिकित्सकीय रूप से सत्यापित सेवा जोड़ना जरूरी है।">Your image is only previewed on this device. AI analysis is not connected yet. A secure, clinically validated service must be integrated before showing any analysis.</p></div>
   </div>
-  <div class="preview" id="preview"><img id="previewImg" alt="Selected photo preview"><button class="secondary" onclick="clearPhoto()" data-en="Remove photo" data-hi="फोटो हटाएँ">Remove photo</button></div>
   <div class="notice" id="scanNotice">⚠️ <span data-en="A regular eye photo cannot assess the retina. Retinal conditions require appropriate retinal imaging and a qualified eye-care professional. Seek urgent care for sudden vision loss, severe eye pain, or eye injury." data-hi="सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। रेटिना संबंधी जांच के लिए विशेष इमेजिंग और नेत्र विशेषज्ञ की जरूरत होती है। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत चिकित्सा सहायता लें।">A regular eye photo cannot assess the retina. Retinal conditions require appropriate retinal imaging and a qualified eye-care professional. Seek urgent care for sudden vision loss, severe eye pain, or eye injury.</span></div>
-  <div class="result" id="result"><h3 data-en="Photo selected" data-hi="फोटो चुनी गई">Photo selected</h3><p data-en="Your image is only previewed on this device. AI analysis is not connected yet. A secure, clinically validated service must be integrated before showing any analysis." data-hi="आपकी फोटो अभी केवल इसी डिवाइस पर दिखाई जा रही है। AI विश्लेषण अभी जुड़ा नहीं है। कोई विश्लेषण दिखाने से पहले सुरक्षित और चिकित्सकीय रूप से सत्यापित सेवा जोड़ना जरूरी है।">Your image is only previewed on this device. AI analysis is not connected yet. A secure, clinically validated service must be integrated before showing any analysis.</p></div>
 </section>
 
 <section id="care" class="view">
-  <div class="eyebrow">WELLNESS LIBRARY</div><h1 data-en="Care & guidance" data-hi="देखभाल और सुझाव">Care & guidance</h1>
-  <p class="sub" data-en="Simple general habits. Personal concerns should be discussed with a qualified clinician." data-hi="कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।">Simple general habits. Personal concerns should be discussed with a qualified clinician.</p>
-  <div class="feature-list">
-    <div class="feature"><div class="ico">🧴</div><div><b data-en="Skin care basics" data-hi="त्वचा की सामान्य देखभाल">Skin care basics</b><p data-en="Use gentle cleansing, avoid products that irritate your skin, and use sun protection suitable for you." data-hi="हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।">Use gentle cleansing, avoid products that irritate your skin, and use sun protection suitable for you.</p></div></div>
-    <div class="feature"><div class="ico">👁️</div><div><b data-en="Eye care basics" data-hi="आंखों की सामान्य देखभाल">Eye care basics</b><p data-en="Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks." data-hi="स्क्रीन से बीच-बीच में विराम लें, आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।">Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks.</p></div></div>
-    <div class="feature"><div class="ico">🩺</div><div><b data-en="When to seek help" data-hi="डॉक्टर से कब मिलें">When to seek help</b><p data-en="Get professional advice for persistent, worsening, painful, or changing symptoms." data-hi="लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर डॉक्टर से सलाह लें।">Get professional advice for persistent, worsening, painful, or changing symptoms.</p></div></div>
+  <div>
+    <div class="eyebrow">WELLNESS LIBRARY</div><h1 data-en="Care & guidance" data-hi="देखभाल और सुझाव">Care & guidance</h1>
+    <p class="sub" data-en="Simple general habits. Personal concerns should be discussed with a qualified clinician." data-hi="कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।">Simple general habits. Personal concerns should be discussed with a qualified clinician.</p>
+    <div class="feature-list">
+      <div class="feature"><div class="ico">🧴</div><div><b data-en="Skin care basics" data-hi="त्वचा की सामान्य देखभाल">Skin care basics</b><p data-en="Use gentle cleansing, avoid products that irritate your skin, and use sun protection suitable for you." data-hi="हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।">Use gentle cleansing, avoid products that irritate your skin, and use sun protection suitable for you.</p></div></div>
+      <div class="feature"><div class="ico">👁️</div><div><b data-en="Eye care basics" data-hi="आंखों की सामान्य देखभाल">Eye care basics</b><p data-en="Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks." data-hi="स्क्रीन से बीच-बीच में विराम लें, आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।">Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks.</p></div></div>
+      <div class="feature"><div class="ico">🩺</div><div><b data-en="When to seek help" data-hi="डॉक्टर से कब मिलें">When to seek help</b><p data-en="Get professional advice for persistent, worsening, painful, or changing symptoms." data-hi="लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर डॉक्टर से सलाह लें।">Get professional advice for persistent, worsening, painful, or changing symptoms.</p></div></div>
+    </div>
   </div>
 </section>
 
 <section id="history" class="view">
-  <div class="eyebrow">YOUR DEVICE</div><h1 data-en="Activity" data-hi="गतिविधि">Activity</h1>
-  <p class="sub" data-en="No scan history is saved in this starter version. Your selected photo is not uploaded." data-hi="इस शुरुआती संस्करण में स्कैन हिस्ट्री सेव नहीं होती। आपकी चुनी हुई फोटो अपलोड नहीं की जाती।">No scan history is saved in this starter version. Your selected photo is not uploaded.</p>
-  <div class="info"><div class="info-icon">🔒</div><div><b data-en="Privacy by design" data-hi="गोपनीयता का ध्यान">Privacy by design</b><p data-en="Photo preview stays in this page. Close or refresh the page to clear it." data-hi="फोटो का प्रीव्यू इसी पेज पर रहता है। पेज बंद या रीफ्रेश करने पर हट जाएगा।">Photo preview stays in this page. Close or refresh the page to clear it.</p></div></div>
+  <div>
+    <div class="eyebrow">YOUR DEVICE</div><h1 data-en="Activity" data-hi="गतिविधि">Activity</h1>
+    <p class="sub" data-en="No scan history is saved in this starter version. Your selected photo is not uploaded." data-hi="इस शुरुआती संस्करण में स्कैन हिस्ट्री सेव नहीं होती। आपकी चुनी हुई फोटो अपलोड नहीं की जाती।">No scan history is saved in this starter version. Your selected photo is not uploaded.</p>
+    <div class="info"><div class="info-icon">🔒</div><div><b data-en="Privacy by design" data-hi="गोपनीयता का ध्यान">Privacy by design</b><p data-en="Photo preview stays in this page. Close or refresh the page to clear it." data-hi="फोटो का प्रीव्यू इसी पेज पर रहता है। पेज बंद या रीफ्रेश करने पर हट जाएगा।">Photo preview stays in this page. Close or refresh the page to clear it.</p></div></div>
+  </div>
 </section>
 </main>
 <footer>
@@ -98,38 +313,38 @@ const translations={
   eye:{en:['Eye Wellness','Choose an eye photo for preview and general eye-health information.','👁️'],hi:['आंखों की देखभाल','प्रीव्यू और आंखों के सामान्य स्वास्थ्य की जानकारी के लिए फोटो चुनें।','👁️']}
 };
 function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));
 }
 function openScan(type){
- currentType=type;let t=translations[type][currentLang];
- document.getElementById('scanTitle').textContent=t[0];
- document.getElementById('scanSub').textContent=t[1];
- document.getElementById('scanEmoji').textContent=t[2];
- document.getElementById('scanNotice').style.display=type==='eye'?'block':'none';
- clearPhoto();showView('scan');
+  currentType=type;let t=translations[type][currentLang];
+  document.getElementById('scanTitle').textContent=t[0];
+  document.getElementById('scanSub').textContent=t[1];
+  document.getElementById('scanEmoji').textContent=t[2];
+  document.getElementById('scanNotice').style.display=type==='eye'?'block':'none';
+  clearPhoto();showView('scan');
 }
 function clearPhoto(){
- document.getElementById('photoInput').value='';
- document.getElementById('preview').style.display='none';
- document.getElementById('result').style.display='none';
- if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
+  document.getElementById('photoInput').value='';
+  document.getElementById('preview').style.display='none';
+  document.getElementById('result').style.display='none';
+  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}
 }
 document.getElementById('photoInput').addEventListener('change',e=>{
- const f=e.target.files&&e.target.files[0];if(!f)return;
- if(!f.type.startsWith('image/'))return;
- if(photoUrl)URL.revokeObjectURL(photoUrl);
- photoUrl=URL.createObjectURL(f);
- document.getElementById('previewImg').src=photoUrl;
- document.getElementById('preview').style.display='block';
- document.getElementById('result').style.display='block';
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!f.type.startsWith('image/'))return;
+  if(photoUrl)URL.revokeObjectURL(photoUrl);
+  photoUrl=URL.createObjectURL(f);
+  document.getElementById('previewImg').src=photoUrl;
+  document.getElementById('preview').style.display='block';
+  document.getElementById('result').style.display='block';
 });
 document.getElementById('langBtn').addEventListener('click',()=>{
- currentLang=currentLang==='en'?'hi':'en';
- document.documentElement.lang=currentLang;
- document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[currentLang];});
- document.getElementById('langBtn').textContent=currentLang==='en'?'हिंदी | EN':'EN | हिंदी';
- if(document.getElementById('scan').classList.contains('active'))openScan(currentType);
+  currentLang=currentLang==='en'?'hi':'en';
+  document.documentElement.lang=currentLang;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[currentLang];});
+  document.getElementById('langBtn').textContent=currentLang==='en'?'हिंदी | EN':'EN | हिंदी';
+  if(document.getElementById('scan').classList.contains('active'))openScan(currentType);
 });
 </script>
 </body>
