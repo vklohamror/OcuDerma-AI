@@ -2,18 +2,20 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0D9488" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#15803D" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>OcuDerma AI - नेत्र एवं त्वचा स्वास्थ्य साथी</title>
   <style>
     :root {
-      --primary: #0D9488;
-      --primary-dark: #0F766E;
-      --bg: #F0FDFA;
+      --primary: #15803D;        /* पक्का हरा रंग */
+      --primary-dark: #14532D;   /* गहरा हरा */
+      --primary-light: #DCFCE7;  /* हल्का हरा हाइलाइट */
+      --bg: #F0FDF4;
       --card: #FFFFFF;
-      --text: #1E293B;
-      --muted: #64748B;
-      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #BBF7D0;
       --low-bg: #DCFCE7;
       --low-text: #166534;
       --med-bg: #FEF9C3;
@@ -30,89 +32,113 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* Header */
+    /* Header - पक्का हरा */
     header {
       background-color: var(--primary);
       color: white;
-      padding: 16px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+      width: 100%;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.3);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       background: white;
       color: var(--primary);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      font-size: 18px;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
     }
 
     .brand h1 {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.3px;
     }
 
     .brand span {
-      font-size: 11px;
-      opacity: 0.9;
+      font-size: 12px;
+      opacity: 0.95;
       display: block;
     }
 
     .settings-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       color: white;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 20px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    /* Main Container */
+    /* Main Container - पूरी स्क्रीन भरने के लिए */
     main {
       flex: 1;
-      padding: 16px;
-      max-width: 520px;
       width: 100%;
-      margin: 0 auto;
+      max-width: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #inputSection, #resultSection {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    #resultSection {
+      display: none;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
     }
 
     .card {
       background: var(--card);
       border-radius: 16px;
       padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(13, 148, 136, 0.12);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.06);
+      border: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       margin-bottom: 12px;
       color: var(--primary-dark);
@@ -129,10 +155,10 @@
     }
 
     .cat-btn {
-      border: 2px solid var(--border);
+      border: 2px solid #E2E8F0;
       background: #F8FAFC;
       border-radius: 14px;
-      padding: 16px 10px;
+      padding: 18px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s;
@@ -140,51 +166,52 @@
 
     .cat-btn.active {
       border-color: var(--primary);
-      background: #CCFBF1;
+      background: var(--primary-light);
       color: var(--primary-dark);
     }
 
     .cat-btn .emoji {
-      font-size: 32px;
+      font-size: 34px;
       display: block;
       margin-bottom: 6px;
     }
 
     .cat-btn strong {
       display: block;
-      font-size: 15px;
+      font-size: 15.5px;
     }
 
     .cat-btn small {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
     /* Photo Tips */
     .tips-box {
-      background: #E0F2FE;
-      color: #0369A1;
-      padding: 10px 12px;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 11px 13px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 13px;
       margin-bottom: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* Upload Buttons */
     .upload-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     .btn-outline {
       background: white;
-      border: 1.5px solid var(--primary);
+      border: 2px solid var(--primary);
       color: var(--primary);
-      padding: 12px;
+      padding: 13px 10px;
       border-radius: 12px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       display: flex;
@@ -201,8 +228,8 @@
     }
 
     .preview-container img {
-      max-width: 100%;
-      max-height: 240px;
+      width: 100%;
+      max-height: 250px;
       border-radius: 12px;
       border: 2px solid var(--primary);
       object-fit: cover;
@@ -212,13 +239,13 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.75);
       color: white;
       border: none;
       border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      font-size: 14px;
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
       cursor: pointer;
     }
 
@@ -231,11 +258,11 @@
     }
 
     .chip {
-      padding: 7px 13px;
+      padding: 8px 13px;
       border-radius: 20px;
-      border: 1px solid var(--border);
+      border: 1px solid #CBD5E1;
       background: #F8FAFC;
-      font-size: 13px;
+      font-size: 13.5px;
       cursor: pointer;
       user-select: none;
     }
@@ -244,12 +271,13 @@
       background: var(--primary);
       color: white;
       border-color: var(--primary);
+      font-weight: 600;
     }
 
     input[type="text"], input[type="password"] {
       width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border: 1.5px solid #CBD5E1;
       border-radius: 10px;
       font-size: 14px;
       outline: none;
@@ -259,19 +287,24 @@
       border-color: var(--primary);
     }
 
-    /* Analyze Button */
+    /* Analyze Button - पक्का हरा और पूरा चौड़ा */
     .btn-primary {
       width: 100%;
       background: var(--primary);
       color: white;
       border: none;
-      padding: 15px;
+      padding: 17px;
       border-radius: 14px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.35);
       transition: background 0.2s;
+      margin-top: auto;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
     }
 
     .btn-primary:disabled {
@@ -284,17 +317,18 @@
     .loader {
       display: none;
       text-align: center;
-      padding: 24px 10px;
+      padding: 40px 16px;
+      margin: auto 0;
     }
 
     .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid #CCFBF1;
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--primary-light);
       border-top: 4px solid var(--primary);
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
     }
 
     @keyframes spin {
@@ -302,17 +336,12 @@
     }
 
     /* Result Section */
-    #resultSection {
-      display: none;
-    }
-
     .urgency-badge {
       display: inline-block;
       padding: 5px 12px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 10px;
     }
 
     .urgency-low { background: var(--low-bg); color: var(--low-text); }
@@ -322,18 +351,18 @@
     .result-list {
       padding-left: 18px;
       margin: 8px 0 14px;
-      line-height: 1.55;
-      font-size: 14px;
+      line-height: 1.6;
+      font-size: 14.5px;
     }
 
     .disclaimer-box {
       background: #FFF1F2;
       border-left: 4px solid #E11D48;
-      padding: 10px 12px;
-      font-size: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
       color: #881337;
       border-radius: 6px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     /* Modal for API Key */
@@ -362,10 +391,10 @@
     }
 
     .modal-content p {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
       margin-bottom: 12px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .modal-actions {
@@ -376,10 +405,12 @@
     }
 
     footer {
+      background-color: var(--primary-dark);
+      color: #DCFCE7;
       text-align: center;
-      padding: 14px;
+      padding: 12px;
       font-size: 12px;
-      color: var(--muted);
+      width: 100%;
     }
   </style>
 </head>
@@ -399,56 +430,58 @@
   <main>
     <!-- Input Form Section -->
     <div id="inputSection">
-      <!-- Step 1: Category -->
-      <div class="card">
-        <div class="section-title">1. जांच का प्रकार चुनें</div>
-        <div class="category-grid">
-          <div class="cat-btn active" id="catEye" onclick="selectCategory('Eye')">
-            <span class="emoji">👁️</span>
-            <strong>नेत्र जांच (Eye)</strong>
-            <small>लाली, सूजन, पलक या पुतली</small>
+      <div class="cards-stack">
+        <!-- Step 1: Category -->
+        <div class="card">
+          <div class="section-title">1. जांच का प्रकार चुनें</div>
+          <div class="category-grid">
+            <div class="cat-btn active" id="catEye" onclick="selectCategory('Eye')">
+              <span class="emoji">👁️</span>
+              <strong>नेत्र जांच (Eye)</strong>
+              <small>लाली, सूजन, पलक या पुतली</small>
+            </div>
+            <div class="cat-btn" id="catSkin" onclick="selectCategory('Skin')">
+              <span class="emoji">🖐️</span>
+              <strong>त्वचा जांच (Skin)</strong>
+              <small>दाद, खुजली, रैशेज या दाने</small>
+            </div>
           </div>
-          <div class="cat-btn" id="catSkin" onclick="selectCategory('Skin')">
-            <span class="emoji">🖐️</span>
-            <strong>त्वचा जांच (Skin)</strong>
-            <small>दाद, खुजली, रैशेज या दाने</small>
+        </div>
+
+        <!-- Step 2: Image Upload -->
+        <div class="card">
+          <div class="section-title">2. साफ फोटो लें या चुनें</div>
+          <div class="tips-box" id="photoTip">
+            💡 <strong>सुझाव:</strong> अच्छी रोशनी में बिना सीधे फ्लैश के आंख के प्रभावित हिस्से की साफ और नजदीकी फोटो लें।
+          </div>
+
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImage(event)" />
+          <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImage(event)" />
+
+          <div class="upload-actions">
+            <button class="btn-outline" onclick="document.getElementById('cameraInput').click()">📷 कैमरा खोलें</button>
+            <button class="btn-outline" onclick="document.getElementById('galleryInput').click()">🖼️ गैलरी से चुनें</button>
+          </div>
+
+          <div class="preview-container" id="previewBox">
+            <img id="imagePreview" src="" alt="Preview" />
+            <button class="remove-img" onclick="clearImage()">✕</button>
           </div>
         </div>
-      </div>
 
-      <!-- Step 2: Image Upload -->
-      <div class="card">
-        <div class="section-title">2. साफ फोटो लें या चुनें</div>
-        <div class="tips-box" id="photoTip">
-          💡 <strong>सुझाव:</strong> अच्छी रोशनी में बिना सीधे फ्लैश के आंख के प्रभावित हिस्से की साफ और नजदीकी फोटो लें।
+        <!-- Step 3: Symptoms -->
+        <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="section-title">3. लक्षण चुनें (वैकल्पिक)</div>
+          <div class="chips-wrap" id="symptomChips">
+            <span class="chip" onclick="toggleChip(this)">खुजली हो रही है</span>
+            <span class="chip" onclick="toggleChip(this)">लाली / जलन</span>
+            <span class="chip" onclick="toggleChip(this)">दर्द या सूजन</span>
+            <span class="chip" onclick="toggleChip(this)">पानी या मवाद आना</span>
+            <span class="chip" onclick="toggleChip(this)">धुंधला दिखना</span>
+            <span class="chip" onclick="toggleChip(this)">3 दिन से ज्यादा पुराना</span>
+          </div>
+          <input type="text" id="extraNote" placeholder="उदाहरण: कल से हल्की चुभन और लाली है..." />
         </div>
-
-        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImage(event)" />
-        <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImage(event)" />
-
-        <div class="upload-actions">
-          <button class="btn-outline" onclick="document.getElementById('cameraInput').click()">📷 कैमरा खोलें</button>
-          <button class="btn-outline" onclick="document.getElementById('galleryInput').click()">🖼️ गैलरी से चुनें</button>
-        </div>
-
-        <div class="preview-container" id="previewBox">
-          <img id="imagePreview" src="" alt="Preview" />
-          <button class="remove-img" onclick="clearImage()">✕</button>
-        </div>
-      </div>
-
-      <!-- Step 3: Symptoms -->
-      <div class="card">
-        <div class="section-title">3. लक्षण चुनें (वैकल्पिक)</div>
-        <div class="chips-wrap" id="symptomChips">
-          <span class="chip" onclick="toggleChip(this)">खुजली हो रही है</span>
-          <span class="chip" onclick="toggleChip(this)">लाली / जलन</span>
-          <span class="chip" onclick="toggleChip(this)">दर्द या सूजन</span>
-          <span class="chip" onclick="toggleChip(this)">पानी या मवाद आना</span>
-          <span class="chip" onclick="toggleChip(this)">धुंधला दिखना</span>
-          <span class="chip" onclick="toggleChip(this)">3 दिन से ज्यादा पुराना</span>
-        </div>
-        <input type="text" id="extraNote" placeholder="उदाहरण: कल से हल्की चुभन और लाली है..." />
       </div>
 
       <button class="btn-primary" id="analyzeBtn" onclick="analyzeImage()">🔍 AI से जांच शुरू करें</button>
@@ -463,7 +496,7 @@
 
     <!-- Result Card -->
     <div id="resultSection">
-      <div class="card">
+      <div class="card" style="flex:1;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div class="section-title" style="margin:0;">📋 AI स्वास्थ्य रिपोर्ट</div>
           <span id="urgencyBadge" class="urgency-badge urgency-low">सामान्य</span>
@@ -474,13 +507,13 @@
         <h3 id="resConditions" style="color:var(--primary-dark); margin:4px 0 12px; font-size:17px;"></h3>
 
         <p style="font-size:13px; color:var(--muted);">विश्लेषण (Explanation):</p>
-        <p id="resExplanation" style="font-size:14.5px; line-height:1.5; margin:4px 0 14px;"></p>
+        <p id="resExplanation" style="font-size:14.5px; line-height:1.55; margin:4px 0 14px;"></p>
 
         <p style="font-size:13px; color:var(--muted);">प्राथमिक सावधानियां (Precautions):</p>
         <ul class="result-list" id="resPrecautions"></ul>
 
         <p style="font-size:13px; color:var(--muted);">डॉक्टर से कब मिलें:</p>
-        <p id="resDoctor" style="font-size:14px; font-weight:600; color:#0F172A; margin-top:4px;"></p>
+        <p id="resDoctor" style="font-size:14.5px; font-weight:600; color:#0F172A; margin-top:4px;"></p>
 
         <div class="disclaimer-box" id="resDisclaimer"></div>
       </div>
@@ -501,7 +534,7 @@
       <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
       <div class="modal-actions">
         <button class="btn-outline" style="padding:8px 14px;" onclick="closeApiModal()">रद्द करें</button>
-        <button class="btn-primary" style="width:auto; padding:8px 18px;" onclick="saveApiKey()">सेव करें</button>
+        <button class="btn-primary" style="width:auto; padding:8px 18px; margin:0;" onclick="saveApiKey()">सेव करें</button>
       </div>
     </div>
   </div>
@@ -511,7 +544,6 @@
     let base64Image = '';
     let imageMimeType = 'image/jpeg';
 
-    // Category Selection
     function selectCategory(cat) {
       selectedCategory = cat;
       document.getElementById('catEye').classList.toggle('active', cat === 'Eye');
@@ -525,7 +557,6 @@
       }
     }
 
-    // Handle Image Selection & Compression
     function handleImage(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -534,7 +565,6 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // Resize image to max 800px for fast API upload
           const canvas = document.createElement('canvas');
           const maxDim = 800;
           let width = img.width;
@@ -575,7 +605,6 @@
       el.classList.toggle('selected');
     }
 
-    // API Key Management
     function openApiModal() {
       document.getElementById('apiKeyInput').value = localStorage.getItem('ocuderma_gemini_key') || '';
       document.getElementById('apiModal').style.display = 'flex';
@@ -594,7 +623,6 @@
       }
     }
 
-    // Analyze Image via Gemini API
     async function analyzeImage() {
       const apiKey = localStorage.getItem('ocuderma_gemini_key');
       if (!apiKey) {
@@ -615,7 +643,6 @@
       document.getElementById('inputSection').style.display = 'none';
       document.getElementById('loaderBox').style.display = 'block';
 
-      // Push history state for mobile back-button handling
       history.pushState({ view: 'result' }, '');
 
       const prompt = `You are OcuDerma AI, a helpful medical screening assistant specialized in analyzing eye and skin images for preliminary educational insights.
@@ -667,7 +694,7 @@ Do not prescribe specific antibiotics, steroids, or prescription drugs.`;
 
     function renderResult(res) {
       document.getElementById('loaderBox').style.display = 'none';
-      document.getElementById('resultSection').style.display = 'block';
+      document.getElementById('resultSection').style.display = 'flex';
 
       const badge = document.getElementById('urgencyBadge');
       const level = (res.urgency_level || 'Low').toLowerCase();
@@ -701,12 +728,11 @@ Do not prescribe specific antibiotics, steroids, or prescription drugs.`;
     function resetApp() {
       document.getElementById('loaderBox').style.display = 'none';
       document.getElementById('resultSection').style.display = 'none';
-      document.getElementById('inputSection').style.display = 'block';
+      document.getElementById('inputSection').style.display = 'flex';
     }
 
-    // Handle Mobile Back Button smoothly
     window.addEventListener('popstate', function() {
-      if (document.getElementById('resultSection').style.display === 'block' ||
+      if (document.getElementById('resultSection').style.display === 'flex' ||
           document.getElementById('loaderBox').style.display === 'block') {
         resetApp();
       }
