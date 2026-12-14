@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15803D">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>OcuDerma AI - Eye & Skin Health</title>
+<title>OcuDerma AI - Global Eye & Skin Diagnostic Lab</title>
 <style>
 :root{
   --ink:#0f172a;
@@ -20,7 +20,7 @@
   --warn-bg:#FFFBEB;
   --warn-border:#FDE68A;
   --warn-text:#92400E;
-  --shadow:0 6px 18px rgba(21,128,61,0.08);
+  --shadow:0 4px 16px rgba(21,128,61,0.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 html,body{
@@ -31,20 +31,20 @@ html,body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
   overflow-x:hidden;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 .app{
   width:100%;
   min-height:100dvh;
   background:var(--bg);
   display:flex;
   flex-direction:column;
-  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
 }
 
 /* Header */
 header{
   height:66px;
-  padding:0 16px;
+  padding:0 14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -52,48 +52,57 @@ header{
   color:var(--white);
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:30;
   box-shadow:0 4px 14px rgba(20,83,45,0.25);
 }
-.brand{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px}
 .logo{
-  height:40px;
-  width:40px;
-  border-radius:13px;
+  height:38px;
+  width:38px;
+  border-radius:12px;
   background:var(--white);
   display:grid;
   place-items:center;
   color:var(--green);
-  font-size:22px;
+  font-size:21px;
   font-weight:900;
   box-shadow:0 2px 6px rgba(0,0,0,0.15);
 }
-.brand b{font-size:18px;letter-spacing:-0.3px;display:block}
-.brand small{display:block;color:#BBF7D0;font-size:10px;letter-spacing:1.2px;font-weight:600}
-.header-actions{display:flex;align-items:center;gap:8px}
-.pill-btn{
-  border:1px solid rgba(255,255,255,0.38);
+.brand b{font-size:17px;letter-spacing:-0.3px;display:block}
+.brand small{display:block;color:#BBF7D0;font-size:9.5px;letter-spacing:1.1px;font-weight:700}
+
+.header-tools{display:flex;align-items:center;gap:6px}
+.lang-select{
   background:rgba(255,255,255,0.18);
-  border-radius:20px;
-  padding:6px 11px;
+  border:1px solid rgba(255,255,255,0.4);
   color:var(--white);
+  border-radius:18px;
+  padding:6px 8px;
+  font-size:11.5px;
+  font-weight:700;
+  outline:none;
+  max-width:118px;
+}
+.lang-select option{color:#0f172a;background:#fff}
+.icon-pill{
+  border:1px solid rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.18);
+  color:var(--white);
+  border-radius:18px;
+  padding:6px 10px;
   font-size:11.5px;
   font-weight:700;
   cursor:pointer;
 }
-.pill-btn:active{background:rgba(255,255,255,0.3)}
 
-/* Main Container */
+/* Main Content */
 main{
   flex:1;
   width:100%;
-  padding:15px;
-  display:flex;
-  flex-direction:column;
+  padding:14px;
 }
-.view{display:none;flex:1}
-.view.active{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.stack{display:flex;flex-direction:column;gap:14px}
+.view{display:none;flex-direction:column;gap:14px}
+.view.active{display:flex}
 
 /* Hero Card */
 .hero{
@@ -108,31 +117,44 @@ main{
 .hero::after{
   content:"✚";
   position:absolute;
-  right:-10px;
-  bottom:-25px;
+  right:-12px;
+  bottom:-26px;
   font-size:125px;
   color:rgba(255,255,255,0.08);
   pointer-events:none;
 }
 .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#BBF7D0}
-.hero h1{font-size:22px;line-height:1.25;margin:7px 0;font-weight:800}
+.hero h1{font-size:22px;line-height:1.25;margin:6px 0 8px;font-weight:800}
 .hero p{font-size:13px;line-height:1.5;color:#DCFCE7;margin-bottom:14px}
-.hero-badges{display:flex;flex-wrap:wrap;gap:8px}
-.hero-badge{
-  background:rgba(255,255,255,0.18);
-  border:1px solid rgba(255,255,255,0.3);
-  padding:5px 11px;
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero-btn{
+  background:var(--white);
+  color:var(--green-dark);
+  border:0;
+  padding:9px 14px;
   border-radius:20px;
-  font-size:11px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+.hero-btn-outline{
+  background:rgba(255,255,255,0.18);
+  color:var(--white);
+  border:1px solid rgba(255,255,255,0.4);
+  padding:9px 14px;
+  border-radius:20px;
+  font-size:12px;
   font-weight:700;
+  cursor:pointer;
 }
 
-/* Section Title */
+/* Section Headers */
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .sec-head h2{font-size:16px;font-weight:800;color:var(--green-dark)}
 .sec-head span{font-size:11.5px;color:var(--muted);font-weight:600}
 
-/* Scan Cards Grid */
+/* Scan Cards */
 .scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .scan-card{
   border:1.5px solid var(--line);
@@ -146,7 +168,7 @@ main{
   cursor:pointer;
   transition:0.15s;
   box-shadow:var(--shadow);
-  min-height:168px;
+  min-height:165px;
 }
 .scan-card:active{transform:scale(0.97);background:var(--green-light)}
 .scan-icon{
@@ -161,15 +183,9 @@ main{
 }
 .scan-card b{font-size:15.5px;color:var(--green-dark);margin-bottom:4px}
 .scan-card small{font-size:11.5px;color:var(--muted);line-height:1.4}
-.scan-card .go{
-  margin-top:auto;
-  padding-top:12px;
-  color:var(--green);
-  font-size:12px;
-  font-weight:800;
-}
+.scan-card .go{margin-top:auto;padding-top:12px;color:var(--green);font-size:12px;font-weight:800}
 
-/* Generic Card */
+/* Cards */
 .card{
   background:var(--white);
   border:1.5px solid var(--line);
@@ -177,28 +193,42 @@ main{
   padding:16px;
   box-shadow:var(--shadow);
 }
-.card-title{font-size:14.5px;font-weight:800;color:var(--green-dark);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card-title{font-size:14.5px;font-weight:800;color:var(--green-dark);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
 
-/* 3-Step Strip */
-.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.step-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:11px 6px}
-.step-box span{font-size:20px;display:block;margin-bottom:4px}
-.step-box b{font-size:11.5px;color:var(--green-dark);display:block}
-.step-box small{font-size:10px;color:var(--muted)}
+/* Lab Features Grid */
+.lab-features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab-feat-box{
+  background:#F8FAFC;
+  border:1px solid #E2E8F0;
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.lab-feat-box span{font-size:20px}
+.lab-feat-box b{font-size:12px;color:var(--green-dark);display:block}
+.lab-feat-box small{font-size:10.5px;color:var(--muted)}
 
-/* Common Conditions Tags */
+/* Steps */
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.step-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 4px}
+.step-box span{font-size:18px;display:block;margin-bottom:3px}
+.step-box b{font-size:10.5px;color:var(--green-dark);display:block}
+
+/* Tags */
 .tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
 .topic-tag{
   background:var(--green-light);
   color:var(--green-dark);
   border:1px solid #86EFAC;
-  padding:6px 11px;
+  padding:5px 10px;
   border-radius:20px;
-  font-size:11.5px;
+  font-size:11px;
   font-weight:700;
 }
 
-/* Info / Disclaimer Banner */
+/* Info Banner */
 .info-banner{
   background:var(--white);
   border:1.5px solid var(--line);
@@ -213,8 +243,8 @@ main{
 .info-banner b{font-size:13px;color:var(--green-dark);display:block;margin-bottom:2px}
 .info-banner p{font-size:11.5px;color:var(--muted);line-height:1.45}
 
-/* Scan Page Specifics */
-.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+/* Scanner Page */
+.top-bar{display:flex;align-items:center;justify-content:space-between}
 .back-btn{
   border:0;
   background:var(--green-light);
@@ -238,16 +268,28 @@ main{
 }
 .mode-btn.active{background:var(--green);color:var(--white);box-shadow:0 2px 8px rgba(21,128,61,0.25)}
 
+.patient-grid{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:10px}
+.text-input{
+  width:100%;
+  padding:11px 12px;
+  border:1.5px solid #CBD5E1;
+  border-radius:12px;
+  font-size:13px;
+  outline:none;
+  background:#fff;
+}
+.text-input:focus{border-color:var(--green)}
+
 .upload-zone{
   border:2px dashed var(--green);
   background:#F8FAFC;
   border-radius:16px;
-  padding:20px 14px;
+  padding:18px 14px;
   text-align:center;
 }
-.upload-zone .big{font-size:38px;margin-bottom:6px}
-.upload-zone b{font-size:15px;color:var(--green-dark);display:block;margin-bottom:4px}
-.upload-zone p{font-size:12px;color:var(--muted);margin-bottom:14px}
+.upload-zone .big{font-size:36px;margin-bottom:5px}
+.upload-zone b{font-size:14.5px;color:var(--green-dark);display:block;margin-bottom:4px}
+.upload-zone p{font-size:11.5px;color:var(--muted);margin-bottom:12px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .btn-primary{
@@ -273,18 +315,18 @@ main{
   background:var(--white);
   color:var(--green);
   border-radius:12px;
-  padding:12px;
-  font-size:13px;
+  padding:11px 10px;
+  font-size:12.5px;
   font-weight:700;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:5px;
 }
 
 .preview-box{display:none;margin-top:12px;position:relative}
-.preview-box img{width:100%;max-height:230px;object-fit:cover;border-radius:14px;border:2px solid var(--green)}
+.preview-box img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:2px solid var(--green)}
 .remove-btn{
   position:absolute;
   top:8px;
@@ -311,18 +353,6 @@ main{
   cursor:pointer;
 }
 .chip.selected{background:var(--green);color:#fff;border-color:var(--green)}
-.text-input{
-  width:100%;
-  padding:11px 13px;
-  border:1.5px solid #CBD5E1;
-  border-radius:12px;
-  font-size:13px;
-  outline:none;
-}
-.text-input:focus{border-color:var(--green)}
-
-.guide-list{list-style:none;display:grid;gap:7px;font-size:12px;color:var(--muted)}
-.guide-list li{display:flex;align-items:center;gap:7px}
 
 .notice-box{
   background:var(--warn-bg);
@@ -334,7 +364,7 @@ main{
   color:var(--warn-text);
 }
 
-/* Loader & Result */
+/* Loader */
 .loader-box{display:none;text-align:center;padding:36px 16px}
 .spinner{
   width:42px;
@@ -347,16 +377,84 @@ main{
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.result-card{display:none}
-.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:800}
+/* LABORATORY REPORT DESIGN */
+.lab-report{
+  display:none;
+  background:var(--white);
+  border:2px solid var(--green);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(21,128,61,0.14);
+}
+.lab-header{
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.lab-header b{font-size:15px;display:block}
+.lab-header small{font-size:10.5px;color:#BBF7D0;letter-spacing:0.8px}
+.lab-meta{
+  background:#F8FAFC;
+  padding:10px 16px;
+  border-bottom:1px solid #E2E8F0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.lab-meta strong{color:var(--ink)}
+.lab-body{padding:16px}
+.lab-sample-row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:#F0FDF4;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:12px;
+}
+.lab-sample-row img{
+  width:64px;
+  height:64px;
+  border-radius:10px;
+  object-fit:cover;
+  border:1.5px solid var(--green);
+}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-top:4px}
 .badge-low{background:#DCFCE7;color:#166534}
 .badge-med{background:#FEF9C3;color:#854D0E}
 .badge-high{background:#FEE2E2;color:#991B1B}
-.res-label{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:12px;letter-spacing:0.5px}
-.res-val{font-size:14px;line-height:1.55;color:var(--ink);margin-top:4px}
-.res-list{padding-left:18px;margin-top:5px;font-size:13.5px;line-height:1.6}
 
-/* Care Page */
+.lab-section{margin-top:12px;padding-top:10px;border-top:1px dashed #CBD5E1}
+.lab-section h4{font-size:11.5px;text-transform:uppercase;color:var(--green-dark);letter-spacing:0.5px;margin-bottom:4px}
+.lab-section p{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.lab-list{padding-left:18px;font-size:13px;line-height:1.6;color:var(--ink)}
+
+.lab-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-top:16px;
+}
+.action-chip{
+  border:1.5px solid var(--green);
+  background:var(--green-light);
+  color:var(--green-dark);
+  border-radius:12px;
+  padding:10px 6px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  text-align:center;
+}
+.action-chip:active{background:var(--green);color:#fff}
+
+/* Care & Activity Cards */
 .care-card{
   background:var(--white);
   border:1.5px solid var(--line);
@@ -386,18 +484,17 @@ main{
 .dd-dont{background:#FEE2E2;border:1px solid #FCA5A5;color:#7F1D1D}
 .dd-box b{display:block;font-size:13px;margin-bottom:5px}
 
-/* Activity Page */
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat-card{
   background:var(--white);
   border:1.5px solid var(--line);
-  border-radius:18px;
-  padding:15px;
+  border-radius:16px;
+  padding:12px 8px;
   text-align:center;
   box-shadow:var(--shadow);
 }
-.stat-card strong{font-size:24px;color:var(--green);display:block;font-weight:900}
-.stat-card span{font-size:12px;color:var(--muted);font-weight:600}
+.stat-card strong{font-size:20px;color:var(--green);display:block;font-weight:900}
+.stat-card span{font-size:10.5px;color:var(--muted);font-weight:700}
 
 .history-item{
   background:var(--white);
@@ -406,9 +503,10 @@ main{
   padding:14px;
   box-shadow:var(--shadow);
 }
-.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .history-top b{font-size:13.5px;color:var(--green-dark)}
-.history-top span{font-size:11px;color:var(--muted)}
+.history-top span{font-size:10.5px;color:var(--muted)}
+.history-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 
 /* Bottom Navigation */
 footer{
@@ -423,7 +521,7 @@ footer{
   display:flex;
   justify-content:space-around;
   align-items:center;
-  z-index:20;
+  z-index:30;
   box-shadow:0 -4px 14px rgba(20,83,45,0.22);
 }
 .nav{
@@ -453,7 +551,7 @@ footer{
   position:fixed;
   inset:0;
   background:rgba(15,23,42,0.62);
-  z-index:50;
+  z-index:60;
   align-items:center;
   justify-content:center;
   padding:16px;
@@ -468,6 +566,22 @@ footer{
 }
 .modal-box h3{color:var(--green-dark);margin-bottom:6px;font-size:17px}
 .modal-box p{font-size:12.5px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+
+/* Print / PDF Styling */
+@media print {
+  header, footer, .top-bar, .mode-switch, #scanFormArea, .lab-actions, .notice-box, #newScanBtn {
+    display: none !important;
+  }
+  body, .app, main {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .lab-report {
+    display: block !important;
+    border: 2px solid #15803D !important;
+    box-shadow: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -478,348 +592,518 @@ footer{
       <div class="logo">✚</div>
       <div>
         <b>OcuDerma AI</b>
-        <small>SKIN & EYE WELLNESS</small>
+        <small>GLOBAL DIAGNOSTIC LAB</small>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="pill-btn" onclick="openApiModal()">🔑 API</button>
-      <button class="pill-btn" id="langBtn" type="button">EN | हिंदी</button>
+    <div class="header-tools">
+      <button class="icon-pill" onclick="openApiModal()">🔑 API</button>
+      <select class="lang-select" id="globalLang" onchange="changeLanguage(this.value)" title="Select Language">
+        <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+        <option value="en">🌐 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+        <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+        <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+        <option value="mr">🇮🇳 मराठी (Marathi)</option>
+        <option value="gu">🇮🇳 ગુજરાતી (Gujarati)</option>
+        <option value="pa">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="ur">🇵🇰 اردو (Urdu)</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="zh">🇨🇳 中文 (Chinese)</option>
+        <option value="id">🇮🇩 Bahasa Indonesia</option>
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="sw">🇰🇪 Kiswahili</option>
+      </select>
     </div>
   </header>
 
   <main>
     <!-- 1. HOME VIEW -->
     <section id="home" class="view active">
-      <div class="stack">
-        <!-- Hero Banner -->
-        <div class="hero">
-          <div class="eyebrow" data-hi="AI आधारित स्वास्थ्य जानकारी" data-en="AI-ASSISTED HEALTH INFORMATION">AI आधारित स्वास्थ्य जानकारी</div>
-          <h1 data-hi="त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।" data-en="Care for your skin.<br>Look after your eyes.">त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।</h1>
-          <p data-hi="आंख और त्वचा की साफ फोटो से शुरुआती लक्षणों की समझ और सुरक्षित देखभाल के सुझाव एक ही जगह पाएं।" data-en="Explore preliminary insights and safe wellness guidance for skin and eye care in one place.">आंख और त्वचा की साफ फोटो से शुरुआती लक्षणों की समझ और सुरक्षित देखभाल के सुझाव एक ही जगह पाएं।</p>
-          <div class="hero-badges">
-            <span class="hero-badge">✦ <span data-hi="हिंदी और अंग्रेज़ी" data-en="Bilingual Experience">हिंदी और अंग्रेज़ी</span></span>
-            <span class="hero-badge">⚡ <span data-hi="स्मार्ट AI स्कैनर" data-en="Smart AI Scanner">स्मार्ट AI स्कैनर</span></span>
-          </div>
+      <div class="hero">
+        <div class="eyebrow" data-i18n="hero_tag">AI-ASSISTED DIAGNOSTIC SCREENING</div>
+        <h1 data-i18n="hero_title">नेत्र और त्वचा की लेब-स्तरीय AI जांच</h1>
+        <p data-i18n="hero_desc">आंख या त्वचा की साफ फोटो से दुनिया की किसी भी भाषा में लेबोरेटरी रिपोर्ट, PDF और प्राथमिक देखभाल सुझाव पाएं।</p>
+        <div class="hero-actions">
+          <button class="hero-btn" onclick="openScan('skin')" data-i18n="start_scan_btn">📷 जांच शुरू करें</button>
+          <button class="hero-btn-outline" onclick="shareApp()" data-i18n="share_app_btn">📤 ऐप शेयर करें</button>
         </div>
+      </div>
 
-        <!-- Two Main Scan Cards -->
-        <div>
-          <div class="sec-head">
-            <h2 data-hi="जांच का प्रकार चुनें" data-en="Choose a scan">जांच का प्रकार चुनें</h2>
-            <span data-hi="फोटो से शुरुआत करें" data-en="Start with a photo">फोटो से शुरुआत करें</span>
-          </div>
-          <div class="scan-grid">
-            <button class="scan-card" onclick="openScan('skin')">
-              <div class="scan-icon">🧴</div>
-              <b data-hi="त्वचा विश्लेषण" data-en="Skin Analysis">त्वचा विश्लेषण</b>
-              <small data-hi="दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी" data-en="Preliminary info on rashes, itching, or spots">दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी</small>
-              <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
-            </button>
-
-            <button class="scan-card" onclick="openScan('eye')">
-              <div class="scan-icon">👁️</div>
-              <b data-hi="आंखों की देखभाल" data-en="Eye Wellness">आंखों की देखभाल</b>
-              <small data-hi="आंखों की लाली, सूजन या जलन की शुरुआती जानकारी" data-en="Learn about eye redness, irritation, and screening">आंखों की लाली, सूजन या जलन की शुरुआती जानकारी</small>
-              <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
-            </button>
-          </div>
+      <div>
+        <div class="sec-head">
+          <h2 data-i18n="choose_scan">जांच का प्रकार चुनें</h2>
+          <span data-i18n="select_dept">विभाग चुनें</span>
         </div>
+        <div class="scan-grid">
+          <button class="scan-card" onclick="openScan('skin')">
+            <div class="scan-icon">🧴</div>
+            <b data-i18n="skin_title">त्वचा विश्लेषण (Skin)</b>
+            <small data-i18n="skin_sub">दाद, खुजली, रैशेज, एक्जिमा और दानों की लेब रिपोर्ट</small>
+            <span class="go" data-i18n="open_lab">लेब स्कैनर खोलें →</span>
+          </button>
 
-        <!-- 3-Step Workflow Card -->
-        <div class="card">
-          <div class="card-title">✨ <span data-hi="3 आसान चरणों में जांच" data-en="How It Works in 3 Steps">3 आसान चरणों में जांच</span></div>
-          <div class="steps-row">
-            <div class="step-box">
-              <span>📸</span>
-              <b data-hi="1. फोटो लें" data-en="1. Capture">1. फोटो लें</b>
-              <small data-hi="साफ रोशनी में" data-en="In clear light">साफ रोशनी में</small>
-            </div>
-            <div class="step-box">
-              <span>🩺</span>
-              <b data-hi="2. लक्षण चुनें" data-en="2. Symptoms">2. लक्षण चुनें</b>
-              <small data-hi="खुजली या लाली" data-en="Itch or redness">खुजली या लाली</small>
-            </div>
-            <div class="step-box">
-              <span>📋</span>
-              <b data-hi="3. AI रिपोर्ट" data-en="3. AI Report">3. AI रिपोर्ट</b>
-              <small data-hi="तुरंत सुझाव" data-en="Instant tips">तुरंत सुझाव</small>
+          <button class="scan-card" onclick="openScan('eye')">
+            <div class="scan-icon">👁️</div>
+            <b data-i18n="eye_title">नेत्र विश्लेषण (Eye)</b>
+            <small data-i18n="eye_sub">आंखों की लाली, सूजन, जलन और पलक की जांच</small>
+            <span class="go" data-i18n="open_lab">लेब स्कैनर खोलें →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Professional Lab Capabilities -->
+      <div class="card">
+        <div class="card-title">
+          <span>🏥 <span data-i18n="lab_features_title">प्रोफेशनल लेब सुविधाएं</span></span>
+        </div>
+        <div class="lab-features">
+          <div class="lab-feat-box">
+            <span>📄</span>
+            <div>
+              <b data-i18n="feat_pdf">PDF लेब रिपोर्ट</b>
+              <small data-i18n="feat_pdf_sub">प्रिंट और डाउनलोड</small>
             </div>
           </div>
-        </div>
-
-        <!-- Common Conditions Covered -->
-        <div class="card">
-          <div class="card-title">🔍 <span data-hi="सामान्य जांच श्रेणियां" data-en="Common Screening Areas">सामान्य जांच श्रेणियां</span></div>
-          <div class="tag-cloud">
-            <span class="topic-tag" data-hi="आंखों की लाली (Conjunctivitis)" data-en="Eye Redness">आंखों की लाली (Conjunctivitis)</span>
-            <span class="topic-tag" data-hi="पलक की सूजन (Stye)" data-en="Eyelid Swelling">पलक की सूजन (Stye)</span>
-            <span class="topic-tag" data-hi="फंगल / दाद (Ringworm)" data-en="Fungal Rash">फंगल / दाद (Ringworm)</span>
-            <span class="topic-tag" data-hi="एक्जिमा / रूखापन" data-en="Eczema / Dryness">एक्जिमा / रूखापन</span>
-            <span class="topic-tag" data-hi="मुंहासे / एलर्जी" data-en="Acne / Allergy">मुंहासे / एलर्जी</span>
+          <div class="lab-feat-box">
+            <span>🌍</span>
+            <div>
+              <b data-i18n="feat_lang">20+ विश्व भाषाएं</b>
+              <small data-i18n="feat_lang_sub">अपनी भाषा में रिपोर्ट</small>
+            </div>
+          </div>
+          <div class="lab-feat-box">
+            <span>📤</span>
+            <div>
+              <b data-i18n="feat_share">डॉक्टर शेयर</b>
+              <small data-i18n="feat_share_sub">WhatsApp / Share</small>
+            </div>
+          </div>
+          <div class="lab-feat-box">
+            <span>🗂️</span>
+            <div>
+              <b data-i18n="feat_rec">डिजिटल रिकॉर्ड</b>
+              <small data-i18n="feat_rec_sub">सुरक्षित रिपोर्ट हिस्ट्री</small>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Safety Banner -->
+      <!-- 4-Step Lab Process -->
+      <div class="card">
+        <div class="card-title">🔬 <span data-i18n="process_title">लेबोरेटरी जांच प्रक्रिया</span></div>
+        <div class="steps-row">
+          <div class="step-box"><span>👤</span><b data-i18n="st1">1. विवरण</b></div>
+          <div class="step-box"><span>📸</span><b data-i18n="st2">2. फोटो</b></div>
+          <div class="step-box"><span>🤖</span><b data-i18n="st3">3. AI जांच</b></div>
+          <div class="step-box"><span>📄</span><b data-i18n="st4">4. PDF रिपोर्ट</b></div>
+        </div>
+      </div>
+
       <div class="info-banner">
         <div class="ico">🛡️</div>
         <div>
-          <b data-hi="आपका स्वास्थ्य सबसे पहले" data-en="Your health comes first">आपका स्वास्थ्य सबसे पहले</b>
-          <p data-hi="यह ऐप केवल शैक्षणिक जानकारी देता है। यह किसी बीमारी की पुष्टि, उसे खारिज या उसका इलाज नहीं करता। सटीक इलाज के लिए डॉक्टर से मिलें।" data-en="This app provides educational information only. It does not diagnose or treat any disease. Consult a doctor for medical care.">यह ऐप केवल शैक्षणिक जानकारी देता है। यह किसी बीमारी की पुष्टि, उसे खारिज या उसका इलाज नहीं करता। सटीक इलाज के लिए डॉक्टर से मिलें।</p>
+          <b data-i18n="safety_title">मेडिकल सुरक्षा अस्वीकरण (Disclaimer)</b>
+          <p data-i18n="safety_desc">यह AI सिस्टम केवल शुरुआती शैक्षणिक स्क्रीनिंग रिपोर्ट तैयार करता है। यह किसी डॉक्टर का विकल्प नहीं है; सटीक इलाज के लिए विशेषज्ञ से मिलें।</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. SCAN VIEW -->
+    <!-- 2. SCAN & LAB REPORT VIEW -->
     <section id="scan" class="view">
-      <div class="stack">
-        <div class="top-bar">
-          <button class="back-btn" onclick="showView('home')">← <span data-hi="वापस" data-en="Back">वापस</span></button>
-          <span style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px">OCUDERMA AI SCANNER</span>
+      <div class="top-bar">
+        <button class="back-btn" onclick="showView('home')">← <span data-i18n="back_btn">वापस</span></button>
+        <span style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px">DIAGNOSTIC LAB</span>
+      </div>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="tabSkin" onclick="openScan('skin')">🧴 <span data-i18n="skin_tab">त्वचा जांच (Skin)</span></button>
+        <button class="mode-btn" id="tabEye" onclick="openScan('eye')">👁️ <span data-i18n="eye_tab">नेत्र जांच (Eye)</span></button>
+      </div>
+
+      <!-- Input Form -->
+      <div id="scanFormArea" style="display:flex;flex-direction:column;gap:12px">
+        <!-- Step 1: Patient Details -->
+        <div class="card">
+          <div class="card-title">👤 <span data-i18n="patient_sec">1. मरीज का विवरण (रिपोर्ट के लिए)</span></div>
+          <div class="patient-grid">
+            <input type="text" class="text-input" id="patientName" placeholder="नाम (उदाहरण: रमेश कुमार)">
+            <input type="text" class="text-input" id="patientAge" placeholder="उम्र (जैसे: 32)">
+          </div>
+          <p style="font-size:11px;color:var(--muted)" data-i18n="lang_note">* आपकी लेबोरेटरी रिपोर्ट ऊपर चुनी गई भाषा में तैयार होगी।</p>
         </div>
 
-        <!-- Mode Switcher -->
-        <div class="mode-switch">
-          <button class="mode-btn active" id="tabSkin" onclick="openScan('skin')">🧴 <span data-hi="त्वचा जांच" data-en="Skin Scan">त्वचा जांच</span></button>
-          <button class="mode-btn" id="tabEye" onclick="openScan('eye')">👁️ <span data-hi="नेत्र जांच" data-en="Eye Scan">नेत्र जांच</span></button>
-        </div>
+        <!-- Step 2: Sample Photo -->
+        <div class="card">
+          <div class="card-title"><span id="scanEmoji">🧴</span> <span id="scanTitle">2. प्रभावित हिस्से की फोटो लें</span></div>
+          <div class="upload-zone">
+            <div class="big" id="uploadBig">📸</div>
+            <b data-i18n="upload_head">साफ और नजदीकी फोटो अपलोड करें</b>
+            <p data-i18n="upload_sub">अच्छी रोशनी में बिना फ्लैश के स्पष्ट फोटो लें</p>
 
-        <!-- Input Form -->
-        <div id="scanFormArea" class="stack">
-          <div class="card">
-            <div class="card-title"><span id="scanEmoji">🧴</span> <span id="scanTitle">त्वचा विश्लेषण</span></div>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px" id="scanSub">सामान्य जानकारी के लिए साफ फोटो चुनें।</p>
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden onchange="handleFile(event)">
+            <input id="galleryInput" type="file" accept="image/*" hidden onchange="handleFile(event)">
 
-            <div class="upload-zone">
-              <div class="big" id="uploadBig">🧴</div>
-              <b data-hi="फोटो जोड़ें" data-en="Add a photo">फोटो जोड़ें</b>
-              <p data-hi="अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।" data-en="Choose an image from your device. Avoid personal details.">अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।</p>
-
-              <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden onchange="handleFile(event)">
-              <input id="galleryInput" type="file" accept="image/*" hidden onchange="handleFile(event)">
-
-              <div class="btn-row">
-                <button class="btn-outline" onclick="document.getElementById('cameraInput').click()">📷 <span data-hi="कैमरा" data-en="Camera">कैमरा</span></button>
-                <button class="btn-outline" onclick="document.getElementById('galleryInput').click()">🖼️ <span data-hi="गैलरी" data-en="Gallery">गैलरी</span></button>
-              </div>
+            <div class="btn-row">
+              <button class="btn-outline" onclick="document.getElementById('cameraInput').click()">📷 <span data-i18n="cam_btn">कैमरा खोलें</span></button>
+              <button class="btn-outline" onclick="document.getElementById('galleryInput').click()">🖼️ <span data-i18n="gal_btn">गैलरी से चुनें</span></button>
             </div>
+          </div>
 
-            <div class="preview-box" id="previewBox">
-              <img id="previewImg" alt="Selected preview">
-              <button class="remove-btn" onclick="clearPhoto()">✕</button>
+          <div class="preview-box" id="previewBox">
+            <img id="previewImg" alt="Sample preview">
+            <button class="remove-btn" onclick="clearPhoto()">✕</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Symptoms -->
+        <div class="card">
+          <div class="card-title">🩺 <span data-i18n="symp_sec">3. मुख्य लक्षण चुनें</span></div>
+          <div class="chips" id="symptomChips">
+            <span class="chip" onclick="toggleChip(this)">खुजली (Itching)</span>
+            <span class="chip" onclick="toggleChip(this)">लाली / जलन (Redness)</span>
+            <span class="chip" onclick="toggleChip(this)">दर्द / सूजन (Swelling)</span>
+            <span class="chip" onclick="toggleChip(this)">पानी / मवाद (Discharge)</span>
+            <span class="chip" onclick="toggleChip(this)">धुंधलापन (Blurred)</span>
+            <span class="chip" onclick="toggleChip(this)">3+ दिन पुराना</span>
+          </div>
+          <input type="text" class="text-input" id="extraNote" placeholder="अतिरिक्त लक्षण लिखें (उदाहरण: हल्की चुभन और सूखापन है)...">
+        </div>
+
+        <button class="btn-primary" onclick="runAiAnalysis()">🔬 <span data-i18n="analyze_btn">AI लेब रिपोर्ट तैयार करें</span></button>
+      </div>
+
+      <!-- Loader -->
+      <div class="card loader-box" id="loaderBox">
+        <div class="spinner"></div>
+        <b style="color:var(--green-dark);font-size:15.5px" data-i18n="loading_title">OcuDerma AI लेब रिपोर्ट तैयार हो रही है...</b>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px" data-i18n="loading_sub">कृपया कुछ सेकंड प्रतीक्षा करें</p>
+      </div>
+
+      <!-- PROFESSIONAL LABORATORY REPORT -->
+      <div class="lab-report" id="labReportCard">
+        <div class="lab-header">
+          <div>
+            <b>OcuDerma AI Diagnostic Lab</b>
+            <small>PRELIMINARY AI SCREENING REPORT</small>
+          </div>
+          <div style="text-align:right">
+            <b id="repId" style="font-size:12px">#OCD-0000</b>
+            <small id="repLangBadge">HINDI</small>
+          </div>
+        </div>
+
+        <div class="lab-meta">
+          <div><span data-i18n="lbl_patient">मरीज</span>: <strong id="repPatient">-</strong></div>
+          <div><span data-i18n="lbl_date">दिनांक</span>: <strong id="repDate">-</strong></div>
+          <div><span data-i18n="lbl_dept">विभाग</span>: <strong id="repDept">-</strong></div>
+          <div><span data-i18n="lbl_status">स्थिति</span>: <strong id="repStatusText">Verified AI</strong></div>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-sample-row">
+            <img id="repThumb" src="" alt="Sample">
+            <div>
+              <div style="font-size:11px;color:var(--muted);font-weight:700" data-i18n="lbl_finding">प्राथमिक निष्कर्ष (Primary Finding)</div>
+              <div id="repConditions" style="font-size:15.5px;font-weight:800;color:var(--green-dark)"></div>
+              <span id="repUrgency" class="badge badge-low">सामान्य</span>
             </div>
           </div>
 
-          <!-- Symptoms Card -->
-          <div class="card">
-            <div class="card-title">📝 <span data-hi="लक्षण चुनें (वैकल्पिक)" data-en="Select Symptoms (Optional)">लक्षण चुनें (वैकल्पिक)</span></div>
-            <div class="chips" id="symptomChips">
-              <span class="chip" onclick="toggleChip(this)" data-hi="खुजली हो रही है" data-en="Itching">खुजली हो रही है</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="लाली / जलन" data-en="Redness / Burning">लाली / जलन</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="दर्द या सूजन" data-en="Pain or Swelling">दर्द या सूजन</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="पानी या मवाद" data-en="Discharge">पानी या मवाद</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="3 दिन से पुराना" data-en="3+ Days Old">3 दिन से पुराना</span>
-            </div>
-            <input type="text" class="text-input" id="extraNote" placeholder="अन्य विवरण लिखें (जैसे: हल्की चुभन है)...">
+          <div class="lab-section">
+            <h4 data-i18n="lbl_obs">क्लीनिकल अवलोकन (Visual Observation)</h4>
+            <p id="repExplanation"></p>
           </div>
 
-          <!-- Photo Quality Checklist -->
-          <div class="card">
-            <div class="card-title">💡 <span data-hi="अच्छी फोटो के लिए निर्देश" data-en="Photo Quality Guidelines">अच्छी फोटो के लिए निर्देश</span></div>
-            <ul class="guide-list">
-              <li>✅ <span data-hi="तेज और प्राकृतिक रोशनी में फोटो लें" data-en="Use bright, natural daylight">तेज और प्राकृतिक रोशनी में फोटो लें</span></li>
-              <li>✅ <span data-hi="कैमरे को प्रभावित हिस्से पर फोकस रखें" data-en="Keep camera focused on the affected spot">कैमरे को प्रभावित हिस्से पर फोकस रखें</span></li>
-              <li>✅ <span data-hi="धुंधली या बहुत दूर की फोटो अपलोड न करें" data-en="Avoid blurry or distant photos">धुंधली या बहुत दूर की फोटो अपलोड न करें</span></li>
-            </ul>
+          <div class="lab-section">
+            <h4 data-i18n="lbl_prec">प्राथमिक सावधानियां एवं देखभाल (Care & Precautions)</h4>
+            <ul class="lab-list" id="repPrecautions"></ul>
           </div>
 
-          <button class="btn-primary" onclick="runAiAnalysis()">🔍 <span data-hi="AI से जांच शुरू करें" data-en="Start AI Analysis">AI से जांच शुरू करें</span></button>
-        </div>
-
-        <!-- Loader -->
-        <div class="card loader-box" id="loaderBox">
-          <div class="spinner"></div>
-          <b style="color:var(--green-dark);font-size:15px" data-hi="OcuDerma AI फोटो का विश्लेषण कर रहा है..." data-en="OcuDerma AI is analyzing your photo...">OcuDerma AI फोटो का विश्लेषण कर रहा है...</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:6px" data-hi="कृपया कुछ सेकंड प्रतीक्षा करें" data-en="Please wait a few seconds">कृपया कुछ सेकंड प्रतीक्षा करें</p>
-        </div>
-
-        <!-- AI Result -->
-        <div class="card result-card" id="resultCard">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:10px">
-            <b style="font-size:16px;color:var(--green-dark)">📋 <span data-hi="AI स्वास्थ्य रिपोर्ट" data-en="AI Health Report">AI स्वास्थ्य रिपोर्ट</span></b>
-            <span id="urgencyBadge" class="badge badge-low">सामान्य</span>
+          <div class="lab-section">
+            <h4 data-i18n="lbl_doc">विशेषज्ञ परामर्श (Specialist Recommendation)</h4>
+            <p id="repDoctor" style="font-weight:700;color:var(--green-dark)"></p>
           </div>
 
-          <div class="res-label" data-hi="संभावित स्थिति" data-en="Possible Conditions">संभावित स्थिति</div>
-          <div class="res-val" id="resConditions" style="font-weight:800;color:var(--green-dark);font-size:16px"></div>
+          <div class="lab-section" style="background:#FFF1F2;padding:10px;border-radius:10px;border:1px solid #FECDD3">
+            <p style="font-size:11px;color:#881337" id="repDisclaimer">यह AI जनरेटेड शुरुआती स्क्रीनिंग रिपोर्ट है। किसी भी दवा या इलाज से पहले योग्य डॉक्टर से परामर्श लें।</p>
+          </div>
 
-          <div class="res-label" data-hi="विश्लेषण" data-en="Observation">विश्लेषण</div>
-          <div class="res-val" id="resExplanation"></div>
+          <!-- PDF, Share & Copy Buttons -->
+          <div class="lab-actions">
+            <button class="action-chip" onclick="downloadPdfReport()">📄 PDF / Print</button>
+            <button class="action-chip" onclick="shareCurrentReport()">📤 Share</button>
+            <button class="action-chip" onclick="copyCurrentReport()">📋 Copy</button>
+          </div>
 
-          <div class="res-label" data-hi="प्राथमिक सावधानियां" data-en="Precautions">प्राथमिक सावधानियां</div>
-          <ul class="res-list" id="resPrecautions"></ul>
-
-          <div class="res-label" data-hi="डॉक्टर से कब मिलें" data-en="Doctor Advice">डॉक्टर से कब मिलें</div>
-          <div class="res-val" id="resDoctor" style="font-weight:700"></div>
-
-          <button class="btn-primary" style="margin-top:14px" onclick="resetScanForm()">🔄 <span data-hi="नई जांच करें" data-en="New Scan">नई जांच करें</span></button>
+          <button class="btn-primary" id="newScanBtn" style="margin-top:12px" onclick="resetScanForm()">🔄 <span data-i18n="new_scan_btn">नई लेब जांच करें</span></button>
         </div>
       </div>
 
       <div class="notice-box" id="scanNotice">
-        ⚠️ <span data-hi="सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत चिकित्सा सहायता लें।" data-en="A regular eye photo cannot assess the retina. Seek urgent care for sudden vision loss, severe pain, or eye injury.">सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत चिकित्सा सहायता लें।</span>
+        ⚠️ <span data-i18n="eye_warn">सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या चोट लगने पर तुरंत नेत्र विशेषज्ञ को दिखाएं।</span>
       </div>
     </section>
 
-    <!-- 3. CARE VIEW -->
+    <!-- 3. CARE & GUIDANCE VIEW -->
     <section id="care" class="view">
-      <div class="stack">
+      <div>
+        <div class="eyebrow" style="color:var(--green)">CLINICAL WELLNESS GUIDE</div>
+        <h1 style="font-size:22px;color:var(--green-dark);margin:4px 0" data-i18n="care_heading">देखभाल और स्वास्थ्य गाइड</h1>
+        <p style="font-size:12.5px;color:var(--muted)" data-i18n="care_sub">आंखों और त्वचा की सुरक्षा के लिए प्रमाणित प्राथमिक निर्देश।</p>
+      </div>
+
+      <div class="care-card">
+        <div class="ico">👁️</div>
         <div>
-          <div class="eyebrow" style="color:var(--green)">WELLNESS LIBRARY</div>
-          <h1 style="font-size:22px;color:var(--green-dark);margin:4px 0" data-hi="देखभाल और सुझाव" data-en="Care & guidance">देखभाल और सुझाव</h1>
-          <p style="font-size:12.5px;color:var(--muted)" data-hi="कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।" data-en="Simple general habits. Discuss personal concerns with a clinician.">कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।</p>
-        </div>
-
-        <div class="care-card">
-          <div class="ico">🧴</div>
-          <div>
-            <b data-hi="त्वचा की सामान्य देखभाल" data-en="Skin care basics">त्वचा की सामान्य देखभाल</b>
-            <p data-hi="हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।" data-en="Use gentle cleansing, avoid irritating products, and use sun protection suitable for you.">हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।</p>
-          </div>
-        </div>
-
-        <div class="care-card">
-          <div class="ico">👁️</div>
-          <div>
-            <b data-hi="आंखों की सामान्य देखभाल" data-en="Eye care basics">आंखों की सामान्य देखभाल</b>
-            <p data-hi="स्क्रीन से बीच-बीच में विराम लें (20-20-20 नियम), आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।" data-en="Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks.">स्क्रीन से बीच-बीच में विराम लें (20-20-20 नियम), आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।</p>
-          </div>
-        </div>
-
-        <div class="care-card">
-          <div class="ico">🩺</div>
-          <div>
-            <b data-hi="डॉक्टर से कब मिलें" data-en="When to seek help">डॉक्टर से कब मिलें</b>
-            <p data-hi="लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर तुरंत विशेषज्ञ डॉक्टर से सलाह लें।" data-en="Get professional advice for persistent, worsening, painful, or changing symptoms.">लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर तुरंत विशेषज्ञ डॉक्टर से सलाह लें।</p>
-          </div>
-        </div>
-
-        <!-- Do's and Don'ts Grid -->
-        <div class="dos-donts">
-          <div class="dd-box dd-do">
-            <b>✅ <span data-hi="क्या करें (Do's)" data-en="Do's">क्या करें (Do's)</span></b>
-            <span data-hi="• साफ पानी से चेहरा धोएं<br>• अलग तौलिया रखें<br>• पर्याप्त पानी पिएं" data-en="• Wash with clean water<br>• Use separate towel<br>• Stay hydrated">• साफ पानी से चेहरा धोएं<br>• अलग तौलिया रखें<br>• पर्याप्त पानी पिएं</span>
-          </div>
-          <div class="dd-box dd-dont">
-            <b>❌ <span data-hi="क्या न करें (Don'ts)" data-en="Don'ts">क्या न करें (Don'ts)</span></b>
-            <span data-hi="• गंदे हाथ आंख पर न लगाएं<br>• बिना सलाह क्रीम न लगाएं<br>• दाने न खुरचें" data-en="• Don't touch eyes with dirty hands<br>• Avoid unprescribed creams<br>• Don't scratch rashes">• गंदे हाथ आंख पर न लगाएं<br>• बिना सलाह क्रीम न लगाएं<br>• दाने न खुरचें</span>
-          </div>
+          <b data-i18n="c1_t">नेत्र सुरक्षा नियम (20-20-20 Rule)</b>
+          <p data-i18n="c1_d">हर 20 मिनट स्क्रीन देखने के बाद 20 सेकंड के लिए 20 फीट दूर देखें। गंदे हाथों से आंखें न रगड़ें और धूप में UV चश्मा पहनें।</p>
         </div>
       </div>
 
-      <div class="info-banner">
-        <div class="ico">🚑</div>
+      <div class="care-card">
+        <div class="ico">🧴</div>
         <div>
-          <b data-hi="आपातकालीन हेल्पलाइन (भारत)" data-en="Emergency Helpline (India)">आपातकालीन हेल्पलाइन (भारत)</b>
-          <p data-hi="किसी भी गंभीर मेडिकल इमरजेंसी में तुरंत 108 या 112 पर कॉल करें और नजदीकी अस्पताल जाएं।" data-en="In any severe medical emergency, call 108 or 112 immediately.">किसी भी गंभीर मेडिकल इमरजेंसी में तुरंत 108 या 112 पर कॉल करें और नजदीकी अस्पताल जाएं।</p>
+          <b data-i18n="c2_t">त्वचा स्वच्छता एवं संक्रमण बचाव</b>
+          <p data-i18n="c2_d">त्वचा को साफ और सूखा रखें। अपना तौलिया, साबुन या कपड़े किसी से साझा न करें। बिना डॉक्टर के स्टेरॉयड क्रीम न लगाएं।</p>
         </div>
+      </div>
+
+      <div class="dos-donts">
+        <div class="dd-box dd-do">
+          <b>✅ <span data-i18n="dos_t">क्या करें (Do's)</span></b>
+          <span data-i18n="dos_b">• साफ पानी से धोएं<br>• अलग तौलिया रखें<br>• पूरी नींद और पानी लें</span>
+        </div>
+        <div class="dd-box dd-dont">
+          <b>❌ <span data-i18n="donts_t">क्या न करें (Don'ts)</span></b>
+          <span data-i18n="donts_b">• आंखें न रगड़ें<br>• बिना सलाह दवा न लें<br>• दाने न खुरचें</span>
+        </div>
+      </div>
+
+      <div class="care-card">
+        <div class="ico">🩺</div>
+        <div>
+          <b data-i18n="c3_t">विशेषज्ञ डॉक्टर से कब मिलें?</b>
+          <p data-i18n="c3_d">यदि लाली, सूजन या खुजली 3 दिनों से अधिक रहे, मवाद आए या देखने में धुंधलापन हो, तो तुरंत डॉक्टर को दिखाएं।</p>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <b style="font-size:14.5px;color:var(--green-dark);display:block;margin-bottom:5px" data-i18n="share_card_t">दूसरों की मदद करें — ऐप शेयर करें</b>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px" data-i18n="share_card_d">अपने परिवार और दोस्तों को OcuDerma AI भेजें ताकि वे भी घर बैठे शुरुआती जांच कर सकें।</p>
+        <button class="btn-primary" onclick="shareApp()">📤 <span data-i18n="share_app_btn">ऐप शेयर करें</span></button>
       </div>
     </section>
 
-    <!-- 4. ACTIVITY VIEW -->
+    <!-- 4. REPORT RECORDS / ACTIVITY VIEW -->
     <section id="history" class="view">
-      <div class="stack">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end">
-          <div>
-            <div class="eyebrow" style="color:var(--green)">YOUR DEVICE</div>
-            <h1 style="font-size:22px;color:var(--green-dark);margin-top:4px" data-hi="गतिविधि" data-en="Activity">गतिविधि</h1>
-          </div>
-          <button class="back-btn" onclick="clearHistory()" data-hi="रिकॉर्ड साफ करें" data-en="Clear All">रिकॉर्ड साफ करें</button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div>
+          <div class="eyebrow" style="color:var(--green)">LAB RECORDS</div>
+          <h1 style="font-size:22px;color:var(--green-dark);margin-top:4px" data-i18n="rec_heading">रिपोर्ट रिकॉर्ड (Records)</h1>
         </div>
+        <button class="back-btn" onclick="clearHistory()" data-i18n="clear_rec">रिकॉर्ड साफ करें</button>
+      </div>
 
-        <!-- Summary Stats -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <strong id="totalScansCount">0</strong>
-            <span data-hi="कुल AI जांचें" data-en="Total AI Scans">कुल AI जांचें</span>
-          </div>
-          <div class="stat-card">
-            <strong>100%</strong>
-            <span data-hi="ऑन-डिवाइस प्राइवेसी" data-en="Local Privacy">ऑन-डिवाइस प्राइवेसी</span>
-          </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="totalScansCount">0</strong>
+          <span data-i18n="stat_total">कुल रिपोर्ट</span>
         </div>
+        <div class="stat-card">
+          <strong id="eyeScansCount">0</strong>
+          <span data-i18n="stat_eye">नेत्र जांच</span>
+        </div>
+        <div class="stat-card">
+          <strong id="skinScansCount">0</strong>
+          <span data-i18n="stat_skin">त्वचा जांच</span>
+        </div>
+      </div>
 
-        <!-- History List Container -->
-        <div class="stack" id="historyList"></div>
+      <div id="historyList" style="display:flex;flex-direction:column;gap:12px"></div>
 
-        <!-- Quick Action Card -->
-        <div class="card" style="text-align:center">
-          <div style="font-size:28px;margin-bottom:6px">🩺</div>
-          <b style="font-size:15px;color:var(--green-dark);display:block;margin-bottom:4px" data-hi="नई स्वास्थ्य जांच शुरू करें" data-en="Start a New Health Check">नई स्वास्थ्य जांच शुरू करें</b>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:12px" data-hi="त्वचा या आंखों की फोटो अपलोड करके तुरंत AI सुझाव पाएं।" data-en="Upload a skin or eye photo to get instant AI wellness insights.">त्वचा या आंखों की फोटो अपलोड करके तुरंत AI सुझाव पाएं।</p>
-          <button class="btn-primary" onclick="openScan('skin')">📷 <span data-hi="स्कैनर खोलें" data-en="Open Scanner">स्कैनर खोलें</span></button>
+      <div class="card" style="text-align:center">
+        <b style="font-size:15px;color:var(--green-dark);display:block;margin-bottom:4px" data-i18n="new_check_t">नई लेबोरेटरी जांच शुरू करें</b>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px" data-i18n="new_check_d">तुरंत फोटो अपलोड करें और PDF व शेयर करने योग्य रिपोर्ट पाएं।</p>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="openScan('skin')">🧴 <span data-i18n="skin_tab">त्वचा जांच</span></button>
+          <button class="btn-outline" onclick="openScan('eye')">👁️ <span data-i18n="eye_tab">नेत्र जांच</span></button>
         </div>
       </div>
 
       <div class="info-banner">
         <div class="ico">🔒</div>
         <div>
-          <b data-hi="गोपनीयता का ध्यान" data-en="Privacy by design">गोपनीयता का ध्यान</b>
-          <p data-hi="आपकी जांच हिस्ट्री केवल इसी डिवाइस के ब्राउज़र में सुरक्षित रहती है। किसी बाहरी सर्वर पर आपकी फोटो सेव नहीं की जाती।" data-en="Your scan history stays locally in this browser. Photos are never stored on external servers.">आपकी जांच हिस्ट्री केवल इसी डिवाइस के ब्राउज़र में सुरक्षित रहती है। किसी बाहरी सर्वर पर आपकी फोटो सेव नहीं की जाती।</p>
+          <b data-i18n="priv_t">100% ऑन-डिवाइस प्राइवेसी</b>
+          <p data-i18n="priv_d">आपकी सभी लेबोरेटरी रिपोर्ट केवल आपके फोन में सुरक्षित रहती हैं। आप किसी भी पुरानी रिपोर्ट को खोलकर PDF बना सकते हैं या शेयर कर सकते हैं।</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation Footer -->
+  <!-- Bottom Navigation -->
   <footer>
     <button class="nav active" data-view="home" onclick="showView('home')">
       <strong>⌂</strong>
-      <span data-hi="होम" data-en="Home">होम</span>
+      <span data-i18n="nav_home">होम</span>
     </button>
     <button class="nav" data-view="scan" onclick="openScan('skin')">
       <strong>▣</strong>
-      <span data-hi="स्कैन" data-en="Scan">स्कैन</span>
+      <span data-i18n="nav_scan">स्कैन</span>
     </button>
     <button class="nav" data-view="care" onclick="showView('care')">
       <strong>♡</strong>
-      <span data-hi="देखभाल" data-en="Care">देखभाल</span>
+      <span data-i18n="nav_care">देखभाल</span>
     </button>
     <button class="nav" data-view="history" onclick="showView('history')">
       <strong>◷</strong>
-      <span data-hi="गतिविधि" data-en="Activity">गतिविधि</span>
+      <span data-i18n="nav_rec">रिकॉर्ड</span>
     </button>
   </footer>
 </div>
 
-<!-- API Key Setup Modal -->
+<!-- API Key Modal -->
 <div class="modal" id="apiModal">
   <div class="modal-box">
     <h3>🔑 Google Gemini API Key</h3>
-    <p data-hi="AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।" data-en="Enter your Gemini API Key to enable AI vision screening. It stays stored safely on your device.">AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।</p>
+    <p>AI लेबोरेटरी विश्लेषण चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।</p>
     <input type="password" class="text-input" id="apiKeyInput" placeholder="AIzaSy...">
     <div class="btn-row" style="margin-top:14px">
-      <button class="btn-outline" onclick="closeApiModal()" data-hi="रद्द करें" data-en="Cancel">रद्द करें</button>
-      <button class="btn-primary" style="padding:11px" onclick="saveApiKey()" data-hi="सेव करें" data-en="Save Key">सेव करें</button>
+      <button class="btn-outline" onclick="closeApiModal()">रद्द करें</button>
+      <button class="btn-primary" style="padding:11px" onclick="saveApiKey()">सेव करें</button>
     </div>
   </div>
 </div>
 
 <script>
+const languageNames = {
+  hi: 'Hindi (हिंदी)',
+  en: 'English',
+  es: 'Spanish (Español)',
+  ar: 'Arabic (العربية)',
+  fr: 'French (Français)',
+  bn: 'Bengali (বাংলা)',
+  ta: 'Tamil (தமிழ்)',
+  te: 'Telugu (తెలుగు)',
+  mr: 'Marathi (मराठी)',
+  gu: 'Gujarati (ગુજરાતી)',
+  pa: 'Punjabi (ਪੰਜਾਬੀ)',
+  ur: 'Urdu (اردو)',
+  pt: 'Portuguese (Português)',
+  ru: 'Russian (Русский)',
+  de: 'German (Deutsch)',
+  ja: 'Japanese (日本語)',
+  zh: 'Chinese (中文)',
+  id: 'Indonesian (Bahasa Indonesia)',
+  tr: 'Turkish (Türkçe)',
+  sw: 'Swahili (Kiswahili)'
+};
+
+const uiDict = {
+  hi: {
+    hero_tag: 'AI-ASSISTED DIAGNOSTIC LAB',
+    hero_title: 'नेत्र और त्वचा की लेब-स्तरीय AI जांच',
+    hero_desc: 'आंख या त्वचा की साफ फोटो से दुनिया की किसी भी भाषा में लेबोरेटरी रिपोर्ट, PDF और प्राथमिक देखभाल सुझाव पाएं।',
+    start_scan_btn: '📷 जांच शुरू करें',
+    share_app_btn: '📤 ऐप शेयर करें',
+    choose_scan: 'जांच का प्रकार चुनें',
+    select_dept: 'विभाग चुनें',
+    skin_title: 'त्वचा विश्लेषण (Skin)',
+    skin_sub: 'दाद, खुजली, रैशेज, एक्जिमा और दानों की लेब रिपोर्ट',
+    eye_title: 'नेत्र विश्लेषण (Eye)',
+    eye_sub: 'आंखों की लाली, सूजन, जलन और पलक की जांच',
+    open_lab: 'लेब स्कैनर खोलें →',
+    lab_features_title: 'प्रोफेशनल लेब सुविधाएं',
+    feat_pdf: 'PDF लेब रिपोर्ट',
+    feat_pdf_sub: 'प्रिंट और डाउनलोड',
+    feat_lang: '20+ विश्व भाषाएं',
+    feat_lang_sub: 'अपनी भाषा में रिपोर्ट',
+    feat_share: 'डॉक्टर शेयर',
+    feat_share_sub: 'WhatsApp / Share',
+    feat_rec: 'डिजिटल रिकॉर्ड',
+    feat_rec_sub: 'सुरक्षित रिपोर्ट हिस्ट्री',
+    process_title: 'लेबोरेटरी जांच प्रक्रिया',
+    st1: '1. विवरण', st2: '2. फोटो', st3: '3. AI जांच', st4: '4. PDF रिपोर्ट',
+    safety_title: 'मेडिकल सुरक्षा अस्वीकरण (Disclaimer)',
+    safety_desc: 'यह AI सिस्टम केवल शुरुआती शैक्षणिक स्क्रीनिंग रिपोर्ट तैयार करता है। यह किसी डॉक्टर का विकल्प नहीं है; सटीक इलाज के लिए विशेषज्ञ से मिलें।',
+    back_btn: 'वापस',
+    skin_tab: 'त्वचा जांच',
+    eye_tab: 'नेत्र जांच',
+    patient_sec: '1. मरीज का विवरण (रिपोर्ट के लिए)',
+    lang_note: '* आपकी लेबोरेटरी रिपोर्ट ऊपर चुनी गई भाषा में तैयार होगी।',
+    upload_head: 'साफ और नजदीकी फोटो अपलोड करें',
+    upload_sub: 'अच्छी रोशनी में बिना फ्लैश के स्पष्ट फोटो लें',
+    cam_btn: 'कैमरा खोलें',
+    gal_btn: 'गैलरी से चुनें',
+    symp_sec: '3. मुख्य लक्षण चुनें',
+    analyze_btn: '🔬 AI लेब रिपोर्ट तैयार करें',
+    loading_title: 'OcuDerma AI लेब रिपोर्ट तैयार हो रही है...',
+    loading_sub: 'कृपया कुछ सेकंड प्रतीक्षा करें',
+    new_scan_btn: 'नई लेब जांच करें',
+    nav_home: 'होम', nav_scan: 'स्कैन', nav_care: 'देखभाल', nav_rec: 'रिकॉर्ड'
+  },
+  en: {
+    hero_tag: 'AI-ASSISTED DIAGNOSTIC LAB',
+    hero_title: 'Lab-Grade AI Eye & Skin Screening',
+    hero_desc: 'Capture a clear eye or skin photo to generate a laboratory-style report, PDF, and wellness guidance in any world language.',
+    start_scan_btn: '📷 Start Screening',
+    share_app_btn: '📤 Share App',
+    choose_scan: 'Choose Diagnostic Department',
+    select_dept: 'Select Scan',
+    skin_title: 'Skin Analysis (Derma)',
+    skin_sub: 'Lab insights for rashes, itching, fungal spots & acne',
+    eye_title: 'Eye Wellness (Ocular)',
+    eye_sub: 'Screening for eye redness, swelling, irritation & eyelids',
+    open_lab: 'Open Lab Scanner →',
+    lab_features_title: 'Professional Lab Features',
+    feat_pdf: 'PDF Lab Report',
+    feat_pdf_sub: 'Print & Download',
+    feat_lang: '20+ Global Languages',
+    feat_lang_sub: 'Report in your language',
+    feat_share: 'Doctor Share',
+    feat_share_sub: 'WhatsApp / Share',
+    feat_rec: 'Digital Records',
+    feat_rec_sub: 'Saved Report History',
+    process_title: 'Laboratory Screening Workflow',
+    st1: '1. Details', st2: '2. Photo', st3: '3. AI Lab', st4: '4. PDF Report',
+    safety_title: 'Medical Safety Disclaimer',
+    safety_desc: 'This AI system generates preliminary educational screening reports only. Always consult a qualified doctor for medical diagnosis.',
+    back_btn: 'Back',
+    skin_tab: 'Skin Scan',
+    eye_tab: 'Eye Scan',
+    patient_sec: '1. Patient Details (For Lab Report)',
+    lang_note: '* Your laboratory report will be generated in the selected language above.',
+    upload_head: 'Capture or Upload Clear Photo',
+    upload_sub: 'Use bright natural lighting without direct flash',
+    cam_btn: 'Open Camera',
+    gal_btn: 'Choose Gallery',
+    symp_sec: '3. Select Symptoms',
+    analyze_btn: '🔬 Generate AI Lab Report',
+    loading_title: 'Generating OcuDerma AI Lab Report...',
+    loading_sub: 'Please wait a few seconds',
+    new_scan_btn: 'Start New Lab Scan',
+    nav_home: 'Home', nav_scan: 'Scan', nav_care: 'Care', nav_rec: 'Records'
+  }
+};
+
 let currentLang = 'hi';
 let currentType = 'skin';
 let base64Image = '';
+let currentReportObj = null;
 
-const translations = {
-  skin: {
-    hi: ['त्वचा विश्लेषण', 'सामान्य जानकारी के लिए साफ फोटो चुनें।', '🧴'],
-    en: ['Skin Analysis', 'Upload a clear photo to view general educational guidance.', '🧴']
-  },
-  eye: {
-    hi: ['आंखों की देखभाल', 'प्रीव्यू और आंखों के सामान्य स्वास्थ्य की जानकारी के लिए फोटो चुनें।', '👁️'],
-    en: ['Eye Wellness', 'Choose an eye photo for preview and general eye-health information.', '👁️']
-  }
-};
+function changeLanguage(lang) {
+  currentLang = lang;
+  const dict = uiDict[lang] || uiDict['en'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
 
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
@@ -830,13 +1114,9 @@ function showView(id) {
 
 function openScan(type) {
   currentType = type;
-  const t = translations[type][currentLang];
-  document.getElementById('scanTitle').textContent = t[0];
-  document.getElementById('scanSub').textContent = t[1];
-  document.getElementById('scanEmoji').textContent = t[2];
-  document.getElementById('uploadBig').textContent = t[2];
   document.getElementById('tabSkin').classList.toggle('active', type === 'skin');
   document.getElementById('tabEye').classList.toggle('active', type === 'eye');
+  document.getElementById('scanEmoji').textContent = type === 'eye' ? '👁️' : '🧴';
   document.getElementById('scanNotice').style.display = type === 'eye' ? 'block' : 'none';
   resetScanForm();
   showView('scan');
@@ -885,7 +1165,7 @@ function resetScanForm() {
   document.getElementById('extraNote').value = '';
   document.getElementById('scanFormArea').style.display = 'flex';
   document.getElementById('loaderBox').style.display = 'none';
-  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('labReportCard').style.display = 'none';
 }
 
 /* API Key Modal */
@@ -901,41 +1181,47 @@ function saveApiKey() {
   if (k) {
     localStorage.setItem('ocuderma_gemini_key', k);
     closeApiModal();
-    alert(currentLang === 'hi' ? 'API Key सेव हो गई!' : 'API Key saved!');
+    alert('API Key Saved!');
   }
 }
 
-/* AI Analysis */
+/* AI Laboratory Analysis */
 async function runAiAnalysis() {
   const apiKey = localStorage.getItem('ocuderma_gemini_key');
   if (!apiKey) {
-    alert(currentLang === 'hi' ? 'कृपया पहले ऊपर 🔑 API बटन दबाकर अपनी Gemini API Key डालें।' : 'Please enter your Gemini API Key via 🔑 API button first.');
+    alert('कृपया पहले ऊपर 🔑 API बटन दबाकर अपनी Gemini API Key डालें।');
     openApiModal();
     return;
   }
   if (!base64Image) {
-    alert(currentLang === 'hi' ? 'कृपया जांच के लिए पहले फोटो चुनें।' : 'Please select or capture a photo first.');
+    alert('कृपया जांच के लिए पहले फोटो अपलोड करें।');
     return;
   }
 
+  const pName = document.getElementById('patientName').value.trim() || 'Guest Patient';
+  const pAge = document.getElementById('patientAge').value.trim() || 'N/A';
   const chips = Array.from(document.querySelectorAll('.chip.selected')).map(c => c.textContent);
   const note = document.getElementById('extraNote').value.trim();
   const symptoms = [...chips, note].filter(Boolean).join(', ') || 'None specified';
-  const outLang = currentLang === 'hi' ? 'simple Hindi (with English medical terms in brackets)' : 'clear simple English';
+  const targetLangName = languageNames[currentLang] || 'English';
 
   document.getElementById('scanFormArea').style.display = 'none';
   document.getElementById('loaderBox').style.display = 'block';
 
-  const prompt = `You are OcuDerma AI, a medical screening assistant for preliminary educational insights on eye and skin images.
-Category: ${currentType.toUpperCase()}
-Symptoms: ${symptoms}
-Analyze the image and symptoms. Respond strictly in ${outLang} in valid JSON format ONLY:
+  const prompt = `You are OcuDerma AI Diagnostic Lab, a clinical screening assistant for preliminary educational insights on eye and skin images.
+Department: ${currentType === 'eye' ? 'Ophthalmology / Eye Screening' : 'Dermatology / Skin Screening'}
+Reported Symptoms: ${symptoms}
+Target Output Language: ${targetLangName}
+
+Analyze the uploaded image and symptoms. Write EVERY SINGLE VALUE in the JSON strictly in ${targetLangName} (keep medical terms in brackets if helpful). Respond in valid JSON ONLY:
 {
   "possible_conditions": ["Primary possibility", "Secondary possibility"],
   "urgency_level": "Low" or "Medium" or "High",
-  "explanation": "2-3 line clear explanation of visible signs",
-  "precautions": ["Safe care tip 1", "Safe care tip 2", "What to avoid"],
-  "doctor_advice": "When to consult an Ophthalmologist or Dermatologist"
+  "urgency_label": "Translated urgency badge label in ${targetLangName}",
+  "explanation": "Detailed 3-line clinical visual observation in ${targetLangName}",
+  "precautions": ["Care instruction 1 in ${targetLangName}", "Care instruction 2 in ${targetLangName}", "What to avoid in ${targetLangName}"],
+  "doctor_advice": "When to consult a specialist doctor in ${targetLangName}",
+  "disclaimer": "Educational screening disclaimer in ${targetLangName}"
 }
 Do not prescribe specific antibiotics, steroids, or prescription drugs.`;
 
@@ -958,98 +1244,170 @@ Do not prescribe specific antibiotics, steroids, or prescription drugs.`;
     if (data.error) throw new Error(data.error.message);
 
     const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
-    displayResult(parsed);
-    saveHistory(parsed);
+    const reportRecord = {
+      id: 'OCD-' + Math.floor(1000 + Math.random() * 9000),
+      patient: `${pName} (${pAge})`,
+      date: new Date().toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }),
+      dept: currentType === 'eye' ? 'Eye / Ophthalmology' : 'Skin / Dermatology',
+      type: currentType,
+      lang: targetLangName,
+      thumb: document.getElementById('previewImg').src,
+      ...parsed
+    };
+
+    renderLabReport(reportRecord);
+    saveHistory(reportRecord);
   } catch (err) {
-    alert((currentLang === 'hi' ? 'विश्लेषण त्रुटि: ' : 'Analysis failed: ') + err.message);
+    alert('Analysis Error: ' + err.message);
     document.getElementById('loaderBox').style.display = 'none';
     document.getElementById('scanFormArea').style.display = 'flex';
   }
 }
 
-function displayResult(r) {
+function renderLabReport(rep) {
+  currentReportObj = rep;
   document.getElementById('loaderBox').style.display = 'none';
-  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('labReportCard').style.display = 'block';
 
-  const badge = document.getElementById('urgencyBadge');
-  const lvl = (r.urgency_level || 'Low').toLowerCase();
+  document.getElementById('repId').textContent = '#' + rep.id;
+  document.getElementById('repLangBadge').textContent = rep.lang.toUpperCase();
+  document.getElementById('repPatient').textContent = rep.patient;
+  document.getElementById('repDate').textContent = rep.date;
+  document.getElementById('repDept').textContent = rep.dept;
+  document.getElementById('repThumb').src = rep.thumb || '';
+
+  document.getElementById('repConditions').textContent = (rep.possible_conditions || []).join(' / ');
+
+  const badge = document.getElementById('repUrgency');
+  const lvl = (rep.urgency_level || 'Low').toLowerCase();
   badge.className = 'badge';
-  if (lvl.includes('high')) {
-    badge.classList.add('badge-high');
-    badge.textContent = currentLang === 'hi' ? '🔴 तुरंत डॉक्टर को दिखाएं' : '🔴 Urgent Doctor Visit';
-  } else if (lvl.includes('med')) {
-    badge.classList.add('badge-med');
-    badge.textContent = currentLang === 'hi' ? '🟡 डॉक्टर से सलाह लें' : '🟡 Consult a Doctor';
-  } else {
-    badge.classList.add('badge-low');
-    badge.textContent = currentLang === 'hi' ? '🟢 सामान्य देखभाल' : '🟢 General Care';
-  }
+  if (lvl.includes('high')) badge.classList.add('badge-high');
+  else if (lvl.includes('med')) badge.classList.add('badge-med');
+  else badge.classList.add('badge-low');
+  badge.textContent = rep.urgency_label || rep.urgency_level;
 
-  document.getElementById('resConditions').textContent = (r.possible_conditions || []).join(' / ');
-  document.getElementById('resExplanation').textContent = r.explanation || '';
+  document.getElementById('repExplanation').textContent = rep.explanation || '';
 
-  const ul = document.getElementById('resPrecautions');
+  const ul = document.getElementById('repPrecautions');
   ul.innerHTML = '';
-  (r.precautions || []).forEach(p => {
+  (rep.precautions || []).forEach(p => {
     const li = document.createElement('li');
     li.textContent = p;
     ul.appendChild(li);
   });
 
-  document.getElementById('resDoctor').textContent = r.doctor_advice || '';
+  document.getElementById('repDoctor').textContent = rep.doctor_advice || '';
+  if (rep.disclaimer) document.getElementById('repDisclaimer').textContent = rep.disclaimer;
 }
 
-function saveHistory(r) {
-  const list = JSON.parse(localStorage.getItem('ocuderma_history') || '[]');
-  list.unshift({
-    type: currentType === 'eye' ? '👁️ आंखों की जांच (Eye)' : '🧴 त्वचा विश्लेषण (Skin)',
-    conditions: (r.possible_conditions || []).join(', '),
-    explanation: r.explanation || '',
-    date: new Date().toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' })
-  });
-  localStorage.setItem('ocuderma_history', JSON.stringify(list.slice(0, 15)));
+function formatReportText(rep) {
+  return `🏥 *OcuDerma AI Diagnostic Lab Report*\n` +
+    `Report ID: #${rep.id} | Date: ${rep.date}\n` +
+    `Patient: ${rep.patient} | Dept: ${rep.dept}\n\n` +
+    `🔍 *Primary Finding:* ${(rep.possible_conditions || []).join(' / ')}\n` +
+    `⚠️ *Priority:* ${rep.urgency_label || rep.urgency_level}\n\n` +
+    `📋 *Observation:* ${rep.explanation}\n\n` +
+    `✅ *Precautions:*\n• ${(rep.precautions || []).join('\n• ')}\n\n` +
+    `🩺 *Doctor Advice:* ${rep.doctor_advice}`;
+}
+
+function downloadPdfReport() {
+  window.print();
+}
+
+function shareCurrentReport() {
+  if (!currentReportObj) return;
+  const text = formatReportText(currentReportObj);
+  if (navigator.share) {
+    navigator.share({ title: 'OcuDerma AI Lab Report #' + currentReportObj.id, text });
+  } else {
+    navigator.clipboard.writeText(text);
+    alert('रिपोर्ट कॉपी हो गई है! आप इसे WhatsApp पर पेस्ट करके शेयर कर सकते हैं।');
+  }
+}
+
+function copyCurrentReport() {
+  if (!currentReportObj) return;
+  navigator.clipboard.writeText(formatReportText(currentReportObj));
+  alert('लेबोरेटरी रिपोर्ट कॉपी हो गई!');
+}
+
+function shareApp() {
+  const shareData = {
+    title: 'OcuDerma AI - Eye & Skin Diagnostic Lab',
+    text: 'आंख और त्वचा की फोटो से अपनी भाषा में AI लेबोरेटरी रिपोर्ट और देखभाल सुझाव पाएं:',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    navigator.share(shareData);
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert('ऐप लिंक कॉपी हो गया है! आप इसे शेयर कर सकते हैं।');
+  }
+}
+
+/* Digital Records Management */
+function saveHistory(rep) {
+  const list = JSON.parse(localStorage.getItem('ocuderma_lab_records') || '[]');
+  const slimRecord = { ...rep, thumb: '' }; // Save storage space
+  list.unshift(slimRecord);
+  localStorage.setItem('ocuderma_lab_records', JSON.stringify(list.slice(0, 25)));
 }
 
 function renderHistory() {
-  const list = JSON.parse(localStorage.getItem('ocuderma_history') || '[]');
+  const list = JSON.parse(localStorage.getItem('ocuderma_lab_records') || '[]');
   document.getElementById('totalScansCount').textContent = list.length;
+  document.getElementById('eyeScansCount').textContent = list.filter(i => i.type === 'eye').length;
+  document.getElementById('skinScansCount').textContent = list.filter(i => i.type === 'skin').length;
+
   const container = document.getElementById('historyList');
   if (!list.length) {
-    container.innerHTML = `<div class="info-banner"><div class="ico">📭</div><div><b>${currentLang === 'hi' ? 'अभी कोई पिछली जांच नहीं है' : 'No scan records yet'}</b><p>${currentLang === 'hi' ? 'जब आप कोई AI जांच करेंगे, तो उसकी पूरी रिपोर्ट यहां सेव हो जाएगी।' : 'Your completed AI scan reports will automatically appear here.'}</p></div></div>`;
+    container.innerHTML = `<div class="info-banner"><div class="ico">📂</div><div><b>अभी कोई लेब रिकॉर्ड सेव नहीं है</b><p>जब आप कोई जांच करेंगे, तो उसकी पूरी लेबोरेटरी रिपोर्ट यहां सेव हो जाएगी जिसे आप PDF बना या शेयर कर सकेंगे।</p></div></div>`;
     return;
   }
-  container.innerHTML = list.map(item => `
+
+  container.innerHTML = list.map((item, idx) => `
     <div class="history-item">
       <div class="history-top">
-        <b>${item.type}</b>
+        <b>#${item.id} • ${item.type === 'eye' ? '👁️ Eye' : '🧴 Skin'}</b>
         <span>${item.date}</span>
       </div>
-      <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px">${item.conditions}</div>
-      <p style="font-size:12px;color:#475569;line-height:1.45">${item.explanation}</p>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:3px">Patient: <strong>${item.patient}</strong> (${item.lang})</div>
+      <div style="font-size:14px;font-weight:800;color:var(--green-dark);margin-bottom:4px">${(item.possible_conditions || []).join(' / ')}</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.45">${item.explanation}</p>
+      <div class="history-btns">
+        <button class="action-chip" onclick="openSavedReport(${idx})">📄 रिपोर्ट खोलें / PDF</button>
+        <button class="action-chip" onclick="shareSavedReport(${idx})">📤 शेयर करें</button>
+      </div>
     </div>
   `).join('');
 }
 
-function clearHistory() {
-  localStorage.removeItem('ocuderma_history');
-  renderHistory();
+function openSavedReport(idx) {
+  const list = JSON.parse(localStorage.getItem('ocuderma_lab_records') || '[]');
+  if (!list[idx]) return;
+  showView('scan');
+  document.getElementById('scanFormArea').style.display = 'none';
+  document.getElementById('loaderBox').style.display = 'none';
+  renderLabReport(list[idx]);
 }
 
-/* Bilingual Toggle */
-document.getElementById('langBtn').addEventListener('click', () => {
-  currentLang = currentLang === 'hi' ? 'en' : 'hi';
-  document.documentElement.lang = currentLang;
-  document.querySelectorAll('[data-hi]').forEach(el => {
-    el.innerHTML = el.dataset[currentLang];
-  });
-  document.getElementById('langBtn').textContent = currentLang === 'hi' ? 'EN | हिंदी' : 'हिंदी | EN';
-  if (document.getElementById('scan').classList.contains('active')) {
-    const t = translations[currentType][currentLang];
-    document.getElementById('scanTitle').textContent = t[0];
-    document.getElementById('scanSub').textContent = t[1];
+function shareSavedReport(idx) {
+  const list = JSON.parse(localStorage.getItem('ocuderma_lab_records') || '[]');
+  if (!list[idx]) return;
+  const text = formatReportText(list[idx]);
+  if (navigator.share) {
+    navigator.share({ title: 'OcuDerma AI Report #' + list[idx].id, text });
+  } else {
+    navigator.clipboard.writeText(text);
+    alert('रिपोर्ट कॉपी हो गई है!');
   }
-  if (document.getElementById('history').classList.contains('active')) renderHistory();
-});
+}
+
+function clearHistory() {
+  localStorage.removeItem('ocuderma_lab_records');
+  renderHistory();
+}
 
 window.addEventListener('popstate', () => {
   if (!document.getElementById('home').classList.contains('active')) showView('home');
