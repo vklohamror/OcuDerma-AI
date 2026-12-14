@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15803D">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>OcuDerma AI - Smart Eye & Skin Health</title>
+<title>OcuDerma AI - Eye & Skin Health</title>
 <style>
 :root{
   --ink:#0f172a;
@@ -20,7 +20,7 @@
   --warn-bg:#FFFBEB;
   --warn-border:#FDE68A;
   --warn-text:#92400E;
-  --shadow:0 6px 20px rgba(21,128,61,0.08);
+  --shadow:0 6px 18px rgba(21,128,61,0.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 html,body{
@@ -72,32 +72,32 @@ header{
 .brand small{display:block;color:#BBF7D0;font-size:10px;letter-spacing:1.2px;font-weight:600}
 .header-actions{display:flex;align-items:center;gap:8px}
 .pill-btn{
-  border:1px solid rgba(255,255,255,0.35);
-  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.38);
+  background:rgba(255,255,255,0.18);
   border-radius:20px;
   padding:6px 11px;
   color:var(--white);
   font-size:11.5px;
   font-weight:700;
   cursor:pointer;
-  backdrop-filter:blur(4px);
 }
 .pill-btn:active{background:rgba(255,255,255,0.3)}
 
-/* Main Content */
+/* Main Container */
 main{
   flex:1;
   width:100%;
-  padding:16px;
+  padding:15px;
   display:flex;
   flex-direction:column;
 }
 .view{display:none;flex:1}
 .view.active{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
 
-/* Hero Banner */
+/* Hero Card */
 .hero{
-  background:linear-gradient(145deg,#14532D 0%,#15803D 60%,#16A34A 100%);
+  background:linear-gradient(145deg,#14532D 0%,#15803D 65%,#16A34A 100%);
   color:var(--white);
   border-radius:22px;
   padding:20px;
@@ -108,31 +108,31 @@ main{
 .hero::after{
   content:"✚";
   position:absolute;
-  right:-12px;
-  bottom:-24px;
-  font-size:120px;
+  right:-10px;
+  bottom:-25px;
+  font-size:125px;
   color:rgba(255,255,255,0.08);
   pointer-events:none;
 }
 .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#BBF7D0}
-.hero h1{font-size:23px;line-height:1.22;margin:8px 0;font-weight:800}
+.hero h1{font-size:22px;line-height:1.25;margin:7px 0;font-weight:800}
 .hero p{font-size:13px;line-height:1.5;color:#DCFCE7;margin-bottom:14px}
 .hero-badges{display:flex;flex-wrap:wrap;gap:8px}
 .hero-badge{
   background:rgba(255,255,255,0.18);
-  border:1px solid rgba(255,255,255,0.28);
+  border:1px solid rgba(255,255,255,0.3);
   padding:5px 11px;
   border-radius:20px;
   font-size:11px;
-  font-weight:600;
+  font-weight:700;
 }
 
-/* Section Headers */
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
-.section-head h2{font-size:16px;font-weight:800;color:var(--green-dark)}
-.section-head span{font-size:11.5px;color:var(--muted);font-weight:600}
+/* Section Title */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sec-head h2{font-size:16px;font-weight:800;color:var(--green-dark)}
+.sec-head span{font-size:11.5px;color:var(--muted);font-weight:600}
 
-/* Scan Cards */
+/* Scan Cards Grid */
 .scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .scan-card{
   border:1.5px solid var(--line);
@@ -144,20 +144,20 @@ main{
   align-items:flex-start;
   text-align:left;
   cursor:pointer;
-  transition:transform 0.15s,box-shadow 0.15s;
+  transition:0.15s;
   box-shadow:var(--shadow);
-  min-height:172px;
+  min-height:168px;
 }
 .scan-card:active{transform:scale(0.97);background:var(--green-light)}
 .scan-icon{
-  width:48px;
-  height:48px;
-  border-radius:15px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
   background:linear-gradient(135deg,#DCFCE7,#BBF7D0);
   display:grid;
   place-items:center;
-  font-size:25px;
-  margin-bottom:12px;
+  font-size:24px;
+  margin-bottom:11px;
 }
 .scan-card b{font-size:15.5px;color:var(--green-dark);margin-bottom:4px}
 .scan-card small{font-size:11.5px;color:var(--muted);line-height:1.4}
@@ -167,41 +167,54 @@ main{
   color:var(--green);
   font-size:12px;
   font-weight:800;
-  display:flex;
-  align-items:center;
-  gap:4px;
 }
 
-/* Quick Tips Strip */
-.quick-strip{
+/* Generic Card */
+.card{
   background:var(--white);
   border:1.5px solid var(--line);
-  border-radius:18px;
-  padding:14px;
-  margin-top:14px;
+  border-radius:20px;
+  padding:16px;
   box-shadow:var(--shadow);
 }
-.quick-strip h3{font-size:13.5px;color:var(--green-dark);margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.step-item{background:#F8FAFC;border-radius:12px;padding:10px 6px;border:1px solid #E2E8F0}
-.step-item span{font-size:18px;display:block;margin-bottom:4px}
-.step-item p{font-size:11px;font-weight:600;color:var(--muted);line-height:1.3}
+.card-title{font-size:14.5px;font-weight:800;color:var(--green-dark);margin-bottom:10px;display:flex;align-items:center;gap:6px}
 
-/* Disclaimer Card */
-.info-card{
+/* 3-Step Strip */
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.step-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:11px 6px}
+.step-box span{font-size:20px;display:block;margin-bottom:4px}
+.step-box b{font-size:11.5px;color:var(--green-dark);display:block}
+.step-box small{font-size:10px;color:var(--muted)}
+
+/* Common Conditions Tags */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.topic-tag{
+  background:var(--green-light);
+  color:var(--green-dark);
+  border:1px solid #86EFAC;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11.5px;
+  font-weight:700;
+}
+
+/* Info / Disclaimer Banner */
+.info-banner{
   background:var(--white);
   border:1.5px solid var(--line);
-  border-radius:16px;
+  border-radius:17px;
   padding:14px;
   display:flex;
   gap:11px;
   align-items:flex-start;
+  box-shadow:var(--shadow);
 }
-.info-card .ico{font-size:20px}
-.info-card b{font-size:12.5px;color:var(--green-dark);display:block;margin-bottom:3px}
-.info-card p{font-size:11.5px;color:var(--muted);line-height:1.45}
+.info-banner .ico{font-size:21px}
+.info-banner b{font-size:13px;color:var(--green-dark);display:block;margin-bottom:2px}
+.info-banner p{font-size:11.5px;color:var(--muted);line-height:1.45}
 
-/* Scanner View */
+/* Scan Page Specifics */
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .back-btn{
   border:0;
   background:var(--green-light);
@@ -211,18 +224,19 @@ main{
   font-weight:700;
   font-size:12.5px;
   cursor:pointer;
-  align-self:flex-start;
-  margin-bottom:8px;
 }
-.card{
-  background:var(--white);
-  border:1.5px solid var(--line);
-  border-radius:20px;
-  padding:16px;
-  box-shadow:var(--shadow);
-  margin-bottom:12px;
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#E2E8F0;padding:4px;border-radius:14px}
+.mode-btn{
+  border:0;
+  background:transparent;
+  padding:9px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  cursor:pointer;
 }
-.card-title{font-size:14.5px;font-weight:800;color:var(--green-dark);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.mode-btn.active{background:var(--green);color:var(--white);box-shadow:0 2px 8px rgba(21,128,61,0.25)}
 
 .upload-zone{
   border:2px dashed var(--green);
@@ -231,9 +245,9 @@ main{
   padding:20px 14px;
   text-align:center;
 }
-.upload-zone .big{font-size:36px;margin-bottom:6px}
-.upload-zone b{font-size:14.5px;color:var(--green-dark);display:block;margin-bottom:4px}
-.upload-zone p{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.upload-zone .big{font-size:38px;margin-bottom:6px}
+.upload-zone b{font-size:15px;color:var(--green-dark);display:block;margin-bottom:4px}
+.upload-zone p{font-size:12px;color:var(--muted);margin-bottom:14px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .btn-primary{
@@ -242,9 +256,9 @@ main{
   background:linear-gradient(135deg,var(--green),var(--green-mid));
   color:var(--white);
   border-radius:14px;
-  padding:14px 16px;
+  padding:15px 16px;
   font-weight:800;
-  font-size:14.5px;
+  font-size:15px;
   cursor:pointer;
   box-shadow:0 5px 15px rgba(21,128,61,0.3);
   display:flex;
@@ -259,7 +273,7 @@ main{
   background:var(--white);
   color:var(--green);
   border-radius:12px;
-  padding:11px 12px;
+  padding:12px;
   font-size:13px;
   font-weight:700;
   cursor:pointer;
@@ -269,13 +283,13 @@ main{
   gap:6px;
 }
 
-.preview-box{display:none;margin-top:12px;position:relative;text-align:center}
-.preview-box img{width:100%;max-height:240px;object-fit:cover;border-radius:14px;border:2px solid var(--green)}
+.preview-box{display:none;margin-top:12px;position:relative}
+.preview-box img{width:100%;max-height:230px;object-fit:cover;border-radius:14px;border:2px solid var(--green)}
 .remove-btn{
   position:absolute;
   top:8px;
   right:8px;
-  background:rgba(15,23,42,0.75);
+  background:rgba(15,23,42,0.78);
   color:#fff;
   border:0;
   width:30px;
@@ -285,7 +299,6 @@ main{
   cursor:pointer;
 }
 
-/* Symptom Chips */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
 .chip{
   padding:7px 12px;
@@ -296,13 +309,8 @@ main{
   font-weight:600;
   color:var(--muted);
   cursor:pointer;
-  user-select:none;
 }
-.chip.selected{
-  background:var(--green);
-  color:#fff;
-  border-color:var(--green);
-}
+.chip.selected{background:var(--green);color:#fff;border-color:var(--green)}
 .text-input{
   width:100%;
   padding:11px 13px;
@@ -312,6 +320,9 @@ main{
   outline:none;
 }
 .text-input:focus{border-color:var(--green)}
+
+.guide-list{list-style:none;display:grid;gap:7px;font-size:12px;color:var(--muted)}
+.guide-list li{display:flex;align-items:center;gap:7px}
 
 .notice-box{
   background:var(--warn-bg);
@@ -323,8 +334,8 @@ main{
   color:var(--warn-text);
 }
 
-/* Loader */
-.loader-box{display:none;text-align:center;padding:32px 16px}
+/* Loader & Result */
+.loader-box{display:none;text-align:center;padding:36px 16px}
 .spinner{
   width:42px;
   height:42px;
@@ -336,20 +347,17 @@ main{
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* AI Result Card */
 .result-card{display:none}
 .badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:800}
 .badge-low{background:#DCFCE7;color:#166534}
 .badge-med{background:#FEF9C3;color:#854D0E}
 .badge-high{background:#FEE2E2;color:#991B1B}
-.res-label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:12px;letter-spacing:0.5px}
+.res-label{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:12px;letter-spacing:0.5px}
 .res-val{font-size:14px;line-height:1.55;color:var(--ink);margin-top:4px}
-.res-list{padding-left:18px;margin-top:5px;font-size:13.5px;line-height:1.6;color:var(--ink)}
-.share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.res-list{padding-left:18px;margin-top:5px;font-size:13.5px;line-height:1.6}
 
-/* Care & History Lists */
-.list-stack{display:grid;gap:12px}
-.feature-card{
+/* Care Page */
+.care-card{
   background:var(--white);
   border:1.5px solid var(--line);
   border-radius:18px;
@@ -359,18 +367,37 @@ main{
   align-items:flex-start;
   box-shadow:var(--shadow);
 }
-.feature-card .ico{
-  width:42px;
-  height:42px;
-  border-radius:12px;
+.care-card .ico{
+  width:44px;
+  height:44px;
+  border-radius:13px;
   background:var(--green-light);
   display:grid;
   place-items:center;
-  font-size:21px;
+  font-size:22px;
   flex-shrink:0;
 }
-.feature-card b{font-size:14px;color:var(--green-dark);display:block;margin-bottom:4px}
-.feature-card p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.care-card b{font-size:14.5px;color:var(--green-dark);display:block;margin-bottom:4px}
+.care-card p{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.dos-donts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-box{border-radius:15px;padding:13px;font-size:12px;line-height:1.5}
+.dd-do{background:#DCFCE7;border:1px solid #86EFAC;color:#14532D}
+.dd-dont{background:#FEE2E2;border:1px solid #FCA5A5;color:#7F1D1D}
+.dd-box b{display:block;font-size:13px;margin-bottom:5px}
+
+/* Activity Page */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-card{
+  background:var(--white);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:15px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.stat-card strong{font-size:24px;color:var(--green);display:block;font-weight:900}
+.stat-card span{font-size:12px;color:var(--muted);font-weight:600}
 
 .history-item{
   background:var(--white);
@@ -379,11 +406,11 @@ main{
   padding:14px;
   box-shadow:var(--shadow);
 }
-.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.history-top b{font-size:14px;color:var(--green-dark)}
+.history-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.history-top b{font-size:13.5px;color:var(--green-dark)}
 .history-top span{font-size:11px;color:var(--muted)}
 
-/* Bottom Navigation Footer */
+/* Bottom Navigation */
 footer{
   position:fixed;
   bottom:0;
@@ -402,7 +429,7 @@ footer{
 .nav{
   border:0;
   background:none;
-  color:rgba(255,255,255,0.72);
+  color:rgba(255,255,255,0.74);
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -412,12 +439,11 @@ footer{
   padding:6px 10px;
   border-radius:14px;
   cursor:pointer;
-  transition:0.15s;
 }
 .nav strong{font-size:19px;line-height:1}
 .nav.active{
   color:var(--white);
-  background:rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.22);
   font-weight:800;
 }
 
@@ -426,7 +452,7 @@ footer{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(15,23,42,0.6);
+  background:rgba(15,23,42,0.62);
   z-index:50;
   align-items:center;
   justify-content:center;
@@ -452,7 +478,7 @@ footer{
       <div class="logo">✚</div>
       <div>
         <b>OcuDerma AI</b>
-        <small>EYE & SKIN HEALTH</small>
+        <small>SKIN & EYE WELLNESS</small>
       </div>
     </div>
     <div class="header-actions">
@@ -464,81 +490,110 @@ footer{
   <main>
     <!-- 1. HOME VIEW -->
     <section id="home" class="view active">
-      <div>
+      <div class="stack">
+        <!-- Hero Banner -->
         <div class="hero">
-          <div class="eyebrow" data-hi="AI आधारित स्वास्थ्य सहायक" data-en="AI-ASSISTED HEALTH SCREENING">AI आधारित स्वास्थ्य सहायक</div>
-          <h1 data-hi="नेत्र और त्वचा की सेहत,<br>अब स्मार्ट AI के साथ" data-en="Care for your skin.<br>Look after your eyes.">नेत्र और त्वचा की सेहत,<br>अब स्मार्ट AI के साथ</h1>
-          <p data-hi="आंख या त्वचा की साफ फोटो से शुरुआती लक्षणों की जानकारी और सुरक्षित देखभाल के सुझाव पाएं।" data-en="Get preliminary insights and safe wellness guidance from a clear eye or skin photo.">आंख या त्वचा की साफ फोटो से शुरुआती लक्षणों की जानकारी और सुरक्षित देखभाल के सुझाव पाएं।</p>
+          <div class="eyebrow" data-hi="AI आधारित स्वास्थ्य जानकारी" data-en="AI-ASSISTED HEALTH INFORMATION">AI आधारित स्वास्थ्य जानकारी</div>
+          <h1 data-hi="त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।" data-en="Care for your skin.<br>Look after your eyes.">त्वचा की देखभाल करें।<br>आंखों का ध्यान रखें।</h1>
+          <p data-hi="आंख और त्वचा की साफ फोटो से शुरुआती लक्षणों की समझ और सुरक्षित देखभाल के सुझाव एक ही जगह पाएं।" data-en="Explore preliminary insights and safe wellness guidance for skin and eye care in one place.">आंख और त्वचा की साफ फोटो से शुरुआती लक्षणों की समझ और सुरक्षित देखभाल के सुझाव एक ही जगह पाएं।</p>
           <div class="hero-badges">
-            <span class="hero-badge">⚡ <span data-hi="तुरंत AI रिपोर्ट" data-en="Instant AI Insights">तुरंत AI रिपोर्ट</span></span>
-            <span class="hero-badge">🔒 <span data-hi="100% सुरक्षित" data-en="Private & Secure">100% सुरक्षित</span></span>
+            <span class="hero-badge">✦ <span data-hi="हिंदी और अंग्रेज़ी" data-en="Bilingual Experience">हिंदी और अंग्रेज़ी</span></span>
+            <span class="hero-badge">⚡ <span data-hi="स्मार्ट AI स्कैनर" data-en="Smart AI Scanner">स्मार्ट AI स्कैनर</span></span>
           </div>
         </div>
 
-        <div class="section-head">
-          <h2 data-hi="जांच का प्रकार चुनें" data-en="Choose a Scan">जांच का प्रकार चुनें</h2>
-          <span data-hi="फोटो से शुरुआत करें" data-en="Start with a photo">फोटो से शुरुआत करें</span>
+        <!-- Two Main Scan Cards -->
+        <div>
+          <div class="sec-head">
+            <h2 data-hi="जांच का प्रकार चुनें" data-en="Choose a scan">जांच का प्रकार चुनें</h2>
+            <span data-hi="फोटो से शुरुआत करें" data-en="Start with a photo">फोटो से शुरुआत करें</span>
+          </div>
+          <div class="scan-grid">
+            <button class="scan-card" onclick="openScan('skin')">
+              <div class="scan-icon">🧴</div>
+              <b data-hi="त्वचा विश्लेषण" data-en="Skin Analysis">त्वचा विश्लेषण</b>
+              <small data-hi="दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी" data-en="Preliminary info on rashes, itching, or spots">दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी</small>
+              <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
+            </button>
+
+            <button class="scan-card" onclick="openScan('eye')">
+              <div class="scan-icon">👁️</div>
+              <b data-hi="आंखों की देखभाल" data-en="Eye Wellness">आंखों की देखभाल</b>
+              <small data-hi="आंखों की लाली, सूजन या जलन की शुरुआती जानकारी" data-en="Learn about eye redness, irritation, and screening">आंखों की लाली, सूजन या जलन की शुरुआती जानकारी</small>
+              <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
+            </button>
+          </div>
         </div>
 
-        <div class="scan-grid">
-          <button class="scan-card" onclick="openScan('eye')">
-            <div class="scan-icon">👁️</div>
-            <b data-hi="नेत्र जांच (Eye)" data-en="Eye Screening">नेत्र जांच (Eye)</b>
-            <small data-hi="लाली, सूजन, पलक या जलन की शुरुआती जानकारी" data-en="Preliminary info on redness, swelling, or irritation">लाली, सूजन, पलक या जलन की शुरुआती जानकारी</small>
-            <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
-          </button>
-
-          <button class="scan-card" onclick="openScan('skin')">
-            <div class="scan-icon">🖐️</div>
-            <b data-hi="त्वचा जांच (Skin)" data-en="Skin Analysis">त्वचा जांच (Skin)</b>
-            <small data-hi="दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी" data-en="Preliminary info on rashes, itching, or spots">दाद, खुजली, रैशेज या दानों की शुरुआती जानकारी</small>
-            <span class="go" data-hi="स्कैनर खोलें →" data-en="Open scanner →">स्कैनर खोलें →</span>
-          </button>
-        </div>
-
-        <div class="quick-strip">
-          <h3>✨ <span data-hi="यह कैसे काम करता है?" data-en="How it works">यह कैसे काम करता है?</span></h3>
+        <!-- 3-Step Workflow Card -->
+        <div class="card">
+          <div class="card-title">✨ <span data-hi="3 आसान चरणों में जांच" data-en="How It Works in 3 Steps">3 आसान चरणों में जांच</span></div>
           <div class="steps-row">
-            <div class="step-item">
+            <div class="step-box">
               <span>📸</span>
-              <p data-hi="1. साफ फोटो लें" data-en="1. Take clear photo">1. साफ फोटो लें</p>
+              <b data-hi="1. फोटो लें" data-en="1. Capture">1. फोटो लें</b>
+              <small data-hi="साफ रोशनी में" data-en="In clear light">साफ रोशनी में</small>
             </div>
-            <div class="step-item">
+            <div class="step-box">
               <span>🩺</span>
-              <p data-hi="2. लक्षण चुनें" data-en="2. Select symptoms">2. लक्षण चुनें</p>
+              <b data-hi="2. लक्षण चुनें" data-en="2. Symptoms">2. लक्षण चुनें</b>
+              <small data-hi="खुजली या लाली" data-en="Itch or redness">खुजली या लाली</small>
             </div>
-            <div class="step-item">
+            <div class="step-box">
               <span>📋</span>
-              <p data-hi="3. AI रिपोर्ट पाएं" data-en="3. Get AI report">3. AI रिपोर्ट पाएं</p>
+              <b data-hi="3. AI रिपोर्ट" data-en="3. AI Report">3. AI रिपोर्ट</b>
+              <small data-hi="तुरंत सुझाव" data-en="Instant tips">तुरंत सुझाव</small>
             </div>
+          </div>
+        </div>
+
+        <!-- Common Conditions Covered -->
+        <div class="card">
+          <div class="card-title">🔍 <span data-hi="सामान्य जांच श्रेणियां" data-en="Common Screening Areas">सामान्य जांच श्रेणियां</span></div>
+          <div class="tag-cloud">
+            <span class="topic-tag" data-hi="आंखों की लाली (Conjunctivitis)" data-en="Eye Redness">आंखों की लाली (Conjunctivitis)</span>
+            <span class="topic-tag" data-hi="पलक की सूजन (Stye)" data-en="Eyelid Swelling">पलक की सूजन (Stye)</span>
+            <span class="topic-tag" data-hi="फंगल / दाद (Ringworm)" data-en="Fungal Rash">फंगल / दाद (Ringworm)</span>
+            <span class="topic-tag" data-hi="एक्जिमा / रूखापन" data-en="Eczema / Dryness">एक्जिमा / रूखापन</span>
+            <span class="topic-tag" data-hi="मुंहासे / एलर्जी" data-en="Acne / Allergy">मुंहासे / एलर्जी</span>
           </div>
         </div>
       </div>
 
-      <div class="info-card">
+      <!-- Bottom Safety Banner -->
+      <div class="info-banner">
         <div class="ico">🛡️</div>
         <div>
           <b data-hi="आपका स्वास्थ्य सबसे पहले" data-en="Your health comes first">आपका स्वास्थ्य सबसे पहले</b>
-          <p data-hi="यह ऐप केवल शैक्षणिक और शुरुआती जानकारी देता है। सटीक निदान और इलाज के लिए हमेशा विशेषज्ञ डॉक्टर से सलाह लें।" data-en="This app provides educational insights only. Always consult a qualified doctor for medical diagnosis.">यह ऐप केवल शैक्षणिक और शुरुआती जानकारी देता है। सटीक निदान और इलाज के लिए हमेशा विशेषज्ञ डॉक्टर से सलाह लें।</p>
+          <p data-hi="यह ऐप केवल शैक्षणिक जानकारी देता है। यह किसी बीमारी की पुष्टि, उसे खारिज या उसका इलाज नहीं करता। सटीक इलाज के लिए डॉक्टर से मिलें।" data-en="This app provides educational information only. It does not diagnose or treat any disease. Consult a doctor for medical care.">यह ऐप केवल शैक्षणिक जानकारी देता है। यह किसी बीमारी की पुष्टि, उसे खारिज या उसका इलाज नहीं करता। सटीक इलाज के लिए डॉक्टर से मिलें।</p>
         </div>
       </div>
     </section>
 
     <!-- 2. SCAN VIEW -->
     <section id="scan" class="view">
-      <div>
-        <button class="back-btn" onclick="showView('home')">← <span data-hi="होम पर जाएं" data-en="Back to Home">होम पर जाएं</span></button>
+      <div class="stack">
+        <div class="top-bar">
+          <button class="back-btn" onclick="showView('home')">← <span data-hi="वापस" data-en="Back">वापस</span></button>
+          <span style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px">OCUDERMA AI SCANNER</span>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-switch">
+          <button class="mode-btn active" id="tabSkin" onclick="openScan('skin')">🧴 <span data-hi="त्वचा जांच" data-en="Skin Scan">त्वचा जांच</span></button>
+          <button class="mode-btn" id="tabEye" onclick="openScan('eye')">👁️ <span data-hi="नेत्र जांच" data-en="Eye Scan">नेत्र जांच</span></button>
+        </div>
 
         <!-- Input Form -->
-        <div id="scanFormArea">
+        <div id="scanFormArea" class="stack">
           <div class="card">
-            <div class="card-title"><span id="scanEmoji">👁️</span> <span id="scanTitle">नेत्र जांच (Eye)</span></div>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px" id="scanSub">अच्छी रोशनी में बिना सीधे फ्लैश के साफ और नजदीकी फोटो लें।</p>
+            <div class="card-title"><span id="scanEmoji">🧴</span> <span id="scanTitle">त्वचा विश्लेषण</span></div>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px" id="scanSub">सामान्य जानकारी के लिए साफ फोटो चुनें।</p>
 
             <div class="upload-zone">
-              <div class="big" id="uploadBigIcon">📸</div>
-              <b data-hi="फोटो कैप्चर करें या गैलरी से चुनें" data-en="Capture or Choose a Photo">फोटो कैप्चर करें या गैलरी से चुनें</b>
-              <p data-hi="सुनिश्चित करें कि प्रभावित हिस्सा साफ दिखाई दे रहा हो" data-en="Ensure the affected area is clearly visible and well-lit">सुनिश्चित करें कि प्रभावित हिस्सा साफ दिखाई दे रहा हो</p>
+              <div class="big" id="uploadBig">🧴</div>
+              <b data-hi="फोटो जोड़ें" data-en="Add a photo">फोटो जोड़ें</b>
+              <p data-hi="अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।" data-en="Choose an image from your device. Avoid personal details.">अपने फोन से फोटो चुनें। फोटो में निजी जानकारी न रखें।</p>
 
               <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden onchange="handleFile(event)">
               <input id="galleryInput" type="file" accept="image/*" hidden onchange="handleFile(event)">
@@ -555,17 +610,27 @@ footer{
             </div>
           </div>
 
+          <!-- Symptoms Card -->
           <div class="card">
             <div class="card-title">📝 <span data-hi="लक्षण चुनें (वैकल्पिक)" data-en="Select Symptoms (Optional)">लक्षण चुनें (वैकल्पिक)</span></div>
             <div class="chips" id="symptomChips">
               <span class="chip" onclick="toggleChip(this)" data-hi="खुजली हो रही है" data-en="Itching">खुजली हो रही है</span>
               <span class="chip" onclick="toggleChip(this)" data-hi="लाली / जलन" data-en="Redness / Burning">लाली / जलन</span>
               <span class="chip" onclick="toggleChip(this)" data-hi="दर्द या सूजन" data-en="Pain or Swelling">दर्द या सूजन</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="पानी या मवाद आना" data-en="Watering / Discharge">पानी या मवाद आना</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="धुंधला दिखना" data-en="Blurred Vision">धुंधला दिखना</span>
-              <span class="chip" onclick="toggleChip(this)" data-hi="3 दिन से पुराना" data-en="More than 3 days">3 दिन से पुराना</span>
+              <span class="chip" onclick="toggleChip(this)" data-hi="पानी या मवाद" data-en="Discharge">पानी या मवाद</span>
+              <span class="chip" onclick="toggleChip(this)" data-hi="3 दिन से पुराना" data-en="3+ Days Old">3 दिन से पुराना</span>
             </div>
-            <input type="text" class="text-input" id="extraNote" placeholder="अन्य विवरण लिखें (जैसे: कल से हल्की चुभन है)...">
+            <input type="text" class="text-input" id="extraNote" placeholder="अन्य विवरण लिखें (जैसे: हल्की चुभन है)...">
+          </div>
+
+          <!-- Photo Quality Checklist -->
+          <div class="card">
+            <div class="card-title">💡 <span data-hi="अच्छी फोटो के लिए निर्देश" data-en="Photo Quality Guidelines">अच्छी फोटो के लिए निर्देश</span></div>
+            <ul class="guide-list">
+              <li>✅ <span data-hi="तेज और प्राकृतिक रोशनी में फोटो लें" data-en="Use bright, natural daylight">तेज और प्राकृतिक रोशनी में फोटो लें</span></li>
+              <li>✅ <span data-hi="कैमरे को प्रभावित हिस्से पर फोकस रखें" data-en="Keep camera focused on the affected spot">कैमरे को प्रभावित हिस्से पर फोकस रखें</span></li>
+              <li>✅ <span data-hi="धुंधली या बहुत दूर की फोटो अपलोड न करें" data-en="Avoid blurry or distant photos">धुंधली या बहुत दूर की फोटो अपलोड न करें</span></li>
+            </ul>
           </div>
 
           <button class="btn-primary" onclick="runAiAnalysis()">🔍 <span data-hi="AI से जांच शुरू करें" data-en="Start AI Analysis">AI से जांच शुरू करें</span></button>
@@ -574,11 +639,11 @@ footer{
         <!-- Loader -->
         <div class="card loader-box" id="loaderBox">
           <div class="spinner"></div>
-          <b style="color:var(--green-dark);font-size:15px" data-hi="OcuDerma AI फोटो की जांच कर रहा है..." data-en="OcuDerma AI is analyzing your photo...">OcuDerma AI फोटो की जांच कर रहा है...</b>
+          <b style="color:var(--green-dark);font-size:15px" data-hi="OcuDerma AI फोटो का विश्लेषण कर रहा है..." data-en="OcuDerma AI is analyzing your photo...">OcuDerma AI फोटो का विश्लेषण कर रहा है...</b>
           <p style="font-size:12.5px;color:var(--muted);margin-top:6px" data-hi="कृपया कुछ सेकंड प्रतीक्षा करें" data-en="Please wait a few seconds">कृपया कुछ सेकंड प्रतीक्षा करें</p>
         </div>
 
-        <!-- Result Area -->
+        <!-- AI Result -->
         <div class="card result-card" id="resultCard">
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:10px">
             <b style="font-size:16px;color:var(--green-dark)">📋 <span data-hi="AI स्वास्थ्य रिपोर्ट" data-en="AI Health Report">AI स्वास्थ्य रिपोर्ट</span></b>
@@ -588,101 +653,131 @@ footer{
           <div class="res-label" data-hi="संभावित स्थिति" data-en="Possible Conditions">संभावित स्थिति</div>
           <div class="res-val" id="resConditions" style="font-weight:800;color:var(--green-dark);font-size:16px"></div>
 
-          <div class="res-label" data-hi="विश्लेषण" data-en="Visual Observation">विश्लेषण</div>
+          <div class="res-label" data-hi="विश्लेषण" data-en="Observation">विश्लेषण</div>
           <div class="res-val" id="resExplanation"></div>
 
-          <div class="res-label" data-hi="प्राथमिक सावधानियां" data-en="Precautions & Care">प्राथमिक सावधानियां</div>
+          <div class="res-label" data-hi="प्राथमिक सावधानियां" data-en="Precautions">प्राथमिक सावधानियां</div>
           <ul class="res-list" id="resPrecautions"></ul>
 
-          <div class="res-label" data-hi="डॉक्टर से कब मिलें" data-en="When to See a Doctor">डॉक्टर से कब मिलें</div>
+          <div class="res-label" data-hi="डॉक्टर से कब मिलें" data-en="Doctor Advice">डॉक्टर से कब मिलें</div>
           <div class="res-val" id="resDoctor" style="font-weight:700"></div>
 
-          <div class="share-row">
-            <button class="btn-outline" onclick="copyReport()">📋 <span data-hi="कॉपी करें" data-en="Copy">कॉपी करें</span></button>
-            <button class="btn-outline" onclick="shareReport()">📤 <span data-hi="शेयर करें" data-en="Share">शेयर करें</span></button>
-          </div>
-
-          <button class="btn-primary" style="margin-top:12px" onclick="resetScanForm()">🔄 <span data-hi="नई जांच करें" data-en="New Scan">नई जांच करें</span></button>
+          <button class="btn-primary" style="margin-top:14px" onclick="resetScanForm()">🔄 <span data-hi="नई जांच करें" data-en="New Scan">नई जांच करें</span></button>
         </div>
       </div>
 
       <div class="notice-box" id="scanNotice">
-        ⚠️ <span data-hi="सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत नेत्र विशेषज्ञ को दिखाएं।" data-en="A regular eye photo cannot assess the retina. Seek urgent medical care for sudden vision loss, severe pain, or eye injury.">सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत नेत्र विशेषज्ञ को दिखाएं।</span>
+        ⚠️ <span data-hi="सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत चिकित्सा सहायता लें।" data-en="A regular eye photo cannot assess the retina. Seek urgent care for sudden vision loss, severe pain, or eye injury.">सामान्य आंख की फोटो से रेटिना की जांच नहीं हो सकती। अचानक दृष्टि कम होने, तेज दर्द या आंख में चोट लगने पर तुरंत चिकित्सा सहायता लें।</span>
       </div>
     </section>
 
-    <!-- 3. CARE LIBRARY VIEW -->
+    <!-- 3. CARE VIEW -->
     <section id="care" class="view">
-      <div>
-        <div class="section-head" style="margin-top:0">
-          <h2 data-hi="देखभाल और स्वास्थ्य गाइड" data-en="Care & Wellness Guide">देखभाल और स्वास्थ्य गाइड</h2>
-          <span>OcuDerma</span>
+      <div class="stack">
+        <div>
+          <div class="eyebrow" style="color:var(--green)">WELLNESS LIBRARY</div>
+          <h1 style="font-size:22px;color:var(--green-dark);margin:4px 0" data-hi="देखभाल और सुझाव" data-en="Care & guidance">देखभाल और सुझाव</h1>
+          <p style="font-size:12.5px;color:var(--muted)" data-hi="कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।" data-en="Simple general habits. Discuss personal concerns with a clinician.">कुछ सामान्य आदतें। अपनी समस्या के लिए योग्य डॉक्टर से सलाह लें।</p>
         </div>
 
-        <div class="list-stack">
-          <div class="feature-card">
-            <div class="ico">👁️</div>
-            <div>
-              <b data-hi="आंखों की दैनिक सुरक्षा" data-en="Daily Eye Protection">आंखों की दैनिक सुरक्षा</b>
-              <p data-hi="गंदे हाथों से आंखें न रगड़ें, मोबाइल/स्क्रीन से हर 20 मिनट में ब्रेक लें और तेज धूप में चश्मे का उपयोग करें।" data-en="Avoid rubbing eyes with unwashed hands, take 20-minute screen breaks, and wear UV sunglasses outdoors.">गंदे हाथों से आंखें न रगड़ें, मोबाइल/स्क्रीन से हर 20 मिनट में ब्रेक लें और तेज धूप में चश्मे का उपयोग करें।</p>
-            </div>
+        <div class="care-card">
+          <div class="ico">🧴</div>
+          <div>
+            <b data-hi="त्वचा की सामान्य देखभाल" data-en="Skin care basics">त्वचा की सामान्य देखभाल</b>
+            <p data-hi="हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।" data-en="Use gentle cleansing, avoid irritating products, and use sun protection suitable for you.">हल्के क्लींजर का उपयोग करें, जलन करने वाले उत्पादों से बचें और अपनी जरूरत के अनुसार धूप से सुरक्षा रखें।</p>
           </div>
+        </div>
 
-          <div class="feature-card">
-            <div class="ico">🧴</div>
-            <div>
-              <b data-hi="त्वचा की स्वच्छता और देखभाल" data-en="Skin Hygiene & Care">त्वचा की स्वच्छता और देखभाल</b>
-              <p data-hi="त्वचा को साफ और सूखा रखें, दूसरों के तौलिए या कपड़े साझा न करें, और बिना डॉक्टर की सलाह के स्टेरॉयड क्रीम न लगाएं।" data-en="Keep skin clean and dry, avoid sharing towels, and never apply steroid creams without medical advice.">त्वचा को साफ और सूखा रखें, दूसरों के तौलिए या कपड़े साझा न करें, और बिना डॉक्टर की सलाह के स्टेरॉयड क्रीम न लगाएं।</p>
-            </div>
+        <div class="care-card">
+          <div class="ico">👁️</div>
+          <div>
+            <b data-hi="आंखों की सामान्य देखभाल" data-en="Eye care basics">आंखों की सामान्य देखभाल</b>
+            <p data-hi="स्क्रीन से बीच-बीच में विराम लें (20-20-20 नियम), आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।" data-en="Take regular screen breaks, avoid rubbing your eyes, and arrange routine eye checks.">स्क्रीन से बीच-बीच में विराम लें (20-20-20 नियम), आंखें रगड़ने से बचें और नियमित आंखों की जांच करवाएँ।</p>
           </div>
+        </div>
 
-          <div class="feature-card">
-            <div class="ico">📸</div>
-            <div>
-              <b data-hi="सटीक AI स्कैन के लिए टिप्स" data-en="Tips for Accurate AI Scan">सटीक AI स्कैन के लिए टिप्स</b>
-              <p data-hi="दिन की प्राकृतिक रोशनी में फोटो लें, कैमरे का लेंस साफ रखें और प्रभावित हिस्से को फोकस करके ही फोटो अपलोड करें।" data-en="Use natural daylight, clean your camera lens, and focus clearly on the affected area before uploading.">दिन की प्राकृतिक रोशनी में फोटो लें, कैमरे का लेंस साफ रखें और प्रभावित हिस्से को फोकस करके ही फोटो अपलोड करें।</p>
-            </div>
+        <div class="care-card">
+          <div class="ico">🩺</div>
+          <div>
+            <b data-hi="डॉक्टर से कब मिलें" data-en="When to seek help">डॉक्टर से कब मिलें</b>
+            <p data-hi="लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर तुरंत विशेषज्ञ डॉक्टर से सलाह लें।" data-en="Get professional advice for persistent, worsening, painful, or changing symptoms.">लगातार रहने वाले, बढ़ते हुए, दर्द वाले या बदलते लक्षणों पर तुरंत विशेषज्ञ डॉक्टर से सलाह लें।</p>
           </div>
+        </div>
 
-          <div class="feature-card">
-            <div class="ico">🩺</div>
-            <div>
-              <b data-hi="आपातकालीन संकेत (Red Flags)" data-en="Emergency Red Flags">आपातकालीन संकेत (Red Flags)</b>
-              <p data-hi="तेज बुखार, तेजी से फैलती सूजन, आंख से मवाद आना या दिखना बंद होने पर तुरंत नजदीकी अस्पताल जाएं।" data-en="Seek immediate hospital care for high fever, rapidly spreading swelling, pus discharge, or sudden vision loss.">तेज बुखार, तेजी से फैलती सूजन, आंख से मवाद आना या दिखना बंद होने पर तुरंत नजदीकी अस्पताल जाएं।</p>
-            </div>
+        <!-- Do's and Don'ts Grid -->
+        <div class="dos-donts">
+          <div class="dd-box dd-do">
+            <b>✅ <span data-hi="क्या करें (Do's)" data-en="Do's">क्या करें (Do's)</span></b>
+            <span data-hi="• साफ पानी से चेहरा धोएं<br>• अलग तौलिया रखें<br>• पर्याप्त पानी पिएं" data-en="• Wash with clean water<br>• Use separate towel<br>• Stay hydrated">• साफ पानी से चेहरा धोएं<br>• अलग तौलिया रखें<br>• पर्याप्त पानी पिएं</span>
           </div>
+          <div class="dd-box dd-dont">
+            <b>❌ <span data-hi="क्या न करें (Don'ts)" data-en="Don'ts">क्या न करें (Don'ts)</span></b>
+            <span data-hi="• गंदे हाथ आंख पर न लगाएं<br>• बिना सलाह क्रीम न लगाएं<br>• दाने न खुरचें" data-en="• Don't touch eyes with dirty hands<br>• Avoid unprescribed creams<br>• Don't scratch rashes">• गंदे हाथ आंख पर न लगाएं<br>• बिना सलाह क्रीम न लगाएं<br>• दाने न खुरचें</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <div class="ico">🚑</div>
+        <div>
+          <b data-hi="आपातकालीन हेल्पलाइन (भारत)" data-en="Emergency Helpline (India)">आपातकालीन हेल्पलाइन (भारत)</b>
+          <p data-hi="किसी भी गंभीर मेडिकल इमरजेंसी में तुरंत 108 या 112 पर कॉल करें और नजदीकी अस्पताल जाएं।" data-en="In any severe medical emergency, call 108 or 112 immediately.">किसी भी गंभीर मेडिकल इमरजेंसी में तुरंत 108 या 112 पर कॉल करें और नजदीकी अस्पताल जाएं।</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. HISTORY / ACTIVITY VIEW -->
+    <!-- 4. ACTIVITY VIEW -->
     <section id="history" class="view">
-      <div>
-        <div class="section-head" style="margin-top:0">
-          <h2 data-hi="पिछली जांचें (Activity)" data-en="Recent Activity">पिछली जांचें (Activity)</h2>
-          <button class="back-btn" style="margin:0;padding:5px 10px" onclick="clearHistory()" data-hi="साफ करें" data-en="Clear All">साफ करें</button>
+      <div class="stack">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div class="eyebrow" style="color:var(--green)">YOUR DEVICE</div>
+            <h1 style="font-size:22px;color:var(--green-dark);margin-top:4px" data-hi="गतिविधि" data-en="Activity">गतिविधि</h1>
+          </div>
+          <button class="back-btn" onclick="clearHistory()" data-hi="रिकॉर्ड साफ करें" data-en="Clear All">रिकॉर्ड साफ करें</button>
         </div>
 
-        <div class="list-stack" id="historyList"></div>
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong id="totalScansCount">0</strong>
+            <span data-hi="कुल AI जांचें" data-en="Total AI Scans">कुल AI जांचें</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span data-hi="ऑन-डिवाइस प्राइवेसी" data-en="Local Privacy">ऑन-डिवाइस प्राइवेसी</span>
+          </div>
+        </div>
+
+        <!-- History List Container -->
+        <div class="stack" id="historyList"></div>
+
+        <!-- Quick Action Card -->
+        <div class="card" style="text-align:center">
+          <div style="font-size:28px;margin-bottom:6px">🩺</div>
+          <b style="font-size:15px;color:var(--green-dark);display:block;margin-bottom:4px" data-hi="नई स्वास्थ्य जांच शुरू करें" data-en="Start a New Health Check">नई स्वास्थ्य जांच शुरू करें</b>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:12px" data-hi="त्वचा या आंखों की फोटो अपलोड करके तुरंत AI सुझाव पाएं।" data-en="Upload a skin or eye photo to get instant AI wellness insights.">त्वचा या आंखों की फोटो अपलोड करके तुरंत AI सुझाव पाएं।</p>
+          <button class="btn-primary" onclick="openScan('skin')">📷 <span data-hi="स्कैनर खोलें" data-en="Open Scanner">स्कैनर खोलें</span></button>
+        </div>
       </div>
 
-      <div class="info-card">
+      <div class="info-banner">
         <div class="ico">🔒</div>
         <div>
-          <b data-hi="आपका डेटा आपके फोन में" data-en="Stored Locally on Device">आपका डेटा आपके फोन में</b>
-          <p data-hi="आपकी रिपोर्ट हिस्ट्री केवल इसी मोबाइल ब्राउज़र में सुरक्षित रहती है और किसी बाहरी सर्वर पर सेव नहीं होती।" data-en="Your scan history is saved only in this device browser and is never stored on external servers.">आपकी रिपोर्ट हिस्ट्री केवल इसी मोबाइल ब्राउज़र में सुरक्षित रहती है और किसी बाहरी सर्वर पर सेव नहीं होती।</p>
+          <b data-hi="गोपनीयता का ध्यान" data-en="Privacy by design">गोपनीयता का ध्यान</b>
+          <p data-hi="आपकी जांच हिस्ट्री केवल इसी डिवाइस के ब्राउज़र में सुरक्षित रहती है। किसी बाहरी सर्वर पर आपकी फोटो सेव नहीं की जाती।" data-en="Your scan history stays locally in this browser. Photos are never stored on external servers.">आपकी जांच हिस्ट्री केवल इसी डिवाइस के ब्राउज़र में सुरक्षित रहती है। किसी बाहरी सर्वर पर आपकी फोटो सेव नहीं की जाती।</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation Footer -->
   <footer>
     <button class="nav active" data-view="home" onclick="showView('home')">
       <strong>⌂</strong>
       <span data-hi="होम" data-en="Home">होम</span>
     </button>
-    <button class="nav" data-view="scan" onclick="openScan('eye')">
+    <button class="nav" data-view="scan" onclick="openScan('skin')">
       <strong>▣</strong>
       <span data-hi="स्कैन" data-en="Scan">स्कैन</span>
     </button>
@@ -697,11 +792,11 @@ footer{
   </footer>
 </div>
 
-<!-- API Key Modal -->
+<!-- API Key Setup Modal -->
 <div class="modal" id="apiModal">
   <div class="modal-box">
     <h3>🔑 Google Gemini API Key</h3>
-    <p data-hi="AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह केवल आपके फोन में सेव रहेगी।" data-en="Enter your Gemini API Key to enable AI vision screening. It stays stored safely on your device.">AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह केवल आपके फोन में सेव रहेगी।</p>
+    <p data-hi="AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।" data-en="Enter your Gemini API Key to enable AI vision screening. It stays stored safely on your device.">AI विज़न जांच चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।</p>
     <input type="password" class="text-input" id="apiKeyInput" placeholder="AIzaSy...">
     <div class="btn-row" style="margin-top:14px">
       <button class="btn-outline" onclick="closeApiModal()" data-hi="रद्द करें" data-en="Cancel">रद्द करें</button>
@@ -712,18 +807,17 @@ footer{
 
 <script>
 let currentLang = 'hi';
-let currentType = 'eye';
+let currentType = 'skin';
 let base64Image = '';
-let lastReportText = '';
 
-const scanMeta = {
-  eye: {
-    hi: ['नेत्र जांच (Eye)', 'अच्छी रोशनी में बिना सीधे फ्लैश के आंख के प्रभावित हिस्से की साफ फोटो लें।', '👁️'],
-    en: ['Eye Screening', 'Take a clear close-up photo of the eye in good lighting without direct flash.', '👁️']
-  },
+const translations = {
   skin: {
-    hi: ['त्वचा जांच (Skin)', 'त्वचा के प्रभावित हिस्से पर सीधी रोशनी रखें और फोकस करके साफ फोटो लें।', '🖐️'],
-    en: ['Skin Analysis', 'Ensure direct lighting on the affected skin area and capture a focused photo.', '🖐️']
+    hi: ['त्वचा विश्लेषण', 'सामान्य जानकारी के लिए साफ फोटो चुनें।', '🧴'],
+    en: ['Skin Analysis', 'Upload a clear photo to view general educational guidance.', '🧴']
+  },
+  eye: {
+    hi: ['आंखों की देखभाल', 'प्रीव्यू और आंखों के सामान्य स्वास्थ्य की जानकारी के लिए फोटो चुनें।', '👁️'],
+    en: ['Eye Wellness', 'Choose an eye photo for preview and general eye-health information.', '👁️']
   }
 };
 
@@ -736,11 +830,13 @@ function showView(id) {
 
 function openScan(type) {
   currentType = type;
-  const info = scanMeta[type][currentLang];
-  document.getElementById('scanTitle').textContent = info[0];
-  document.getElementById('scanSub').textContent = info[1];
-  document.getElementById('scanEmoji').textContent = info[2];
-  document.getElementById('uploadBigIcon').textContent = info[2];
+  const t = translations[type][currentLang];
+  document.getElementById('scanTitle').textContent = t[0];
+  document.getElementById('scanSub').textContent = t[1];
+  document.getElementById('scanEmoji').textContent = t[2];
+  document.getElementById('uploadBig').textContent = t[2];
+  document.getElementById('tabSkin').classList.toggle('active', type === 'skin');
+  document.getElementById('tabEye').classList.toggle('active', type === 'eye');
   document.getElementById('scanNotice').style.display = type === 'eye' ? 'block' : 'none';
   resetScanForm();
   showView('scan');
@@ -748,8 +844,8 @@ function openScan(type) {
 }
 
 function handleFile(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
+  const f = e.target.files && e.target.files[0];
+  if (!f || !f.type.startsWith('image/')) return;
   const reader = new FileReader();
   reader.onload = function(ev) {
     const img = new Image();
@@ -769,7 +865,7 @@ function handleFile(e) {
     };
     img.src = ev.target.result;
   };
-  reader.readAsDataURL(file);
+  reader.readAsDataURL(f);
 }
 
 function clearPhoto() {
@@ -787,7 +883,7 @@ function resetScanForm() {
   clearPhoto();
   document.querySelectorAll('.chip.selected').forEach(c => c.classList.remove('selected'));
   document.getElementById('extraNote').value = '';
-  document.getElementById('scanFormArea').style.display = 'block';
+  document.getElementById('scanFormArea').style.display = 'flex';
   document.getElementById('loaderBox').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
 }
@@ -809,11 +905,11 @@ function saveApiKey() {
   }
 }
 
-/* Gemini AI Analysis */
+/* AI Analysis */
 async function runAiAnalysis() {
   const apiKey = localStorage.getItem('ocuderma_gemini_key');
   if (!apiKey) {
-    alert(currentLang === 'hi' ? 'कृपया पहले ऊपर 🔑 API बटन दबाकर अपनी Gemini API Key डालें।' : 'Please enter your Gemini API Key via the 🔑 API button first.');
+    alert(currentLang === 'hi' ? 'कृपया पहले ऊपर 🔑 API बटन दबाकर अपनी Gemini API Key डालें।' : 'Please enter your Gemini API Key via 🔑 API button first.');
     openApiModal();
     return;
   }
@@ -831,8 +927,8 @@ async function runAiAnalysis() {
   document.getElementById('loaderBox').style.display = 'block';
 
   const prompt = `You are OcuDerma AI, a medical screening assistant for preliminary educational insights on eye and skin images.
-Scan Category: ${currentType.toUpperCase()}
-User Symptoms: ${symptoms}
+Category: ${currentType.toUpperCase()}
+Symptoms: ${symptoms}
 Analyze the image and symptoms. Respond strictly in ${outLang} in valid JSON format ONLY:
 {
   "possible_conditions": ["Primary possibility", "Secondary possibility"],
@@ -863,11 +959,11 @@ Do not prescribe specific antibiotics, steroids, or prescription drugs.`;
 
     const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
     displayResult(parsed);
-    saveToHistory(parsed);
+    saveHistory(parsed);
   } catch (err) {
     alert((currentLang === 'hi' ? 'विश्लेषण त्रुटि: ' : 'Analysis failed: ') + err.message);
     document.getElementById('loaderBox').style.display = 'none';
-    document.getElementById('scanFormArea').style.display = 'block';
+    document.getElementById('scanFormArea').style.display = 'flex';
   }
 }
 
@@ -889,8 +985,7 @@ function displayResult(r) {
     badge.textContent = currentLang === 'hi' ? '🟢 सामान्य देखभाल' : '🟢 General Care';
   }
 
-  const condText = (r.possible_conditions || []).join(' / ');
-  document.getElementById('resConditions').textContent = condText;
+  document.getElementById('resConditions').textContent = (r.possible_conditions || []).join(' / ');
   document.getElementById('resExplanation').textContent = r.explanation || '';
 
   const ul = document.getElementById('resPrecautions');
@@ -902,30 +997,12 @@ function displayResult(r) {
   });
 
   document.getElementById('resDoctor').textContent = r.doctor_advice || '';
-
-  lastReportText = `OcuDerma AI Report (${currentType.toUpperCase()})\n• स्थिति: ${condText}\n• विश्लेषण: ${r.explanation}\n• सलाह: ${r.doctor_advice}`;
 }
 
-function copyReport() {
-  if (!lastReportText) return;
-  navigator.clipboard.writeText(lastReportText);
-  alert(currentLang === 'hi' ? 'रिपोर्ट कॉपी हो गई!' : 'Report copied!');
-}
-
-function shareReport() {
-  if (!lastReportText) return;
-  if (navigator.share) {
-    navigator.share({ title: 'OcuDerma AI Report', text: lastReportText });
-  } else {
-    copyReport();
-  }
-}
-
-/* Local History */
-function saveToHistory(r) {
+function saveHistory(r) {
   const list = JSON.parse(localStorage.getItem('ocuderma_history') || '[]');
   list.unshift({
-    type: currentType === 'eye' ? '👁️ नेत्र जांच (Eye)' : '🖐️ त्वचा जांच (Skin)',
+    type: currentType === 'eye' ? '👁️ आंखों की जांच (Eye)' : '🧴 त्वचा विश्लेषण (Skin)',
     conditions: (r.possible_conditions || []).join(', '),
     explanation: r.explanation || '',
     date: new Date().toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' })
@@ -934,10 +1011,11 @@ function saveToHistory(r) {
 }
 
 function renderHistory() {
-  const container = document.getElementById('historyList');
   const list = JSON.parse(localStorage.getItem('ocuderma_history') || '[]');
+  document.getElementById('totalScansCount').textContent = list.length;
+  const container = document.getElementById('historyList');
   if (!list.length) {
-    container.innerHTML = `<div class="info-card"><div class="ico">📭</div><div><b>${currentLang === 'hi' ? 'अभी कोई रिकॉर्ड नहीं है' : 'No scan history yet'}</b><p>${currentLang === 'hi' ? 'जब आप कोई जांच करेंगे, तो उसकी रिपोर्ट यहां दिखाई देगी।' : 'Your completed AI scan summaries will appear here.'}</p></div></div>`;
+    container.innerHTML = `<div class="info-banner"><div class="ico">📭</div><div><b>${currentLang === 'hi' ? 'अभी कोई पिछली जांच नहीं है' : 'No scan records yet'}</b><p>${currentLang === 'hi' ? 'जब आप कोई AI जांच करेंगे, तो उसकी पूरी रिपोर्ट यहां सेव हो जाएगी।' : 'Your completed AI scan reports will automatically appear here.'}</p></div></div>`;
     return;
   }
   container.innerHTML = list.map(item => `
@@ -957,7 +1035,7 @@ function clearHistory() {
   renderHistory();
 }
 
-/* Language Toggle */
+/* Bilingual Toggle */
 document.getElementById('langBtn').addEventListener('click', () => {
   currentLang = currentLang === 'hi' ? 'en' : 'hi';
   document.documentElement.lang = currentLang;
@@ -966,18 +1044,15 @@ document.getElementById('langBtn').addEventListener('click', () => {
   });
   document.getElementById('langBtn').textContent = currentLang === 'hi' ? 'EN | हिंदी' : 'हिंदी | EN';
   if (document.getElementById('scan').classList.contains('active')) {
-    const info = scanMeta[currentType][currentLang];
-    document.getElementById('scanTitle').textContent = info[0];
-    document.getElementById('scanSub').textContent = info[1];
+    const t = translations[currentType][currentLang];
+    document.getElementById('scanTitle').textContent = t[0];
+    document.getElementById('scanSub').textContent = t[1];
   }
   if (document.getElementById('history').classList.contains('active')) renderHistory();
 });
 
-/* Hardware Back Button Handling */
 window.addEventListener('popstate', () => {
-  if (!document.getElementById('home').classList.contains('active')) {
-    showView('home');
-  }
+  if (!document.getElementById('home').classList.contains('active')) showView('home');
 });
 </script>
 </body>
