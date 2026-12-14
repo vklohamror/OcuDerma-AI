@@ -45,7 +45,7 @@ button,input,select{font:inherit;color:var(--ink)}
   padding-bottom:calc(96px + env(safe-area-inset-bottom));
 }
 
-/* Header with Share Icon & Language Selector */
+/* Header */
 header{
   height:70px;
   padding:0 12px;
@@ -107,7 +107,7 @@ header{
   font-size:12.5px;
   font-weight:800;
   outline:none;
-  max-width:128px;
+  max-width:130px;
 }
 .lang-select option{color:#020617;background:#ffffff}
 
@@ -1050,7 +1050,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
       </div>
 
       <div class="notice-box" id="scanNotice">
-        ⚠️ <span id="deptWarningText" data-i18n="upload_sub">अच्छी रोशनी में बिना फ्लैश के साफ फोटो लें।</span>
+        ⚠️ <span data-i18n="upload_sub">अच्छी रोशनी में बिना फ्लैश के साफ फोटो लें।</span>
       </div>
     </section>
 
@@ -1062,67 +1062,64 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         <p style="margin-bottom:0" data-i18n="care_sub">आंख, त्वचा, बाल और नाखूनों की सुरक्षा के प्रमाणित दैनिक नियम।</p>
       </div>
 
-      <!-- Daily 4-Step Routine -->
       <div class="card">
         <div class="card-title">🌅 <span data-i18n="routine_title">दैनिक 4-चरण सुरक्षा रूटीन</span></div>
         <div class="routine-grid">
           <div class="routine-box">
             <span>💧</span>
-            <b data-i18n="r1_t">1. स्वच्छता (Hygiene)</b>
+            <b data-i18n="r1_t">1. स्वच्छता</b>
             <small data-i18n="r1_d">सुबह-शाम साफ पानी से चेहरा और आंखें धोएं।</small>
           </div>
           <div class="routine-box">
             <span>🥗</span>
-            <b data-i18n="r2_t">2. पोषण (Nutrition)</b>
+            <b data-i18n="r2_t">2. पोषण</b>
             <small data-i18n="r2_d">विटामिन A, C, E, बायोटिन और आयरन युक्त भोजन लें।</small>
           </div>
           <div class="routine-box">
             <span>🕶️</span>
-            <b data-i18n="r3_t">3. धूप से बचाव (UV)</b>
-            <small data-i18n="r3_d">तेज धूप और धूल में चश्मा व सनस्क्रीन का उपयोग करें।</small>
+            <b data-i18n="r3_t">3. धूप से बचाव</b>
+            <small data-i18n="r3_d">तेज धूप और धूल में चश्मा व सनस्क्रीन लगाएं।</small>
           </div>
           <div class="routine-box">
             <span>😴</span>
-            <b data-i18n="r4_t">4. आराम (Screen Break)</b>
-            <small data-i18n="r4_d">हर 20 मिनट स्क्रीन के बाद 20 सेकंड आंखों को आराम दें।</small>
+            <b data-i18n="r4_t">4. आंखों को आराम</b>
+            <small data-i18n="r4_d">हर 20 मिनट स्क्रीन के बाद 20 सेकंड दूर देखें।</small>
           </div>
         </div>
       </div>
 
-      <!-- 4 Department Detailed Cards -->
       <div class="care-card">
         <div class="ico">👁️</div>
         <div>
-          <b data-i18n="c1_t">नेत्र सुरक्षा नियम (Eye Care)</b>
-          <p data-i18n="c1_d">गंदे हाथों से आंखें न रगड़ें, कॉन्टैक्ट लेंस साफ रखें और धुंधला दिखने या तेज दर्द पर तुरंत नेत्र विशेषज्ञ से मिलें।</p>
+          <b data-i18n="c1_t">नेत्र सुरक्षा नियम</b>
+          <p data-i18n="c1_d">गंदे हाथों से आंखें न रगड़ें और तेज दर्द या धुंधलेपन पर तुरंत नेत्र विशेषज्ञ से मिलें।</p>
         </div>
       </div>
 
       <div class="care-card">
         <div class="ico">🧴</div>
         <div>
-          <b data-i18n="c2_t">त्वचा स्वच्छता एवं बचाव (Skin Care)</b>
-          <p data-i18n="c2_d">त्वचा को सूखा और साफ रखें। अपना तौलिया या कपड़े साझा न करें और बिना डॉक्टर की सलाह के स्टेरॉयड क्रीम न लगाएं।</p>
+          <b data-i18n="c2_t">त्वचा स्वच्छता एवं बचाव</b>
+          <p data-i18n="c2_d">त्वचा को सूखा और साफ रखें। अपना तौलिया साझा न करें और बिना सलाह स्टेरॉयड क्रीम न लगाएं।</p>
         </div>
       </div>
 
       <div class="care-card">
         <div class="ico">💇‍♂️</div>
         <div>
-          <b data-i18n="c3_t">बाल और स्कैल्प की देखभाल (Hair & Scalp)</b>
-          <p data-i18n="c3_d">हफ्ते में 2-3 बार हल्के शैम्पू से स्कैल्प साफ रखें। गीले बालों में जोर से कंघी न करें और तनाव कम रखें।</p>
+          <b data-i18n="c3_t">बाल और स्कैल्प देखभाल</b>
+          <p data-i18n="c3_d">हफ्ते में 2-3 बार हल्के शैम्पू से स्कैल्प साफ रखें और गीले बालों में जोर से कंघी न करें।</p>
         </div>
       </div>
 
       <div class="care-card">
         <div class="ico">💅</div>
         <div>
-          <b data-i18n="c4_t">नाखूनों का स्वास्थ्य (Nail Health)</b>
-          <p data-i18n="c4_d">नाखूनों को साफ व सूखा रखें। नाखून का रंग पीला, नीला या काला पड़ने पर तुरंत डॉक्टर से जांच कराएं।</p>
+          <b data-i18n="c4_t">नाखूनों का स्वास्थ्य</b>
+          <p data-i18n="c4_d">नाखूनों को साफ व सूखा रखें। नाखून का रंग पीला, नीला या काला पड़ने पर तुरंत डॉक्टर दिखाएं।</p>
         </div>
       </div>
 
-      <!-- Do's and Don'ts -->
       <div class="dos-donts">
         <div class="dd-box dd-do">
           <b>✅ <span data-i18n="dos_t">क्या करें (Do's)</span></b>
@@ -1134,7 +1131,6 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         </div>
       </div>
 
-      <!-- Share & Emergency Card -->
       <div class="card" style="text-align:center">
         <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:5px" data-i18n="share_card_t">दूसरों की मदद करें — ऐप शेयर करें</b>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px" data-i18n="share_card_d">अपने परिवार और दोस्तों को OcuDerma AI भेजें ताकि वे भी घर बैठे शुरुआती जांच कर सकें।</p>
@@ -1242,7 +1238,6 @@ const languageNames = {
   zh: 'Chinese (中文)', id: 'Indonesian', tr: 'Turkish (Türkçe)', sw: 'Swahili'
 };
 
-/* Complete UI Translations so NO string remains untranslated */
 const fullTranslations = {
   hi: {
     brand_sub:"स्मार्ट स्वास्थ्य रक्षक", hero_tag:"4-IN-1 AI DIAGNOSTIC LAB",
@@ -1393,6 +1388,125 @@ const fullTranslations = {
     new_check_t:"નવી લેબોરેટરી તપાસ શરૂ કરો", new_check_d:"તરત ફોટો અપલોડ કરો અને PDF રિપોર્ટ મેળવો.",
     priv_t:"100% ઓન-ડિવાઇસ પ્રાઇવસી", priv_d:"તમારા બધા રિપોર્ટ માત્ર તમારા ફોનમાં જ સુરક્ષિત રહે છે.",
     nav_home:"હોમ", nav_scan:"સ્કેન", nav_care:"સંભાળ", nav_rec:"રેકોર્ડ"
+  },
+  ar: {
+    brand_sub:"حارس الصحة الذكي", hero_title:"فحص ذكي بالذكاء الاصطناعي للعين والجلد والشعر والأظافر",
+    start_scan_btn:"📷 ابدأ الفحص", share_app_btn:"📤 مشاركة التطبيق", choose_scan:"اختر قسم الفحص",
+    skin_title:"الجلد", eye_title:"العين", hair_title:"الشعر", nail_title:"الأظافر",
+    care_heading:"دليل العناية والصحة", routine_title:"روتين الحماية اليومي",
+    rec_heading:"سجل التقارير", nav_home:"الرئيسية", nav_scan:"فحص", nav_care:"العناية", nav_rec:"السجلات"
+  },
+  ur: {
+    brand_sub:"اسمارٹ ہیلتھ گارڈ", hero_title:"آنکھ، جلد، بال اور ناخن کا اسمارٹ AI معائنہ",
+    start_scan_btn:"📷 معائنہ شروع کریں", share_app_btn:"📤 شیئر کریں", choose_scan:"شعبہ منتخب کریں",
+    skin_title:"جلد", eye_title:"آنکھ", hair_title:"بال", nail_title:"ناخن",
+    care_heading:"صحت اور دیکھ بھال گائیڈ", routine_title:"روزانہ حفاظتی معمول",
+    rec_heading:"رپورٹ ریکارڈ", nav_home:"ہوم", nav_scan:"اسکین", nav_care:"دیکھ بھال", nav_rec:"ریکارڈ"
+  },
+  tr: {
+    brand_sub:"AKILLI SAĞLIK KORUYUCU", hero_title:"Göz, Cilt, Saç ve Tırnak için Akıllı Yapay Zeka Taraması",
+    start_scan_btn:"📷 Taramayı Başlat", share_app_btn:"📤 Uygulamayı Paylaş", choose_scan:"Bölüm Seçin",
+    skin_title:"Cilt (Skin)", eye_title:"Göz (Eye)", hair_title:"Saç (Hair)", nail_title:"Tırnak (Nails)",
+    care_heading:"Bakım ve Sağlık Rehberi", routine_title:"Günlük 4 Adımlı Koruma Rutini",
+    rec_heading:"Rapor Kayıtları", nav_home:"Ana Sayfa", nav_scan:"Tara", nav_care:"Bakım", nav_rec:"Kayıtlar"
+  },
+  zh: {
+    brand_sub:"智能健康卫士", hero_title:"眼部、皮肤、头发和指甲的智能 AI 筛查",
+    start_scan_btn:"📷 开始筛查", share_app_btn:"📤 分享应用", choose_scan:"选择检查科室",
+    skin_title:"皮肤 (Skin)", eye_title:"眼部 (Eye)", hair_title:"头发 (Hair)", nail_title:"指甲 (Nails)",
+    care_heading:"护理与健康指南", routine_title:"每日4步防护常规",
+    rec_heading:"报告记录", nav_home:"首页", nav_scan:"扫描", nav_care:"护理", nav_rec:"记录"
+  },
+  ja: {
+    brand_sub:"スマート健康ガード", hero_title:"目・皮膚・髪・爪のスマートAIスクリーニング",
+    start_scan_btn:"📷 検査を開始", share_app_btn:"📤 アプリを共有", choose_scan:"検査部門を選択",
+    skin_title:"皮膚 (Skin)", eye_title:"目 (Eye)", hair_title:"髪 (Hair)", nail_title:"爪 (Nails)",
+    care_heading:"ケア＆健康ガイド", routine_title:"毎日の4ステップ保護ルーティン",
+    rec_heading:"レポート記録", nav_home:"ホーム", nav_scan:"スキャン", nav_care:"ケア", nav_rec:"記録"
+  },
+  es: {
+    brand_sub:"GUARDIÁN DE SALUD IA", hero_title:"Examen Inteligente IA de Ojos, Piel, Cabello y Uñas",
+    start_scan_btn:"📷 Iniciar Examen", share_app_btn:"📤 Compartir App", choose_scan:"Elegir Departamento",
+    skin_title:"Piel", eye_title:"Ojos", hair_title:"Cabello", nail_title:"Uñas",
+    care_heading:"Guía de Cuidado y Salud", routine_title:"Rutina Diaria de 4 Pasos",
+    rec_heading:"Registros de Informes", nav_home:"Inicio", nav_scan:"Escanear", nav_care:"Cuidado", nav_rec:"Registros"
+  },
+  fr: {
+    brand_sub:"GARDE SANTÉ INTELLIGENT", hero_title:"Analyse IA des Yeux, Peau, Cheveux et Ongles",
+    start_scan_btn:"📷 Démarrer", share_app_btn:"📤 Partager", choose_scan:"Choisir un Département",
+    skin_title:"Peau", eye_title:"Yeux", hair_title:"Cheveux", nail_title:"Ongles",
+    care_heading:"Guide de Soins et Santé", routine_title:"Routine Quotidienne en 4 Étapes",
+    rec_heading:"Dossiers Médicaux", nav_home:"Accueil", nav_scan:"Scanner", nav_care:"Soins", nav_rec:"Dossiers"
+  },
+  bn: {
+    brand_sub:"স্মার্ট স্বাস্থ্য রক্ষক", hero_title:"চোখ, ত্বক, চুল ও নখের স্মার্ট AI পরীক্ষা",
+    start_scan_btn:"📷 পরীক্ষা শুরু করুন", share_app_btn:"📤 শেয়ার করুন", choose_scan:"বিভাগ বেছে নিন",
+    skin_title:"ত্বক", eye_title:"চোখ", hair_title:"চুল", nail_title:"নখ",
+    care_heading:"স্বাস্থ্য ও যত্ন গাইড", routine_title:"দৈনিক ৪-ধাপের সুরক্ষা রুটিন",
+    rec_heading:"রিপোর্ট রেকর্ড", nav_home:"হোম", nav_scan:"স্ক্যান", nav_care:"যত্ন", nav_rec:"রেকর্ড"
+  },
+  ta: {
+    brand_sub:"ஸ்மார்ட் சுகாதார காவலன்", hero_title:"கண், தோல், முடி மற்றும் நகத்திற்கான AI பரிசோதனை",
+    start_scan_btn:"📷 தொடங்கு", share_app_btn:"📤 பகிர்", choose_scan:"பிரிவைத் தேர்ந்தெடுக்கவும்",
+    skin_title:"தோல்", eye_title:"கண்", hair_title:"முடி", nail_title:"நகம்",
+    care_heading:"சுகாதார வழிகாட்டி", routine_title:"தினசரி 4-படி பாதுகாப்பு",
+    rec_heading:"அறிக்கை பதிவுகள்", nav_home:"முகப்பு", nav_scan:"ஸ்கேன்", nav_care:"பராமரிப்பு", nav_rec:"பதிவுகள்"
+  },
+  te: {
+    brand_sub:"స్మార్ట్ ఆరోగ్య రక్షకుడు", hero_title:"కన్ను, చర్మం, జుట్టు & గోళ్ల స్మార్ట్ AI పరీక్ష",
+    start_scan_btn:"📷 ప్రారంభించండి", share_app_btn:"📤 షేర్ చేయండి", choose_scan:"విభాగాన్ని ఎంచుకోండి",
+    skin_title:"చర్మం", eye_title:"కన్ను", hair_title:"జుట్టు", nail_title:"గోళ్లు",
+    care_heading:"ఆరోగ్య మార్గదర్శి", routine_title:"రోజువారీ 4-దశల రక్షణ",
+    rec_heading:"రిపోర్ట్ రికార్డులు", nav_home:"హోమ్", nav_scan:"స్కాన్", nav_care:"సంరక్షణ", nav_rec:"రికార్డులు"
+  },
+  mr: {
+    brand_sub:"स्मार्ट आरोग्य रक्षक", hero_title:"डोळे, त्वचा, केस आणि नखांची स्मार्ट AI तपासणी",
+    start_scan_btn:"📷 तपासणी सुरू करा", share_app_btn:"📤 शेअर करा", choose_scan:"विभाग निवडा",
+    skin_title:"त्वचा", eye_title:"डोळे", hair_title:"केस", nail_title:"नखे",
+    care_heading:"आरोग्य मार्गदर्शक", routine_title:"दैनिक ४-टप्प्यांची काळजी",
+    rec_heading:"रिपोर्ट रेकॉर्ड", nav_home:"होम", nav_scan:"स्कॅन", nav_care:"काळजी", nav_rec:"रेकॉर्ड"
+  },
+  pa: {
+    brand_sub:"ਸਮਾਰਟ ਸਿਹਤ ਰੱਖਿਅਕ", hero_title:"ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸਮਾਰਟ AI ਜਾਂਚ",
+    start_scan_btn:"📷 ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ", share_app_btn:"📤 ਸ਼ੇਅਰ ਕਰੋ", choose_scan:"ਵਿਭਾਗ ਚੁਣੋ",
+    skin_title:"ਚਮੜੀ", eye_title:"ਅੱਖਾਂ", hair_title:"ਵਾਲ", nail_title:"ਨਹੁੰ",
+    care_heading:"ਸਿਹਤ ਗਾਈਡ", routine_title:"ਰੋਜ਼ਾਨਾ 4-ਕਦਮ ਸੁਰੱਖਿਆ",
+    rec_heading:"ਰਿਪੋਰਟ ਰਿਕਾਰਡ", nav_home:"ਹੋਮ", nav_scan:"ਸਕੈਨ", nav_care:"ਦੇਖਭਾਲ", nav_rec:"ਰਿਕਾਰਡ"
+  },
+  pt: {
+    brand_sub:"GUARDIÃO DE SAÚDE IA", hero_title:"Exame Inteligente IA de Olhos, Pele, Cabelo e Unhas",
+    start_scan_btn:"📷 Iniciar Exame", share_app_btn:"📤 Compartilhar", choose_scan:"Escolher Departamento",
+    skin_title:"Pele", eye_title:"Olhos", hair_title:"Cabelo", nail_title:"Unhas",
+    care_heading:"Guia de Cuidados e Saúde", routine_title:"Rotina Diária de 4 Passos",
+    rec_heading:"Registros de Relatórios", nav_home:"Início", nav_scan:"Escanear", nav_care:"Cuidados", nav_rec:"Registros"
+  },
+  ru: {
+    brand_sub:"УМНЫЙ ЗАЩИТНИК ЗДОРОВЬЯ", hero_title:"Умный ИИ-скрининг глаз, кожи, волос и ногтей",
+    start_scan_btn:"📷 Начать проверку", share_app_btn:"📤 Поделиться", choose_scan:"Выберите раздел",
+    skin_title:"Кожа", eye_title:"Глаза", hair_title:"Волосы", nail_title:"Ногти",
+    care_heading:"Руководство по уходу", routine_title:"Ежедневная защита из 4 шагов",
+    rec_heading:"Архив отчетов", nav_home:"Главная", nav_scan:"Скан", nav_care:"Уход", nav_rec:"Архив"
+  },
+  de: {
+    brand_sub:"SMARTER GESUNDHEITSSCHUTZ", hero_title:"Intelligentes KI-Screening für Augen, Haut, Haare & Nägel",
+    start_scan_btn:"📷 Prüfung starten", share_app_btn:"📤 App teilen", choose_scan:"Abteilung wählen",
+    skin_title:"Haut", eye_title:"Augen", hair_title:"Haare", nail_title:"Nägel",
+    care_heading:"Pflege- & Gesundheitsratgeber", routine_title:"Tägliche 4-Schritte-Routine",
+    rec_heading:"Berichtsarchiv", nav_home:"Start", nav_scan:"Scan", nav_care:"Pflege", nav_rec:"Archiv"
+  },
+  id: {
+    brand_sub:"PENJAGA KESEHATAN PINTAR", hero_title:"Pemeriksaan AI Cerdas untuk Mata, Kulit, Rambut & Kuku",
+    start_scan_btn:"📷 Mulai Pemeriksaan", share_app_btn:"📤 Bagikan", choose_scan:"Pilih Departemen",
+    skin_title:"Kulit", eye_title:"Mata", hair_title:"Rambut", nail_title:"Kuku",
+    care_heading:"Panduan Perawatan & Kesehatan", routine_title:"Rutinitas Perlindungan 4 Langkah",
+    rec_heading:"Catatan Laporan", nav_home:"Beranda", nav_scan:"Pindai", nav_care:"Perawatan", nav_rec:"Catatan"
+  },
+  sw: {
+    brand_sub:"MLINZI WA AFYA WA AI", hero_title:"Uchunguzi wa AI wa Macho, Ngozi, Nywele na Kucha",
+    start_scan_btn:"📷 Anza Uchunguzi", share_app_btn:"📤 Shiriki App", choose_scan:"Chagua Idara",
+    skin_title:"Ngozi", eye_title:"Macho", hair_title:"Nywele", nail_title:"Kucha",
+    care_heading:"Mwongozo wa Afya na Utunzaji", routine_title:"Utaratibu wa Kila Siku wa Hatua 4",
+    rec_heading:"Kumbukumbu za Ripoti", nav_home:"Nyumbani", nav_scan:"Changanua", nav_care:"Utunzaji", nav_rec:"Rekodi"
   }
 };
 
@@ -1411,22 +1525,25 @@ const deptChipsDict = {
   }
 };
 
-let currentLang = 'hi';
+/* Load saved language from localStorage so refresh keeps user's choice */
+let currentLang = localStorage.getItem('ocuderma_lang') || 'hi';
 let currentType = 'skin';
 let base64Image = '';
 let currentReportObj = null;
 
-/* Avatar & Cropper State */
 let rawAvatarDataUrl = '';
 let croppedAvatarDataUrl = '';
 let cropState = { x: 0, y: 0, scale: 1, dragging: false, startX: 0, startY: 0 };
 
 function changeLanguage(lang) {
   currentLang = lang;
+  localStorage.setItem('ocuderma_lang', lang); // Save permanently across page reloads
+  const selectEl = document.getElementById('globalLang');
+  if (selectEl && selectEl.value !== lang) selectEl.value = lang;
+
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
 
-  // Use exact language dictionary if available, otherwise English (so zero Hindi remains when switching to ES/FR/etc.)
   const fallback = fullTranslations['en'];
   const dict = fullTranslations[lang] || fallback;
 
@@ -1478,7 +1595,6 @@ function openScan(type) {
   history.pushState({ view: 'scan' }, '');
 }
 
-/* Circular Avatar Image Cropper */
 function openAvatarCropper(e) {
   const file = e.target.files && e.target.files[0];
   if (!file || !file.type.startsWith('image/')) return;
@@ -1564,7 +1680,6 @@ function applyCircularCrop() {
   closeCropModal();
 }
 
-/* Sample Photo Handler */
 function handleFile(e) {
   const f = e.target.files && e.target.files[0];
   if (!f || !f.type.startsWith('image/')) return;
@@ -1870,6 +1985,9 @@ function clearHistory() {
 window.addEventListener('popstate', () => {
   if (!document.getElementById('home').classList.contains('active')) showView('home');
 });
+
+/* Apply saved language immediately on page load / refresh */
+changeLanguage(currentLang);
 </script>
 </body>
 </html>
