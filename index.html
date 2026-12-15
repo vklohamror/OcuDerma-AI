@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -740,21 +741,21 @@ input[type="range"]{width:100%;accent-color:var(--green)}
       <select class="lang-select" id="globalLang" onchange="changeLanguage(this.value)" title="Select Language">
         <option value="hi">हिंदी (Hindi)</option>
         <option value="en">English</option>
-        <option value="es">Español</option>
-        <option value="ar">العربية</option>
-        <option value="fr">Français</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="mr">मराठी (Marathi)</option>
         <option value="bn">বাংলা (Bengali)</option>
         <option value="ta">தமிழ் (Tamil)</option>
         <option value="te">తెలుగు (Telugu)</option>
-        <option value="mr">मराठी (Marathi)</option>
-        <option value="gu">ગુજરાતી (Gujarati)</option>
-        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
         <option value="ur">اردو (Urdu)</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文 (Chinese)</option>
+        <option value="ja">日本語 (Japanese)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
         <option value="pt">Português</option>
         <option value="ru">Русский</option>
         <option value="de">Deutsch</option>
-        <option value="ja">日本語</option>
-        <option value="zh">中文</option>
         <option value="id">Indonesia</option>
         <option value="tr">Türkçe</option>
         <option value="sw">Kiswahili</option>
@@ -860,8 +861,8 @@ input[type="range"]{width:100%;accent-color:var(--green)}
       <div class="info-banner">
         <div class="ico">🛡️</div>
         <div>
-          <b data-i18n="safety_title">मेडिकल सुरक्षा अस्वीकरण (Disclaimer)</b>
-          <p data-i18n="safety_desc">यह AI सिस्टम केवल शुरुआती शैक्षणिक स्क्रीनिंग रिपोर्ट तैयार करता है। यह किसी डॉक्टर का विकल्प नहीं है; सटीक इलाज के लिए विशेषज्ञ से मिलें।</p>
+          <b data-i18n="safety_title">मेडिकल सुरक्षा अस्वीकरण</b>
+          <p data-i18n="safety_desc">यह AI सिस्टम केवल शुरुआती शैक्षणिक स्क्रीनिंग रिपोर्ट तैयार करता है। सटीक इलाज के लिए विशेषज्ञ से मिलें।</p>
         </div>
       </div>
     </section>
@@ -870,7 +871,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
     <section id="scan" class="view">
       <div class="top-bar">
         <button class="back-btn" onclick="showView('home')">← <span data-i18n="back_btn">वापस</span></button>
-        <span style="font-size:11.5px;font-weight:900;color:var(--green-dark);letter-spacing:1px">4-IN-1 DIAGNOSTIC LAB</span>
+        <span style="font-size:11.5px;font-weight:900;color:var(--green-dark);letter-spacing:1px" data-i18n="hero_tag">4-IN-1 DIAGNOSTIC LAB</span>
       </div>
 
       <div class="mode-switch-4">
@@ -883,7 +884,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
       <div id="scanFormArea" style="display:flex;flex-direction:column;gap:12px">
         <!-- Step 1: Patient Details + Circular Logo Photo + Crop -->
         <div class="card">
-          <div class="card-title">👤 <span data-i18n="patient_sec">1. मरीज का विवरण (Patient Details)</span></div>
+          <div class="card-title">👤 <span data-i18n="patient_sec">1. मरीज का विवरण</span></div>
 
           <div class="patient-header-box">
             <div class="avatar-wrapper" onclick="document.getElementById('avatarInput').click()">
@@ -937,7 +938,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
 
             <div>
               <label class="field-label" data-i18n="lbl_problem">क्या समस्या है?</label>
-              <input type="text" class="text-input" id="patientProblem" data-i18n-ph="ph_problem" placeholder="उदाहरण: 4 दिन से आंख में लाली और हल्की जलन है">
+              <input type="text" class="text-input" id="patientProblem" data-i18n-ph="ph_problem" placeholder="उदाहरण: 4 दिन से आंख में लाली और जलन है">
             </div>
           </div>
         </div>
@@ -967,7 +968,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
 
         <!-- Step 3: Symptom Chips -->
         <div class="card">
-          <div class="card-title">🩺 <span data-i18n="symp_sec">3. मुख्य लक्षण चुनें (Optional)</span></div>
+          <div class="card-title">🩺 <span data-i18n="symp_sec">3. मुख्य लक्षण चुनें</span></div>
           <div class="chips" id="symptomChips"></div>
         </div>
 
@@ -1142,7 +1143,7 @@ input[type="range"]{width:100%;accent-color:var(--green)}
     <section id="history" class="view">
       <div style="display:flex;justify-content:space-between;align-items:flex-end">
         <div>
-          <div class="eyebrow" style="color:var(--green-dark)">4-IN-1 LAB RECORDS</div>
+          <div class="eyebrow" style="color:var(--green-dark)" data-i18n="rec_eyebrow">4-IN-1 LAB RECORDS</div>
           <h1 style="font-size:23px;color:var(--ink);margin-top:4px;font-weight:900" data-i18n="rec_heading">रिपोर्ट रिकॉर्ड (Records)</h1>
         </div>
         <button class="back-btn" onclick="clearHistory()" data-i18n="clear_rec">रिकॉर्ड साफ करें</button>
@@ -1231,13 +1232,14 @@ input[type="range"]{width:100%;accent-color:var(--green)}
 
 <script>
 const languageNames = {
-  hi: 'Hindi (हिंदी)', en: 'English', es: 'Spanish (Español)', ar: 'Arabic (العربية)',
-  fr: 'French (Français)', bn: 'Bengali (বাংলা)', ta: 'Tamil (தமிழ்)', te: 'Telugu (తెలుగు)',
-  mr: 'Marathi (मराठी)', gu: 'Gujarati (ગુજરાતી)', pa: 'Punjabi (ਪੰਜਾਬੀ)', ur: 'Urdu (اردو)',
-  pt: 'Portuguese (Português)', ru: 'Russian (Русский)', de: 'German (Deutsch)', ja: 'Japanese (日本語)',
-  zh: 'Chinese (中文)', id: 'Indonesian', tr: 'Turkish (Türkçe)', sw: 'Swahili'
+  hi: 'Hindi (हिंदी)', en: 'English', pa: 'Punjabi (ਪੰਜਾਬੀ)', gu: 'Gujarati (ગુજરાતી)',
+  mr: 'Marathi (मराठी)', bn: 'Bengali (বাংলা)', ta: 'Tamil (தமிழ்)', te: 'Telugu (తెలుగు)',
+  ur: 'Urdu (اردو)', ar: 'Arabic (العربية)', zh: 'Chinese (中文)', ja: 'Japanese (日本語)',
+  es: 'Spanish (Español)', fr: 'French (Français)', pt: 'Portuguese (Português)', ru: 'Russian (Русский)',
+  de: 'German (Deutsch)', id: 'Indonesian', tr: 'Turkish (Türkçe)', sw: 'Swahili'
 };
 
+/* Complete Full-Page Dictionaries */
 const fullTranslations = {
   hi: {
     brand_sub:"स्मार्ट स्वास्थ्य रक्षक", hero_tag:"4-IN-1 AI DIAGNOSTIC LAB",
@@ -1256,7 +1258,7 @@ const fullTranslations = {
     feat_lang:"20+ विश्व भाषाएं", feat_lang_sub:"अपनी भाषा में रिपोर्ट", feat_share:"डॉक्टर शेयर", feat_share_sub:"WhatsApp / Share",
     feat_rec:"डिजिटल रिकॉर्ड", feat_rec_sub:"सुरक्षित रिपोर्ट हिस्ट्री",
     safety_title:"मेडिकल सुरक्षा अस्वीकरण", safety_desc:"यह AI केवल शुरुआती शैक्षणिक जानकारी देता है। सटीक इलाज के लिए विशेषज्ञ डॉक्टर से मिलें।",
-    back_btn:"वापस", tab_skin:"🧴 त्वचा", tab_eye:"👁️ नेत्र", tab_hair:"💇‍♂️ बाल", tab_nail:"💅 नाखून",
+    back_btn:"वापस", tab_skin:"त्वचा", tab_eye:"नेत्र", tab_hair:"बाल", tab_nail:"नाखून",
     patient_sec:"1. मरीज का विवरण", photo_logo_t:"मरीज की प्रोफाइल फोटो",
     photo_logo_d:"कैमरा आइकन पर टैप करें और गोल लोगो में फोटो सेट करें", crop_edit:"फोटो क्रॉप / एडिट करें",
     lbl_p_name:"मरीज का नाम", lbl_f_name:"पिता का नाम", lbl_village:"गाँव / शहर", lbl_mobile:"मोबाइल नंबर",
@@ -1266,7 +1268,7 @@ const fullTranslations = {
     ph_mobile:"उदाहरण: 98123XXXXX", ph_problem:"उदाहरण: 4 दिन से आंख में लाली और जलन है",
     step2_photo:"2. प्रभावित हिस्से की फोटो लें", upload_head:"साफ और नजदीकी फोटो अपलोड करें",
     upload_sub:"अच्छी रोशनी में बिना फ्लैश के स्पष्ट फोटो लें",
-    cam_btn:"कैमरा खोलें", gal_btn:"गैलरी से चुनें", symp_sec:"3. मुख्य लक्षण चुनें (Optional)",
+    cam_btn:"कैमरा खोलें", gal_btn:"गैलरी से चुनें", symp_sec:"3. मुख्य लक्षण चुनें",
     analyze_btn:"AI लेब रिपोर्ट तैयार करें", loading_title:"OcuDerma AI लेब रिपोर्ट तैयार हो रही है...",
     loading_sub:"कृपया कुछ सेकंड प्रतीक्षा करें", new_scan_btn:"नई लेब जांच करें",
     btn_share:"शेयर", btn_copy:"कॉपी", btn_cancel:"रद्द करें", btn_save:"सेव करें",
@@ -1283,8 +1285,9 @@ const fullTranslations = {
     dos_t:"क्या करें (Do's)", dos_b:"• साफ पानी से धोएं\n• अलग तौलिया रखें\n• पर्याप्त पानी पिएं",
     donts_t:"क्या न करें (Don'ts)", donts_b:"• आंखें न रगड़ें\n• बिना सलाह क्रीम न लगाएं\n• नाखून न चबाएं",
     share_card_t:"दूसरों की मदद करें — ऐप शेयर करें", share_card_d:"अपने परिवार और दोस्तों को OcuDerma AI भेजें ताकि वे भी घर बैठे शुरुआती जांच कर सकें।",
-    rec_heading:"रिपोर्ट रिकॉर्ड", clear_rec:"रिकॉर्ड साफ करें",
+    rec_eyebrow:"4-IN-1 LAB RECORDS", rec_heading:"रिपोर्ट रिकॉर्ड", clear_rec:"रिकॉर्ड साफ करें",
     stat_total:"कुल रिपोर्ट", stat_se:"त्वचा/नेत्र", stat_hair:"बाल जांच", stat_nail:"नाखून जांच",
+    empty_rec_t:"अभी कोई लेब रिकॉर्ड सेव नहीं है", empty_rec_d:"जब आप कोई AI जांच करेंगे, तो उसकी पूरी रिपोर्ट यहां सेव हो जाएगी।",
     new_check_t:"नई लेबोरेटरी जांच शुरू करें", new_check_d:"तुरंत फोटो अपलोड करें और PDF व शेयर करने योग्य रिपोर्ट पाएं।",
     priv_t:"100% ऑन-डिवाइस प्राइवेसी", priv_d:"आपकी सभी लेबोरेटरी रिपोर्ट केवल आपके फोन में सुरक्षित रहती हैं।",
     nav_home:"होम", nav_scan:"स्कैन", nav_care:"देखभाल", nav_rec:"रिकॉर्ड"
@@ -1306,7 +1309,7 @@ const fullTranslations = {
     feat_lang:"20+ World Languages", feat_lang_sub:"Report in your language", feat_share:"Doctor Share", feat_share_sub:"WhatsApp / Share",
     feat_rec:"Digital Records", feat_rec_sub:"Saved Report History",
     safety_title:"Medical Safety Disclaimer", safety_desc:"This AI provides preliminary educational insights only. Consult a qualified doctor for medical treatment.",
-    back_btn:"Back", tab_skin:"🧴 Skin", tab_eye:"👁️ Eye", tab_hair:"💇‍♂️ Hair", tab_nail:"💅 Nails",
+    back_btn:"Back", tab_skin:"Skin", tab_eye:"Eye", tab_hair:"Hair", tab_nail:"Nails",
     patient_sec:"1. Patient Details", photo_logo_t:"Patient Profile Photo",
     photo_logo_d:"Tap camera icon to set & crop circular patient logo", crop_edit:"Crop / Edit Photo",
     lbl_p_name:"Patient Name", lbl_f_name:"Father's Name", lbl_village:"Village / City", lbl_mobile:"Mobile Number",
@@ -1316,7 +1319,7 @@ const fullTranslations = {
     ph_mobile:"e.g. 98123XXXXX", ph_problem:"e.g. Redness and itching in eye for 4 days",
     step2_photo:"2. Capture Affected Area Photo", upload_head:"Capture or Upload Clear Photo",
     upload_sub:"Use bright natural lighting without direct flash",
-    cam_btn:"Open Camera", gal_btn:"Choose Gallery", symp_sec:"3. Select Main Symptoms (Optional)",
+    cam_btn:"Open Camera", gal_btn:"Choose Gallery", symp_sec:"3. Select Main Symptoms",
     analyze_btn:"Generate AI Lab Report", loading_title:"Generating OcuDerma AI Lab Report...",
     loading_sub:"Please wait a few seconds", new_scan_btn:"Start New Lab Scan",
     btn_share:"Share", btn_copy:"Copy", btn_cancel:"Cancel", btn_save:"Save",
@@ -1333,161 +1336,114 @@ const fullTranslations = {
     dos_t:"Do's", dos_b:"• Wash with clean water\n• Use a separate towel\n• Stay well hydrated",
     donts_t:"Don'ts", donts_b:"• Don't rub eyes\n• Avoid unprescribed creams\n• Don't bite nails",
     share_card_t:"Help Others — Share This App", share_card_d:"Share OcuDerma AI with family and friends so they can check early symptoms at home.",
-    rec_heading:"Report Records", clear_rec:"Clear Records",
+    rec_eyebrow:"4-IN-1 LAB RECORDS", rec_heading:"Report Records", clear_rec:"Clear Records",
     stat_total:"Total Reports", stat_se:"Skin/Eye", stat_hair:"Hair Scans", stat_nail:"Nail Scans",
+    empty_rec_t:"No Lab Records Saved Yet", empty_rec_d:"Completed AI scan reports will automatically appear here.",
     new_check_t:"Start a New Laboratory Check", new_check_d:"Upload a photo now to get a shareable & printable PDF report.",
     priv_t:"100% On-Device Privacy", priv_d:"All your laboratory reports stay securely stored only on your phone.",
     nav_home:"Home", nav_scan:"Scan", nav_care:"Care", nav_rec:"Records"
   },
-  gu: {
-    brand_sub:"સ્માર્ટ આરોગ્ય રક્ષક", hero_tag:"4-IN-1 AI ડાયગ્નોસ્ટિક લેબ",
-    hero_title:"આંખ, ત્વચા, વાળ અને નખની સ્માર્ટ AI તપાસ",
-    hero_desc:"ફોટો પાડીને તમારી ભાષામાં લેબોરેટરી રિપોર્ટ, PDF અને પ્રાથમિક સંભાળના સૂચનો મેળવો.",
-    start_scan_btn:"📷 તપાસ શરૂ કરો", share_app_btn:"📤 એપ શેર કરો",
-    choose_scan:"4 તપાસ વિભાગ પસંદ કરો", select_dept:"ફોટો દ્વારા તપાસ",
-    skin_title:"ત્વચા (Skin)", skin_sub:"દાદર, ખંજવાળ, ફોલ્લીઓ અને ખીલની લેબ તપાસ",
-    eye_title:"આંખ (Eye)", eye_sub:"આંખોની લાલાશ, સોજો અને બળતરાની તપાસ",
-    hair_title:"વાળ અને સ્કેલ્પ", hair_sub:"ખોડો, વાળ ખરવા અને સ્કેલ્પ ઇન્ફેક્શનની તપાસ",
-    nail_title:"નખ (Nails)", nail_sub:"નખનો રંગ બદલાવો, પીળાશ અને ફંગસની તપાસ",
-    open_lab:"સ્કેન ખોલો →", nail_guide_t:"નખના રંગ પરથી સ્વાસ્થ્ય સંકેત",
-    n_yel_t:"પીળા નખ", n_yel_d:"ફંગસ / સોરાયસિસ", n_pale_t:"વધુ સફેદ નખ", n_pale_d:"લોહીની ઉણપ સંકેત",
-    n_blue_t:"વાદળી રંગ", n_blue_d:"ઓક્સિજન / રક્ત પરિભ્રમણ", n_dark_t:"કાળી લીટી", n_dark_d:"તરત ડોક્ટરને બતાવો",
-    lab_features_title:"પ્રોફેશનલ લેબ સુવિધાઓ", feat_pdf:"PDF લેબ રિપોર્ટ", feat_pdf_sub:"પ્રિન્ટ અને ડાઉનલોડ",
-    feat_lang:"20+ વિશ્વ ભાષાઓ", feat_lang_sub:"તમારી ભાષામાં રિપોર્ટ", feat_share:"ડોક્ટર શેર", feat_share_sub:"WhatsApp / Share",
-    feat_rec:"ડિજિટલ રેકોર્ડ", feat_rec_sub:"સુરક્ષિત રિપોર્ટ હિસ્ટ્રી",
-    safety_title:"મેડિકલ સુરક્ષા સૂચના", safety_desc:"આ AI માત્ર પ્રાથમિક શૈક્ષણિક માહિતી આપે છે. સચોટ સારવાર માટે નિષ્ણાત ડોક્ટરની સલાહ લો.",
-    back_btn:"પાછા", tab_skin:"🧴 ત્વચા", tab_eye:"👁️ આંખ", tab_hair:"💇‍♂️ વાળ", tab_nail:"💅 નખ",
-    patient_sec:"1. દર્દીની વિગત", photo_logo_t:"દર્દીનો પ્રોફાઇલ ફોટો",
-    photo_logo_d:"કેમેરા આઇકન પર ક્લિક કરી ગોળ લોગોમાં ફોટો સેટ કરો", crop_edit:"ફોટો ક્રોપ / એડિટ કરો",
-    lbl_p_name:"દર્દીનું નામ", lbl_f_name:"પિતાનું નામ", lbl_village:"ગામ / શહેર", lbl_mobile:"મોબાઈલ નંબર",
-    lbl_problem:"શું સમસ્યા છે?", lbl_dept:"વિભાગ", lbl_date:"તારીખ", lbl_finding:"પ્રાથમિક તારણ",
-    lbl_obs:"ક્લિનિકલ અવલોકન", lbl_prec:"પ્રાથમિક સાવચેતી", lbl_doc:"નિષ્ણાત સલાહ",
-    ph_name:"દા.ત. રમેશભાઈ પટેલ", ph_father:"દા.ત. મગનભાઈ પટેલ", ph_village:"દા.ત. અમદાવાદ",
-    ph_mobile:"દા.ત. 98123XXXXX", ph_problem:"દા.ત. 4 દિવસથી આંખમાં લાલાશ અને બળતરા છે",
-    step2_photo:"2. અસરગ્રસ્ત ભાગનો ફોટો લો", upload_head:"સ્પષ્ટ અને નજીકનો ફોટો અપલોડ કરો",
-    upload_sub:"સારા પ્રકાશમાં ફ્લેશ વગર સ્પષ્ટ ફોટો લો",
-    cam_btn:"કેમેરા ખોલો", gal_btn:"ગેલેરીમાંથી પસંદ કરો", symp_sec:"3. મુખ્ય લક્ષણો પસંદ કરો",
-    analyze_btn:"AI લેબ રિપોર્ટ બનાવો", loading_title:"OcuDerma AI લેબ રિપોર્ટ તૈયાર થઈ રહ્યો છે...",
-    loading_sub:"કૃપા કરીને થોડી સેકન્ડ રાહ જુઓ", new_scan_btn:"નવી લેબ તપાસ કરો",
-    btn_share:"શેર", btn_copy:"કોપી", btn_cancel:"રદ કરો", btn_save:"સેવ કરો",
-    care_eyebrow:"સંપૂર્ણ આરોગ્ય માર્ગદર્શિકા", care_heading:"સંભાળ અને આરોગ્ય ગાઇડ",
-    care_sub:"આંખ, ત્વચા, વાળ અને નખની સુરક્ષા માટે પ્રમાણિત દૈનિક નિયમો.",
-    routine_title:"દૈનિક 4-પગલાં સુરક્ષા રૂટિન", r1_t:"1. સ્વચ્છતા", r1_d:"સવાર-સાંજ ચોખ્ખા પાણીથી ચહેરો અને આંખો ધુઓ.",
-    r2_t:"2. પોષણ", r2_d:"વિટામિન A, C, E, બાયોટિન અને આયર્નયુક્ત ખોરાક લો.",
-    r3_t:"3. તડકાથી બચાવ", r3_d:"તેજ તડકા અને ધૂળમાં ચશ્મા અને સનસ્ક્રીન વાપરો.",
-    r4_t:"4. આંખોને આરામ", r4_d:"દર 20 મિનિટ સ્ક્રીન પછી 20 સેકન્ડ દૂર જુઓ.",
-    c1_t:"આંખની સુરક્ષાના નિયમો", c1_d:"ગંદા હાથે આંખો ન ચોળો અને વધુ દુખાવો થાય તો તરત ડોક્ટરને મળો.",
-    c2_t:"ત્વચાની સ્વચ્છતા", c2_d:"ત્વચાને સૂકી અને સ્વચ્છ રાખો. તમારો રૂમાલ અલગ રાખો.",
-    c3_t:"વાળ અને સ્કેલ્પની સંભાળ", c3_d:"અઠવાડિયામાં 2-3 વાર હળવા શેમ્પૂથી વાળ ધુઓ.",
-    c4_t:"નખનું સ્વાસ્થ્ય", c4_d:"નખ સ્વચ્છ રાખો. નખ પીળા કે કાળા પડે તો તરત તપાસ કરાવો.",
-    dos_t:"શું કરવું (Do's)", dos_b:"• ચોખ્ખા પાણીથી ધુઓ\n• અલગ રૂમાલ રાખો\n• પૂરતું પાણી પીઓ",
-    donts_t:"શું ન કરવું (Don'ts)", donts_b:"• આંખો ન ચોળો\n• સલાહ વગર ક્રીમ ન લગાવો\n• નખ ન કરડો",
-    share_card_t:"બીજાની મદદ કરો — એપ શેર કરો", share_card_d:"તમારા પરિવાર અને મિત્રોને OcuDerma AI મોકલો.",
-    rec_heading:"રિપોર્ટ રેકોર્ડ", clear_rec:"રેકોર્ડ સાફ કરો",
-    stat_total:"કુલ રિપોર્ટ", stat_se:"ત્વચા/આંખ", stat_hair:"વાળ તપાસ", stat_nail:"નખ તપાસ",
-    new_check_t:"નવી લેબોરેટરી તપાસ શરૂ કરો", new_check_d:"તરત ફોટો અપલોડ કરો અને PDF રિપોર્ટ મેળવો.",
-    priv_t:"100% ઓન-ડિવાઇસ પ્રાઇવસી", priv_d:"તમારા બધા રિપોર્ટ માત્ર તમારા ફોનમાં જ સુરક્ષિત રહે છે.",
-    nav_home:"હોમ", nav_scan:"સ્કેન", nav_care:"સંભાળ", nav_rec:"રેકોર્ડ"
+  pa: {
+    brand_sub:"ਸਮਾਰਟ ਸਿਹਤ ਰੱਖਿਅਕ", hero_tag:"4-ਇਨ-1 AI ਡਾਇਗਨੌਸਟਿਕ ਲੈਬ",
+    hero_title:"ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸਮਾਰਟ AI ਜਾਂਚ",
+    hero_desc:"ਫੋਟੋ ਖਿੱਚ ਕੇ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲੈਬ ਰਿਪੋਰਟ, PDF ਅਤੇ ਦੇਖਭਾਲ ਦੇ ਸੁਝਾਅ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    start_scan_btn:"📷 ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ", share_app_btn:"📤 ਐਪ ਸ਼ੇਅਰ ਕਰੋ",
+    choose_scan:"4 ਜਾਂਚ ਵਿਭਾਗ ਚੁਣੋ", select_dept:"ਫੋਟੋ ਨਾਲ ਜਾਂਚ",
+    skin_title:"ਚਮੜੀ (Skin)", skin_sub:"ਦਾਦ, ਖਾਰਸ਼, ਐਲਰਜੀ ਅਤੇ ਦਾਣਿਆਂ ਦੀ ਲੈਬ ਜਾਂਚ",
+    eye_title:"ਅੱਖਾਂ (Eye)", eye_sub:"ਅੱਖਾਂ ਦੀ ਲਾਲੀ, ਸੋਜ ਅਤੇ ਜਲਣ ਦੀ ਜਾਂਚ",
+    hair_title:"ਵਾਲ ਤੇ ਸਕੈਲਪ", hair_sub:"ਸਿਕਰੀ, ਵਾਲ ਝੜਨਾ ਅਤੇ ਸਕੈਲਪ ਇਨਫੈਕਸ਼ਨ",
+    nail_title:"ਨਹੁੰ (Nails)", nail_sub:"ਨਹੁੰਆਂ ਦਾ ਰੰਗ ਬਦਲਣਾ, ਪੀਲਾਪਨ ਅਤੇ ਫੰਗਸ",
+    open_lab:"ਸਕੈਨ ਖੋਲ੍ਹੋ →", nail_guide_t:"ਨਹੁੰਆਂ ਦੇ ਰੰਗ ਤੋਂ ਸਿਹਤ ਸੰਕੇਤ",
+    n_yel_t:"ਪੀਲੇ ਨਹੁੰ", n_yel_d:"ਫੰਗਸ / ਸੋਰਾਇਸਿਸ", n_pale_t:"ਬਹੁਤ ਚਿੱਟੇ ਨਹੁੰ", n_pale_d:"ਖੂਨ ਦੀ ਕਮੀ ਸੰਕੇਤ",
+    n_blue_t:"ਨੀਲਾਪਨ", n_blue_d:"ਆਕਸੀਜਨ / ਖੂਨ ਸੰਚਾਰ", n_dark_t:"ਕਾਲੀ ਲਕੀਰ", n_dark_d:"ਤੁਰੰਤ ਡਾਕਟਰ ਦਿਖਾਓ",
+    lab_features_title:"ਪ੍ਰੋਫੈਸ਼ਨਲ ਲੈਬ ਸਹੂਲਤਾਂ", feat_pdf:"PDF ਲੈਬ ਰਿਪੋਰਟ", feat_pdf_sub:"ਪ੍ਰਿੰਟ ਅਤੇ ਡਾਊਨਲੋਡ",
+    feat_lang:"20+ ਵਿਸ਼ਵ ਭਾਸ਼ਾਵਾਂ", feat_lang_sub:"ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਰਿਪੋਰਟ", feat_share:"ਡਾਕਟਰ ਸ਼ੇਅਰ", feat_share_sub:"WhatsApp / Share",
+    feat_rec:"ਡਿਜੀਟਲ ਰਿਕਾਰਡ", feat_rec_sub:"ਸੁਰੱਖਿਅਤ ਰਿਪੋਰਟ ਹਿਸਟਰੀ",
+    safety_title:"ਮੈਡੀਕਲ ਸੁਰੱਖਿਆ ਚੇਤਾਵਨੀ", safety_desc:"ਇਹ AI ਸਿਰਫ਼ ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ ਦਿੰਦਾ ਹੈ। ਸਹੀ ਇਲਾਜ ਲਈ ਮਾਹਰ ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਲਓ।",
+    back_btn:"ਪਿੱਛੇ", tab_skin:"ਚਮੜੀ", tab_eye:"ਅੱਖਾਂ", tab_hair:"ਵਾਲ", tab_nail:"ਨਹੁੰ",
+    patient_sec:"1. ਮਰੀਜ਼ ਦਾ ਵੇਰਵਾ", photo_logo_t:"ਮਰੀਜ਼ ਦੀ ਪ੍ਰੋਫਾਈਲ ਫੋਟੋ",
+    photo_logo_d:"ਕੈਮਰਾ ਆਈਕਨ 'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਗੋਲ ਲੋਗੋ ਵਿੱਚ ਫੋਟੋ ਲਗਾਓ", crop_edit:"ਫੋਟੋ ਕ੍ਰੌਪ / ਐਡਿਟ ਕਰੋ",
+    lbl_p_name:"ਮਰੀਜ਼ ਦਾ ਨਾਮ", lbl_f_name:"ਪਿਤਾ ਦਾ ਨਾਮ", lbl_village:"ਪਿੰਡ / ਸ਼ਹਿਰ", lbl_mobile:"ਮੋਬਾਈਲ ਨੰਬਰ",
+    lbl_problem:"ਕੀ ਸਮੱਸਿਆ ਹੈ?", lbl_dept:"ਵਿਭਾਗ", lbl_date:"ਤਾਰੀਖ", lbl_finding:"ਮੁੱਢਲਾ ਨਤੀਜਾ",
+    lbl_obs:"ਕਲੀਨਿਕਲ ਨਿਰੀਖਣ", lbl_prec:"ਮੁੱਢਲੀਆਂ ਸਾਵਧਾਨੀਆਂ", lbl_doc:"ਮਾਹਰ ਸਲਾਹ",
+    ph_name:"ਉਦਾਹਰਨ: ਗੁਰਪ੍ਰੀਤ ਸਿੰਘ", ph_father:"ਉਦਾਹਰਨ: ਸ. ਹਰਬੰਸ ਸਿੰਘ", ph_village:"ਉਦਾਹਰਨ: ਅੰਮ੍ਰਿਤਸਰ",
+    ph_mobile:"ਉਦਾਹਰਨ: 98123XXXXX", ph_problem:"ਉਦਾਹਰਨ: 4 ਦਿਨਾਂ ਤੋਂ ਅੱਖ ਵਿੱਚ ਲਾਲੀ ਅਤੇ ਜਲਣ ਹੈ",
+    step2_photo:"2. ਪ੍ਰਭਾਵਿਤ ਹਿੱਸੇ ਦੀ ਫੋਟੋ ਲਓ", upload_head:"ਸਾਫ਼ ਅਤੇ ਨੇੜਲੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ",
+    upload_sub:"ਚੰਗੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਬਿਨਾਂ ਫਲੈਸ਼ ਦੇ ਸਾਫ਼ ਫੋਟੋ ਲਓ",
+    cam_btn:"ਕੈਮਰਾ ਖੋਲ੍ਹੋ", gal_btn:"ਗੈਲਰੀ ਚੁਣੋ", symp_sec:"3. ਮੁੱਖ ਲੱਛਣ ਚੁਣੋ",
+    analyze_btn:"AI ਲੈਬ ਰਿਪੋਰਟ ਤਿਆਰ ਕਰੋ", loading_title:"OcuDerma AI ਲੈਬ ਰਿਪੋਰਟ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ...",
+    loading_sub:"ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਕਿੰਟ ਉਡੀਕ ਕਰੋ", new_scan_btn:"ਨਵੀਂ ਲੈਬ ਜਾਂਚ ਕਰੋ",
+    btn_share:"ਸ਼ੇਅਰ", btn_copy:"ਕਾਪੀ", btn_cancel:"ਰੱਦ ਕਰੋ", btn_save:"ਸੇਵ ਕਰੋ",
+    care_eyebrow:"ਸੰਪੂਰਨ ਸਿਹਤ ਗਾਈਡ", care_heading:"ਦੇਖਭਾਲ ਅਤੇ ਸਿਹਤ ਗਾਈਡ",
+    care_sub:"ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸੁਰੱਖਿਆ ਦੇ ਰੋਜ਼ਾਨਾ ਨਿਯਮ।",
+    routine_title:"ਰੋਜ਼ਾਨਾ 4-ਕਦਮ ਸੁਰੱਖਿਆ ਰੁਟੀਨ", r1_t:"1. ਸਫ਼ਾਈ", r1_d:"ਸਵੇਰੇ-ਸ਼ਾਮ ਸਾਫ਼ ਪਾਣੀ ਨਾਲ ਚਿਹਰਾ ਅਤੇ ਅੱਖਾਂ ਧੋਵੋ।",
+    r2_t:"2. ਪੋਸ਼ਣ", r2_d:"ਵਿਟਾਮਿਨ A, C, E, ਬਾਇਓਟਿਨ ਅਤੇ ਆਇਰਨ ਵਾਲਾ ਭੋਜਨ ਲਓ।",
+    r3_t:"3. ਧੁੱਪ ਤੋਂ ਬਚਾਅ", r3_d:"ਤੇਜ਼ ਧੁੱਪ ਅਤੇ ਧੂੜ ਵਿੱਚ ਐਨਕਾਂ ਅਤੇ ਸਨਸਕ੍ਰੀਨ ਵਰਤੋ।",
+    r4_t:"4. ਅੱਖਾਂ ਨੂੰ ਆਰਾਮ", r4_d:"ਹਰ 20 ਮਿੰਟ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਅਦ 20 ਸਕਿੰਟ ਦੂਰ ਦੇਖੋ।",
+    c1_t:"ਅੱਖਾਂ ਦੀ ਸੁਰੱਖਿਆ ਨਿਯਮ", c1_d:"ਗੰਦੇ ਹੱਥਾਂ ਨਾਲ ਅੱਖਾਂ ਨਾ ਰਗੜੋ ਅਤੇ ਤੇਜ਼ ਦਰਦ ਹੋਣ 'ਤੇ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।",
+    c2_t:"ਚਮੜੀ ਦੀ ਸਫ਼ਾਈ ਤੇ ਬਚਾਅ", c2_d:"ਚਮੜੀ ਨੂੰ ਸੁੱਕਾ ਤੇ ਸਾਫ਼ ਰੱਖੋ। ਆਪਣਾ ਤੌਲੀਆ ਵੱਖਰਾ ਰੱਖੋ।",
+    c3_t:"ਵਾਲ ਅਤੇ ਸਕੈਲਪ ਦੇਖਭਾਲ", c3_d:"ਹਫ਼ਤੇ ਵਿੱਚ 2-3 ਵਾਰ ਹਲਕੇ ਸ਼ੈਂਪੂ ਨਾਲ ਸਿਰ ਧੋਵੋ।",
+    c4_t:"ਨਹੁੰਆਂ ਦੀ ਸਿਹਤ", c4_d:"ਨਹੁੰ ਸਾਫ਼ ਰੱਖੋ। ਰੰਗ ਪੀਲਾ ਜਾਂ ਕਾਲਾ ਪੈਣ 'ਤੇ ਤੁਰੰਤ ਡਾਕਟਰ ਦਿਖਾਓ।",
+    dos_t:"ਕੀ ਕਰੋ (Do's)", dos_b:"• ਸਾਫ਼ ਪਾਣੀ ਨਾਲ ਧੋਵੋ\n• ਵੱਖਰਾ ਤੌਲੀਆ ਰੱਖੋ\n• ਭਰਪੂਰ ਪਾਣੀ ਪੀਓ",
+    donts_t:"ਕੀ ਨਾ ਕਰੋ (Don'ts)", donts_b:"• ਅੱਖਾਂ ਨਾ ਰਗੜੋ\n• ਸਲਾਹ ਬਿਨਾਂ ਕਰੀਮ ਨਾ ਲਗਾਓ\n• ਨਹੁੰ ਨਾ ਚਬਾਓ",
+    share_card_t:"ਦੂਜਿਆਂ ਦੀ ਮਦਦ ਕਰੋ — ਐਪ ਸ਼ੇਅਰ ਕਰੋ", share_card_d:"ਆਪਣੇ ਪਰਿਵਾਰ ਅਤੇ ਦੋਸਤਾਂ ਨੂੰ OcuDerma AI ਭੇਜੋ।",
+    rec_eyebrow:"4-ਇਨ-1 ਲੈਬ ਰਿਕਾਰਡ", rec_heading:"ਰਿਪੋਰਟ ਰਿਕਾਰਡ", clear_rec:"ਰਿਕਾਰਡ ਸਾਫ਼ ਕਰੋ",
+    stat_total:"ਕੁੱਲ ਰਿਪੋਰਟਾਂ", stat_se:"ਚਮੜੀ/ਅੱਖਾਂ", stat_hair:"ਵਾਲ ਜਾਂਚ", stat_nail:"ਨਹੁੰ ਜਾਂਚ",
+    empty_rec_t:"ਅਜੇ ਕੋਈ ਲੈਬ ਰਿਕਾਰਡ ਸੇਵ ਨਹੀਂ ਹੈ", empty_rec_d:"ਜਦੋਂ ਤੁਸੀਂ कोई AI ਜਾਂਚ ਕਰੋਗੇ, ਤਾਂ ਉਸਦੀ ਪੂਰੀ ਰਿਪੋਰਟ ਇੱਥੇ ਸੇਵ ਹੋ ਜਾਵੇਗੀ।",
+    new_check_t:"ਨਵੀਂ ਲੈਬਾਰਟਰੀ ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ", new_check_d:"ਤੁਰੰਤ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ ਅਤੇ PDF ਰਿਪੋਰਟ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    priv_t:"100% ਔਨ-ਡਿਵਾਈਸ ਪ੍ਰਾਈਵੇਸੀ", priv_d:"ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਰਿਪੋਰਟਾਂ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੀਆਂ ਹਨ।",
+    nav_home:"ਹੋਮ", nav_scan:"ਸਕੈਨ", nav_care:"ਦੇਖਭਾਲ", nav_rec:"ਰਿਕਾਰਡ"
   },
-  mr: {
-    brand_sub:"स्मार्ट आरोग्य रक्षक", hero_tag:"4-IN-1 AI डायग्नोस्टिक लॅब",
-    hero_title:"डोळे, त्वचा, केस आणि नखांची स्मार्ट AI तपासणी",
-    hero_desc:"फोटो काढून तुमच्या भाषेत लॅबोरेटरी रिपोर्ट, PDF आणि प्राथमिक काळजीचे सल्ले मिळवा.",
-    start_scan_btn:"📷 तपासणी सुरू करा", share_app_btn:"📤 अ‍ॅप शेअर करा",
-    choose_scan:"४ तपासणी विभाग निवडा", select_dept:"फोटोद्वारे तपासणी",
-    skin_title:"त्वचा (Skin)", skin_sub:"नायटा, खाज, पुरळ आणि मुरुमांची लॅब तपासणी",
-    eye_title:"डोळे (Eye)", eye_sub:"डोळ्यांची लालसरपणा, सूज आणि जळजळ तपासणी",
-    hair_title:"केस व स्कॅल्प", hair_sub:"कोंडा, केस गळणे आणि स्कॅल्प संसर्ग तपासणी",
-    nail_title:"नखे (Nails)", nail_sub:"नखांचा रंग बदलणे, पिवळेपणा आणि बुरशी तपासणी",
-    open_lab:"स्कॅन उघडा →", nail_guide_t:"नखांच्या रंगावरून आरोग्याचे संकेत",
-    n_yel_t:"पिवळी नखे", n_yel_d:"बुरशीजन्य संसर्ग", n_pale_t:"पांढरट नखे", n_pale_d:"रक्ताची कमतरता",
-    n_blue_t:"निळसरपणा", n_blue_d:"ऑक्सिजन / रक्तप्रवाह", n_dark_t:"काळी रेषा", n_dark_d:"लगेच डॉक्टरांना दाखवा",
-    lab_features_title:"प्रोफेशनल लॅब सुविधा", feat_pdf:"PDF लॅब रिपोर्ट", feat_pdf_sub:"प्रिंट आणि डाउनलोड",
-    feat_lang:"20+ जागतिक भाषा", feat_lang_sub:"तुमच्या भाषेत रिपोर्ट", feat_share:"डॉक्टर शेअर", feat_share_sub:"WhatsApp / Share",
-    feat_rec:"डिजिटल रेकॉर्ड", feat_rec_sub:"सुरक्षित रिपोर्ट हिस्ट्री",
-    safety_title:"वैद्यकीय सुरक्षा सूचना", safety_desc:"ही AI प्रणाली केवळ प्राथमिक माहिती देते. अचूक उपचारांसाठी डॉक्टरांचा सल्ला घ्या.",
-    back_btn:"मागे", tab_skin:"🧴 त्वचा", tab_eye:"👁️ डोळे", tab_hair:"💇‍♂️ केस", tab_nail:"💅 नखे",
-    patient_sec:"1. रुग्णाचा तपशील", photo_logo_t:"रुग्णाचा प्रोफाईल फोटो",
-    photo_logo_d:"कॅमेरा आयकॉनवर टॅप करून गोल लोगोमध्ये फोटो सेट करा", crop_edit:"फोटो क्रॉप / एडिट करा",
-    lbl_p_name:"रुग्णाचे नाव", lbl_f_name:"वडिलांचे नाव", lbl_village:"गाव / शहर", lbl_mobile:"मोबाईल नंबर",
-    lbl_problem:"काय समस्या आहे?", lbl_dept:"विभाग", lbl_date:"तारीख", lbl_finding:"प्राथमिक निष्कर्ष",
-    lbl_obs:"क्लिनिकल निरीक्षण", lbl_prec:"प्राथमिक काळजी", lbl_doc:"तज्ज्ञ सल्ला",
-    ph_name:"उदा. रमेश पाटील", ph_father:"उदा. श्री रामराव पाटील", ph_village:"उदा. पुणे",
-    ph_mobile:"उदा. 98123XXXXX", ph_problem:"उदा. ४ दिवसांपासून डोळे लाल झाले आहेत",
-    step2_photo:"2. प्रभावित भागाचा फोटो घ्या", upload_head:"स्पष्ट आणि जवळचा फोटो अपलोड करा",
-    upload_sub:"चांगल्या प्रकाशात फ्लॅशशिवाय स्पष्ट फोटो घ्या",
-    cam_btn:"कॅमेरा उघडा", gal_btn:"गॅलरीमधून निवडा", symp_sec:"3. मुख्य लक्षणे निवडा",
-    analyze_btn:"AI लॅब रिपोर्ट तयार करा", loading_title:"OcuDerma AI लॅब रिपोर्ट तयार होत आहे...",
-    loading_sub:"कृपया काही सेकंद प्रतीक्षा करा", new_scan_btn:"नवीन लॅब तपासणी करा",
-    btn_share:"शेअर", btn_copy:"कॉपी", btn_cancel:"रद्द करा", btn_save:"सेव्ह करा",
-    care_eyebrow:"संपूर्ण आरोग्य मार्गदर्शक", care_heading:"काळजी आणि आरोग्य गाईड",
-    care_sub:"डोळे, त्वचा, केस आणि नखांच्या संरक्षणाचे दैनंदिन नियम.",
-    routine_title:"दैनंदिन ४-टप्प्यांचे सुरक्षा रूटीन", r1_t:"1. स्वच्छता", r1_d:"सकाळ-संध्याकाळ स्वच्छ पाण्याने चेहरा व डोळे धुवा.",
-    r2_t:"2. पोषण", r2_d:"जीवनसत्त्व A, C, E, बायोटिन आणि लोहयुक्त आहार घ्या.",
-    r3_t:"3. उन्हापासून बचाव", r3_d:"उन्हात गॉगल आणि सनस्क्रीनचा वापर करा.",
-    r4_t:"4. डोळ्यांना विश्रांती", r4_d:"दर २० मिनिटांनी २० सेकंद स्क्रीनपासून दूर पहा.",
-    c1_t:"डोळ्यांच्या संरक्षणाचे नियम", c1_d:"अस्वच्छ हातांनी डोळे चोळू नका आणि त्रास झाल्यास डॉक्टरांना भेटा.",
-    c2_t:"त्वचेची स्वच्छता", c2_d:"त्वचा स्वच्छ व कोरडी ठेवा. तुमचा टॉवेल वेगळा ठेवा.",
-    c3_t:"केस आणि स्कॅल्पची काळजी", c3_d:"आठवड्यातून २-३ वेळा सौम्य शाम्पूने केस धुवा.",
-    c4_t:"नखांचे आरोग्य", c4_d:"नखे स्वच्छ ठेवा. नखांचा रंग बदलल्यास डॉक्टरांना दाखवा.",
-    dos_t:"काय करावे (Do's)", dos_b:"• स्वच्छ पाण्याने धुवा\n• वेगळा टॉवेल वापरा\n• भरपूर पाणी प्या",
-    donts_t:"काय करू नये (Don'ts)", donts_b:"• डोळे चोळू नका\n• सल्ल्याशिवाय क्रीम लावू नका\n• नखे कुरतडू नका",
-    share_card_t:"इतरांना मदत करा — अ‍ॅप शेअर करा", share_card_d:"तुमच्या कुटुंबाला आणि मित्रांना OcuDerma AI पाठवा.",
-    rec_heading:"रिपोर्ट रेकॉर्ड", clear_rec:"रेकॉर्ड साफ करा",
-    stat_total:"एकूण रिपोर्ट", stat_se:"त्वचा/डोळे", stat_hair:"केस तपासणी", stat_nail:"नखे तपासणी",
-    new_check_t:"नवीन लॅबोरेटरी तपासणी सुरू करा", new_check_d:"लगेच फोटो अपलोड करा आणि PDF रिपोर्ट मिळवा.",
-    priv_t:"100% ऑन-डिव्हाइस प्रायव्हसी", priv_d:"तुमचे सर्व रिपोर्ट फक्त तुमच्या फोनमध्ये सुरक्षित राहतात.",
-    nav_home:"होम", nav_scan:"स्कॅन", nav_care:"काळजी", nav_rec:"रेकॉर्ड"
-  },
-  bn: {
-    brand_sub:"স্মার্ট স্বাস্থ্য রক্ষক", hero_tag:"4-IN-1 AI ডায়াগনস্টিক ল্যাব",
-    hero_title:"চোখ, ত্বক, চুল ও নখের স্মার্ট AI পরীক্ষা",
-    hero_desc:"ছবি তুলে আপনার নিজের ভাষায় ল্যাবরেটরি রিপোর্ট, PDF এবং প্রাথমিক যত্নের পরামর্শ পান।",
-    start_scan_btn:"📷 পরীক্ষা শুরু করুন", share_app_btn:"📤 অ্যাপ শেয়ার করুন",
-    choose_scan:"৪টি বিভাগ বেছে নিন", select_dept:"ছবির মাধ্যমে পরীক্ষা",
-    skin_title:"ত্বক (Skin)", skin_sub:"দাদ, চুলকানি, র‍্যাশ ও ব্রণের ল্যাব পরীক্ষা",
-    eye_title:"চোখ (Eye)", eye_sub:"চোখ লাল হওয়া, ফোলা ও জ্বালাপোড়ার পরীক্ষা",
-    hair_title:"চুল ও স্ক্যাল্প", hair_sub:"খুশকি, চুল পড়া ও স্ক্যাল্প সংক্রমণের পরীক্ষা",
-    nail_title:"নখ (Nails)", nail_sub:"নখের রঙ পরিবর্তন, হলদে ভাব ও ফাঙ্গাস পরীক্ষা",
-    open_lab:"স্ক্যান খুলুন →", nail_guide_t:"নখের রঙ থেকে স্বাস্থ্যের সংকেত",
-    n_yel_t:"হলুদ নখ", n_yel_d:"ফাঙ্গাস সংক্রমণ", n_pale_t:"ফ্যাকাশে সাদা", n_pale_d:"রক্তস্বল্পতার সংকেত",
-    n_blue_t:"নীলাভ নখ", n_blue_d:"অক্সিজেন / রক্ত সঞ্চালন", n_dark_t:"কালো দাগ", n_dark_d:"দ্রুত ডাক্তার দেখান",
-    lab_features_title:"প্রফেশনাল ল্যাব সুবিধা", feat_pdf:"PDF ল্যাব রিপোর্ট", feat_pdf_sub:"প্রিন্ট ও ডাউনলোড",
-    feat_lang:"20+ বিশ্ব ভাষা", feat_lang_sub:"আপনার ভাষায় রিপোর্ট", feat_share:"ডাক্তার শেয়ার", feat_share_sub:"WhatsApp / Share",
-    feat_rec:"ডিজিটাল রেকর্ড", feat_rec_sub:"সুরক্ষিত রিপোর্ট হিস্ট্রি",
-    safety_title:"মেডিকেল নিরাপত্তা সতর্কতা", safety_desc:"এই AI শুধুমাত্র প্রাথমিক তথ্য দেয়। সঠিক চিকিৎসার জন্য ডাক্তারের পরামর্শ নিন।",
-    back_btn:"পিছনে", tab_skin:"🧴 ত্বক", tab_eye:"👁️ চোখ", tab_hair:"💇‍♂️ চুল", tab_nail:"💅 নখ",
-    patient_sec:"1. রোগীর বিবরণ", photo_logo_t:"রোগীর প্রোফাইল ছবি",
-    photo_logo_d:"ক্যামেরা আইকনে ট্যাপ করে গোল লোগোতে ছবি সেট করুন", crop_edit:"ছবি ক্রপ / এডিট করুন",
-    lbl_p_name:"রোগীর নাম", lbl_f_name:"পিতার নাম", lbl_village:"গ্রাম / শহর", lbl_mobile:"মোবাইল নম্বর",
-    lbl_problem:"সমস্যা কী?", lbl_dept:"বিভাগ", lbl_date:"তারিখ", lbl_finding:"প্রাথমিক ফলাফল",
-    lbl_obs:"ক্লিনিক্যাল পর্যবেক্ষণ", lbl_prec:"প্রাথমিক সতর্কতা", lbl_doc:"বিশেষজ্ঞ পরামর্শ",
-    ph_name:"যেমন: রমেশ দাস", ph_father:"যেমন: শ্রী হরিদাস", ph_village:"যেমন: কলকাতা",
-    ph_mobile:"যেমন: 98123XXXXX", ph_problem:"যেমন: ৪ দিন ধরে চোখ লাল ও জ্বালা করছে",
-    step2_photo:"2. আক্রান্ত স্থানের ছবি তুলুন", upload_head:"পরিষ্কার ও কাছের ছবি আপলোড করুন",
-    upload_sub:"ভালো আলোতে ফ্ল্যাশ ছাড়া পরিষ্কার ছবি তুলুন",
-    cam_btn:"ক্যামেরা খুলুন", gal_btn:"গ্যালারি থেকে বাছুন", symp_sec:"3. প্রধান লক্ষণ বাছুন",
-    analyze_btn:"AI ল্যাব রিপোর্ট তৈরি করুন", loading_title:"OcuDerma AI ল্যাব রিপোর্ট তৈরি হচ্ছে...",
-    loading_sub:"অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন", new_scan_btn:"নতুন ল্যাব পরীক্ষা করুন",
-    btn_share:"শেয়ার", btn_copy:"কপি", btn_cancel:"বাতিল", btn_save:"সেভ",
-    care_eyebrow:"সম্পূর্ণ স্বাস্থ্য নির্দেশিকা", care_heading:"যত্ন ও স্বাস্থ্য গাইড",
-    care_sub:"চোখ, ত্বক, চুল ও নখের সুরক্ষার দৈনন্দিন নিয়ম।",
-    routine_title:"দৈনিক ৪-ধাপের সুরক্ষা রুটিন", r1_t:"1. পরিচ্ছন্নতা", r1_d:"সকাল-সন্ধ্যা পরিষ্কার জলে মুখ ও চোখ ধুয়ে নিন।",
-    r2_t:"2. পুষ্টি", r2_d:"ভিটামিন A, C, E, বায়োটিন ও আয়রন যুক্ত খাবার খান।",
-    r3_t:"3. রোদ থেকে বাঁচুন", r3_d:"রোদে সানগ্লাস ও সানস্ক্রিন ব্যবহার করুন।",
-    r4_t:"4. চোখের বিশ্রাম", r4_d:"প্রতি ২০ মিনিট পর ২০ সেকেন্ড দূরে তাকান।",
-    c1_t:"চোখের সুরক্ষা নিয়ম", c1_d:"অপরিষ্কার হাতে চোখ ঘষবেন না এবং ব্যথা হলে ডাক্তার দেখান।",
-    c2_t:"ত্বকের পরিচ্ছন্নতা", c2_d:"ত্বক পরিষ্কার ও শুষ্ক রাখুন। নিজের তোয়ালে আলাদা রাখুন।",
-    c3_t:"চুল ও স্ক্যাল্পের যত্ন", c3_d:"সপ্তাহে ২-৩ বার মৃদু শ্যাম্পু দিয়ে চুল পরিষ্কার করুন।",
-    c4_t:"নখের স্বাস্থ্য", c4_d:"নখ পরিষ্কার রাখুন। নখের রঙ বদলালে ডাক্তার দেখান।",
-    dos_t:"কী করবেন (Do's)", dos_b:"• পরিষ্কার জলে ধুয়ে নিন\n• আলাদা তোয়ালে রাখুন\n• পর্যাপ্ত জল পান করুন",
-    donts_t:"কী করবেন না (Don'ts)", donts_b:"• চোখ ঘষবেন না\n• পরামর্শ ছাড়া ক্রিম লাগাবেন না\n• নখ কামড়াবেন না",
-    share_card_t:"অন্যদের সাহায্য করুন — অ্যাপ শেয়ার করুন", share_card_d:"আপনার পরিবার ও বন্ধুদের OcuDerma AI পাঠান।",
-    rec_heading:"রিপোর্ট রেকর্ড", clear_rec:"রেকর্ড মুছুন",
-    stat_total:"মোট রিপোর্ট", stat_se:"ত্বক/চোখ", stat_hair:"চুল পরীক্ষা", stat_nail:"নখ পরীক্ষা",
-    new_check_t:"নতুন ল্যাবরেটরি পরীক্ষা শুরু করুন", new_check_d:"ছবি আপলোড করে PDF রিপোর্ট পান।",
-    priv_t:"100% অন-ডিভাইস প্রাইভেসি", priv_d:"আপনার সমস্ত রিপোর্ট শুধুমাত্র আপনার ফোনেই সুরক্ষিত থাকে।",
-    nav_home:"হোম", nav_scan:"স্ক্যান", nav_care:"যত্ন", nav_rec:"রেকর্ড"
+  zh: {
+    brand_sub:"智能健康卫士", hero_tag:"4合1 AI 诊断实验室",
+    hero_title:"眼部、皮肤、头发和指甲的智能 AI 筛查",
+    hero_desc:"拍摄清晰照片，以您的母语获取实验室风格报告、PDF导出和护理建议。",
+    start_scan_btn:"📷 开始筛查", share_app_btn:"📤 分享应用",
+    choose_scan:"选择4个检查科室", select_dept:"拍照筛查",
+    skin_title:"皮肤 (Skin)", skin_sub:"皮疹、瘙痒、真菌斑和痤疮的实验室筛查",
+    eye_title:"眼部 (Eye)", eye_sub:"眼睛发红、肿胀、刺激和眼睑检查",
+    hair_title:"头发与头皮", hair_sub:"头皮屑、脱发、斑秃和头皮感染分析",
+    nail_title:"指甲 (Nails)", nail_sub:"指甲变色、发黄、真菌及营养状况检查",
+    open_lab:"打开扫描 →", nail_guide_t:"从指甲颜色看健康信号",
+    n_yel_t:"指甲发黄", n_yel_d:"真菌感染 / 银屑病", n_pale_t:"指甲苍白", n_pale_d:"贫血 / 营养不足信号",
+    n_blue_t:"指甲发青", n_blue_d:"缺氧 / 血液循环检查", n_dark_t:"黑色条纹", n_dark_d:"请立即就医检查",
+    lab_features_title:"专业实验室功能", feat_pdf:"PDF 报告", feat_pdf_sub:"打印和下载",
+    feat_lang:"20+ 种语言", feat_lang_sub:"母语生成报告", feat_share:"分享给医生", feat_share_sub:"微信 / 分享",
+    feat_rec:"数字档案", feat_rec_sub:"安全保存历史记录",
+    safety_title:"医疗安全免责声明", safety_desc:"本 AI 系统仅提供初步健康科普筛查，不能替代医生诊断，请及时就医。",
+    back_btn:"返回", tab_skin:"皮肤", tab_eye:"眼部", tab_hair:"头发", tab_nail:"指甲",
+    patient_sec:"1. 患者信息", photo_logo_t:"患者个人头像",
+    photo_logo_d:"点击相机图标设置并裁剪圆形患者头像", crop_edit:"裁剪 / 编辑照片",
+    lbl_p_name:"患者姓名", lbl_f_name:"父亲姓名", lbl_village:"城市 / 乡村", lbl_mobile:"手机号码",
+    lbl_problem:"有什么症状？", lbl_dept:"科室", lbl_date:"日期", lbl_finding:"初步发现",
+    lbl_obs:"临床观察", lbl_prec:"护理与注意事项", lbl_doc:"专科医生建议",
+    ph_name:"例如：张伟", ph_father:"例如：张建国", ph_village:"例如：北京市",
+    ph_mobile:"例如：138XXXX0000", ph_problem:"例如：眼睛发红发痒已经4天了",
+    step2_photo:"2. 拍摄患处照片", upload_head:"拍摄或上传清晰照片",
+    upload_sub:"请在充足自然光下拍摄，避免直接开闪光灯",
+    cam_btn:"打开相机", gal_btn:"选择相册", symp_sec:"3. 选择主要症状",
+    analyze_btn:"生成 AI 实验室报告", loading_title:"正在生成 OcuDerma AI 报告...",
+    loading_sub:"请稍候几秒钟", new_scan_btn:"开始新的检查",
+    btn_share:"分享", btn_copy:"复制", btn_cancel:"取消", btn_save:"保存",
+    care_eyebrow:"全面健康护理库", care_heading:"护理与健康指南",
+    care_sub:"保护眼睛、皮肤、头发和指甲的日常健康习惯。",
+    routine_title:"每日4步防护常规", r1_t:"1. 保持清洁", r1_d:"早晚用干净的清水轻柔清洗面部和眼部。",
+    r2_t:"2. 均衡营养", r2_d:"多摄入富含维生素 A、C、E、生物素和铁的食物。",
+    r3_t:"3. 防晒防尘", r3_d:"在强烈阳光下佩戴防紫外线太阳镜并涂抹防晒霜。",
+    r4_t:"4. 眼部休息", r4_d:"每看屏幕20分钟，向20英尺外远眺20秒。",
+    c1_t:"眼部保护规则", c1_d:"切勿用脏手揉眼睛；如出现剧烈疼痛或视力模糊请立即就医。",
+    c2_t:"皮肤卫生与护理", c2_d:"保持皮肤清洁干燥，不与他人共用毛巾，切勿擅自使用激素药膏。",
+    c3_t:"头发与头皮护理", c3_d:"每周用温和洗发水洗头2-3次，避免用力梳理湿发。",
+    c4_t:"指甲健康常识", c4_d:"保持指甲清洁干燥；如指甲变黄、发青或出现黑线请及时就医。",
+    dos_t:"建议做法 (Do's)", dos_b:"• 用清水清洗\n• 专用个人毛巾\n• 保持充足饮水",
+    donts_t:"避免做法 (Don'ts)", donts_b:"• 切勿揉眼睛\n• 勿擅自涂抹药膏\n• 切勿咬指甲",
+    share_card_t:"帮助他人 — 分享此应用", share_card_d:"将 OcuDerma AI 分享给家人和朋友，方便他们在家进行初步健康筛查。",
+    rec_eyebrow:"4合1 实验室档案", rec_heading:"报告记录", clear_rec:"清空记录",
+    stat_total:"总报告数", stat_se:"皮肤/眼部", stat_hair:"头发检查", stat_nail:"指甲检查",
+    empty_rec_t:"暂无保存的实验室记录", empty_rec_d:"完成 AI 检查后，您的完整报告将自动保存在此处。",
+    new_check_t:"开始新的实验室检查", new_check_d:"立即上传照片，获取可分享和打印的 PDF 报告。",
+    priv_t:"100% 本地设备隐私保护", priv_d:"您的所有检查报告仅安全存储在您的手机本地。",
+    nav_home:"首页", nav_scan:"扫描", nav_care:"护理", nav_rec:"记录"
   },
   ar: {
     brand_sub:"حارس الصحة الذكي", hero_tag:"مختبر التشخيص الذكي 4 في 1",
@@ -1500,13 +1456,13 @@ const fullTranslations = {
     hair_title:"الشعر وفروة الرأس", hair_sub:"تحليل القشرة وتساقط الشعر والتهابات الفروة",
     nail_title:"الأظافر (Nails)", nail_sub:"فحص تغير لون الأظافر والاصفرار والفطريات",
     open_lab:"افتح الماسح ←", nail_guide_t:"دلالات لون الأظافر الصحية",
-    n_yel_t:"أظافر صفراء", n_yel_d:"عدوى فطرية", n_pale_t:"أظافر شاحبة", n_pale_d:"مؤشر فقر الدم",
+    n_yel_t:"أظافر صفراء", n_yel_d:"عدوى فطرية / صدفية", n_pale_t:"أظافر شاحبة", n_pale_d:"مؤشر فقر الدم",
     n_blue_t:"لون مزرق", n_blue_d:"نقص الأكسجين", n_dark_t:"خط داكن", n_dark_d:"راجع الطبيب فوراً",
     lab_features_title:"ميزات المختبر الاحترافية", feat_pdf:"تقرير PDF", feat_pdf_sub:"طباعة وتحميل",
     feat_lang:"أكثر من 20 لغة", feat_lang_sub:"تقرير بلغتك", feat_share:"مشاركة الطبيب", feat_share_sub:"واتساب ومشاركة",
     feat_rec:"سجلات رقمية", feat_rec_sub:"حفظ التقارير",
     safety_title:"إخلاء المسؤولية الطبية", safety_desc:"يقدم هذا النظام معلومات تعليمية أولية فقط. استشر طبيباً مختصاً للعلاج.",
-    back_btn:"رجوع", tab_skin:"🧴 الجلد", tab_eye:"👁️ العين", tab_hair:"💇‍♂️ الشعر", tab_nail:"💅 الأظافر",
+    back_btn:"رجوع", tab_skin:"الجلد", tab_eye:"العين", tab_hair:"الشعر", tab_nail:"الأظافر",
     patient_sec:"1. بيانات المريض", photo_logo_t:"صورة ملف المريض",
     photo_logo_d:"اضغط على الكاميرا لقص وتعيين صورة دائرية", crop_edit:"قص / تعديل الصورة",
     lbl_p_name:"اسم المريض", lbl_f_name:"اسم الأب", lbl_village:"القرية / المدينة", lbl_mobile:"رقم الجوال",
@@ -1533,221 +1489,40 @@ const fullTranslations = {
     dos_t:"ما يجب فعله", dos_b:"• الغسل بماء نظيف\n• استخدام منشفة خاصة\n• شرب الماء بكثرة",
     donts_t:"ما يجب تجنبه", donts_b:"• عدم فرك العينين\n• تجنب الكريمات بدون وصفة\n• عدم قضم الأظافر",
     share_card_t:"ساعد الآخرين — شارك التطبيق", share_card_d:"شارك OcuDerma AI مع عائلتك وأصدقائك.",
-    rec_heading:"سجل التقارير", clear_rec:"مسح السجل",
+    rec_eyebrow:"سجلات المختبر 4 في 1", rec_heading:"سجل التقارير", clear_rec:"مسح السجل",
     stat_total:"إجمالي التقارير", stat_se:"الجلد/العين", stat_hair:"فحص الشعر", stat_nail:"فحص الأظافر",
+    empty_rec_t:"لا توجد تقارير محفوظة حتى الآن", empty_rec_d:"ستظهر تقارير الفحص المكتملة تلقائياً هنا.",
     new_check_t:"ابدأ فحصاً مخبرياً جديداً", new_check_d:"ارفع صورة الآن واحصل على تقرير PDF.",
     priv_t:"خصوصية 100% على جهازك", priv_d:"تبقى جميع تقاريرك محفوظة بأمان على هاتفك فقط.",
     nav_home:"الرئيسية", nav_scan:"فحص", nav_care:"العناية", nav_rec:"السجلات"
-  },
-  ur: {
-    brand_sub:"اسمارٹ ہیلتھ گارڈ", hero_tag:"4-IN-1 AI ڈائیگنوسٹک لیب",
-    hero_title:"آنکھ، جلد، بال اور ناخن کا اسمارٹ AI معائنہ",
-    hero_desc:"صاف تصویر کھینچ کر اپنی زبان میں لیبارٹری رپورٹ، PDF اور حفاظتی مشورے حاصل کریں۔",
-    start_scan_btn:"📷 معائنہ شروع کریں", share_app_btn:"📤 ایپ شیئر کریں",
-    choose_scan:"4 شعبے منتخب کریں", select_dept:"تصویر سے معائنہ",
-    skin_title:"جلد (Skin)", skin_sub:"خارش، داد، دانوں اور الرجی کی لیب جانچ",
-    eye_title:"آنکھ (Eye)", eye_sub:"آنکھوں کی سرخی، سوجن اور جلن کا معائنہ",
-    hair_title:"بال اور سر", hair_sub:"خشکی، بال گرنے اور سر کی جلد کا معائنہ",
-    nail_title:"ناخن (Nails)", nail_sub:"ناخنوں کا رنگ بدلنا، پیلاہٹ اور فنگس کی جانچ",
-    open_lab:"اسکین کھولیں ←", nail_guide_t:"ناخنوں کے رنگ سے صحت کے اشارے",
-    n_yel_t:"پیلے ناخن", n_yel_d:"فنگس انفیکشن", n_pale_t:"سفید ناخن", n_pale_d:"خون کی کمی",
-    n_blue_t:"نیلاہٹ", n_blue_d:"آکسیجن کی کمی", n_dark_t:"کالی لکیر", n_dark_d:"فوراً ڈاکٹر کو دکھائیں",
-    lab_features_title:"پروفیشنل لیب سہولیات", feat_pdf:"PDF لیب رپورٹ", feat_pdf_sub:"پرنٹ اور ڈاؤن لوڈ",
-    feat_lang:"20+ عالمی زبانیں", feat_lang_sub:"اپنی زبان میں رپورٹ", feat_share:"ڈاکٹر شیئر", feat_share_sub:"واٹس ایپ / شیئر",
-    feat_rec:"ڈیجیٹل ریکارڈ", feat_rec_sub:"محفوظ رپورٹ ہسٹری",
-    safety_title:"طبی احتیاطی تدابیر", safety_desc:"یہ AI صرف ابتدائی تعلیمی معلومات فراہم کرتا ہے۔ درست علاج کے لیے ڈاکٹر سے رجوع کریں۔",
-    back_btn:"واپس", tab_skin:"🧴 جلد", tab_eye:"👁️ آنکھ", tab_hair:"💇‍♂️ بال", tab_nail:"💅 ناخن",
-    patient_sec:"1. مریض کی تفصیلات", photo_logo_t:"مریض کی پروفائل تصویر",
-    photo_logo_d:"کیمرہ آئیکن پر ٹیپ کریں اور گول لوگو میں تصویر لگائیں", crop_edit:"تصویر کراپ / ایڈٹ کریں",
-    lbl_p_name:"مریض کا نام", lbl_f_name:"والد کا نام", lbl_village:"گاؤں / شہر", lbl_mobile:"موبائل نمبر",
-    lbl_problem:"کیا مسئلہ ہے؟", lbl_dept:"شعبہ", lbl_date:"تاریخ", lbl_finding:"ابتدائی نتیجہ",
-    lbl_obs:"طبی مشاہدہ", lbl_prec:"احتیاطی تدابیر", lbl_doc:"ڈاکٹر کا مشورہ",
-    ph_name:"مثال: احمد خان", ph_father:"مثال: محمد اسلم", ph_village:"مثال: لاہور",
-    ph_mobile:"مثال: 0300XXXXXXX", ph_problem:"مثال: 4 دن سے آنکھ میں سرخی اور جلن ہے",
-    step2_photo:"2. متاثرہ حصے کی تصویر لیں", upload_head:"صاف اور قریبی تصویر اپ لوڈ کریں",
-    upload_sub:"اچھی روشنی میں بغیر فلیش کے صاف تصویر لیں",
-    cam_btn:"کیمرہ کھولیں", gal_btn:"گیلری سے منتخب کریں", symp_sec:"3. علامات منتخب کریں",
-    analyze_btn:"AI لیب رپورٹ تیار کریں", loading_title:"OcuDerma AI لیب رپورٹ تیار ہو رہی ہے...",
-    loading_sub:"براہ کرم چند سیکنڈ انتظار کریں", new_scan_btn:"نیا معائنہ کریں",
-    btn_share:"شیئر", btn_copy:"کاپی", btn_cancel:"منسوخ", btn_save:"محفوظ کریں",
-    care_eyebrow:"مکمل صحت گائیڈ", care_heading:"دیکھ بھال اور صحت گائیڈ",
-    care_sub:"آنکھ، جلد، بال اور ناخنوں کی حفاظت کے روزانہ اصول۔",
-    routine_title:"روزانہ 4 مرحلہ حفاظتی معمول", r1_t:"1. صفائی", r1_d:"صبح و شام صاف پانی سے چہرہ اور آنکھیں دھوئیں۔",
-    r2_t:"2. غذائیت", r2_d:"وٹامن A، C، E اور آئرن سے بھرپور غذا لیں۔",
-    r3_t:"3. دھوپ سے بچاؤ", r3_d:"تیز دھوپ میں چشمہ اور سن اسکرین استعمال کریں۔",
-    r4_t:"4. آنکھوں کو آرام", r4_d:"ہر 20 منٹ اسکرین کے بعد 20 سیکنڈ دور دیکھیں۔",
-    c1_t:"آنکھوں کی حفاظت", c1_d:"گندے ہاتھوں سے آنکھیں نہ رگڑیں اور تکلیف ہونے پر ڈاکٹر سے ملیں۔",
-    c2_t:"جلد کی صفائی", c2_d:"جلد کو صاف اور خشک رکھیں اور اپنا تولیہ الگ رکھیں۔",
-    c3_t:"بالوں کی دیکھ بھال", c3_d:"ہفتے میں 2-3 بار ہلکے شیمپو سے سر دھوئیں۔",
-    c4_t:"ناخنوں کی صحت", c4_d:"ناخن صاف رکھیں اور رنگ بدلنے پر ڈاکٹر سے معائنہ کرائیں۔",
-    dos_t:"کیا کریں", dos_b:"• صاف پانی سے دھوئیں\n• الگ تولیہ رکھیں\n• زیادہ پانی پئیں",
-    donts_t:"کیا نہ کریں", donts_b:"• آنکھیں نہ رگڑیں\n• مشورے کے بغیر کریم نہ لگائیں\n• ناخن نہ چبائیں",
-    share_card_t:"دوسروں کی مدد کریں — ایپ شیئر کریں", share_card_d:"اپنے خاندان اور دوستوں کو OcuDerma AI بھیجیں۔",
-    rec_heading:"رپورٹ ریکارڈ", clear_rec:"ریکارڈ صاف کریں",
-    stat_total:"کل رپورٹس", stat_se:"جلد/آنکھ", stat_hair:"بال معائنہ", stat_nail:"ناخن معائنہ",
-    new_check_t:"نیا لیبارٹری معائنہ شروع کریں", new_check_d:"تصویر اپ لوڈ کریں اور PDF رپورٹ حاصل کریں۔",
-    priv_t:"100% آن ڈیوائس پرائیویسی", priv_d:"آپ کی تمام رپورٹس صرف آپ کے فون میں محفوظ رہتی ہیں۔",
-    nav_home:"ہوم", nav_scan:"اسکین", nav_care:"دیکھ بھال", nav_rec:"ریکارڈ"
   }
 };
 
-/* Auto-generate full dictionaries for remaining 14 languages using localized UI terms + English fallback so zero keys are ever missing */
-const extraLangPacks = {
-  ta: {
-    brand_sub:"ஸ்மார்ட் சுகாதார காவலன்", hero_title:"கண், தோல், முடி மற்றும் நகத்திற்கான AI பரிசோதனை",
-    hero_desc:"தெளிவான புகைப்படம் எடுத்து உங்கள் மொழியில் ஆய்வக அறிக்கை மற்றும் PDF பெறுங்கள்.",
-    start_scan_btn:"📷 பரிசோதனை தொடங்கு", share_app_btn:"📤 பகிர்", choose_scan:"4 பிரிவுகளைத் தேர்ந்தெடுக்கவும்",
-    skin_title:"தோல் (Skin)", eye_title:"கண் (Eye)", hair_title:"முடி (Hair)", nail_title:"நகம் (Nails)",
-    open_lab:"திறக்கவும் →", back_btn:"பின்செல்", tab_skin:"🧴 தோல்", tab_eye:"👁️ கண்", tab_hair:"💇‍♂️ முடி", tab_nail:"💅 நகம்",
-    patient_sec:"1. நோயாளி விவரம்", lbl_p_name:"பெயர்", lbl_f_name:"தந்தை பெயர்", lbl_village:"கிராமம் / நகரம்",
-    lbl_mobile:"மொபைல் எண்", lbl_problem:"பிரச்சனை என்ன?", cam_btn:"கேமரா", gal_btn:"கேலரி",
-    analyze_btn:"AI அறிக்கை உருவாக்கு", new_scan_btn:"புதிய பரிசோதனை", care_heading:"சுகாதார வழிகாட்டி",
-    rec_heading:"அறிக்கை பதிவுகள்", nav_home:"முகப்பு", nav_scan:"ஸ்கேன்", nav_care:"பராமரிப்பு", nav_rec:"பதிவுகள்"
-  },
-  te: {
-    brand_sub:"స్మార్ట్ ఆరోగ్య రక్షకుడు", hero_title:"కన్ను, చర్మం, జుట్టు & గోళ్ల స్మార్ట్ AI పరీక్ష",
-    hero_desc:"ఫోటో తీసి మీ భాషలో ల్యాబ్ రిపోర్ట్, PDF మరియు సంరక్షణ సూచనలు పొందండి.",
-    start_scan_btn:"📷 పరీక్ష ప్రారంభించండి", share_app_btn:"📤 షేర్ చేయండి", choose_scan:"4 విభాగాలను ఎంచుకోండి",
-    skin_title:"చర్మం (Skin)", eye_title:"కన్ను (Eye)", hair_title:"జుట్టు (Hair)", nail_title:"గోళ్లు (Nails)",
-    open_lab:"తెరవండి →", back_btn:"వెనుకకు", tab_skin:"🧴 చర్మం", tab_eye:"👁️ కన్ను", tab_hair:"💇‍♂️ జుట్టు", tab_nail:"💅 గోళ్లు",
-    patient_sec:"1. రోగి వివరాలు", lbl_p_name:"పేరు", lbl_f_name:"తండ్రి పేరు", lbl_village:"గ్రామం / నగరం",
-    lbl_mobile:"మొబైల్ నంబర్", lbl_problem:"సమస్య ఏమిటి?", cam_btn:"కెమెరా", gal_btn:"గ్యాలరీ",
-    analyze_btn:"AI ల్యాబ్ రిపోర్ట్ పొందండి", new_scan_btn:"కొత్త పరీక్ష", care_heading:"ఆరోగ్య మార్గదర్శి",
-    rec_heading:"రిపోర్ట్ రికార్డులు", nav_home:"హోమ్", nav_scan:"స్కాన్", nav_care:"సంరక్షణ", nav_rec:"రికార్డులు"
-  },
-  pa: {
-    brand_sub:"ਸਮਾਰਟ ਸਿਹਤ ਰੱਖਿਅਕ", hero_title:"ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸਮਾਰਟ AI ਜਾਂਚ",
-    hero_desc:"ਫੋਟੋ ਖਿੱਚ ਕੇ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲੈਬ ਰਿਪੋਰਟ, PDF ਅਤੇ ਦੇਖਭਾਲ ਦੇ ਸੁਝਾਅ ਪ੍ਰਾਪਤ ਕਰੋ।",
-    start_scan_btn:"📷 ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ", share_app_btn:"📤 ਸ਼ੇਅਰ ਕਰੋ", choose_scan:"4 ਵਿਭਾਗ ਚੁਣੋ",
-    skin_title:"ਚਮੜੀ (Skin)", eye_title:"ਅੱਖਾਂ (Eye)", hair_title:"ਵਾਲ (Hair)", nail_title:"ਨਹੁੰ (Nails)",
-    open_lab:"ਖੋਲ੍ਹੋ →", back_btn:"ਪਿੱਛੇ", tab_skin:"🧴 ਚਮੜੀ", tab_eye:"👁️ ਅੱਖਾਂ", tab_hair:"💇‍♂️ ਵਾਲ", tab_nail:"💅 ਨਹੁੰ",
-    patient_sec:"1. ਮਰੀਜ਼ ਦਾ ਵੇਰਵਾ", lbl_p_name:"ਨਾਮ", lbl_f_name:"ਪਿਤਾ ਦਾ ਨਾਮ", lbl_village:"ਪਿੰਡ / ਸ਼ਹਿਰ",
-    lbl_mobile:"ਮੋਬਾਈਲ ਨੰਬਰ", lbl_problem:"ਕੀ ਸਮੱਸਿਆ ਹੈ?", cam_btn:"ਕੈਮਰਾ", gal_btn:"ਗੈਲਰੀ",
-    analyze_btn:"AI ਲੈਬ ਰਿਪੋਰਟ ਬਣਾਓ", new_scan_btn:"ਨਵੀਂ ਜਾਂਚ ਕਰੋ", care_heading:"ਸਿਹਤ ਗਾਈਡ",
-    rec_heading:"ਰਿਪੋਰਟ ਰਿਕਾਰਡ", nav_home:"ਹੋਮ", nav_scan:"ਸਕੈਨ", nav_care:"ਦੇਖਭਾਲ", nav_rec:"ਰਿਕਾਰਡ"
-  },
-  es: {
-    brand_sub:"GUARDIÁN DE SALUD IA", hero_title:"Examen Inteligente IA de Ojos, Piel, Cabello y Uñas",
-    hero_desc:"Toma una foto clara para obtener informes de laboratorio, PDF y consejos en tu idioma.",
-    start_scan_btn:"📷 Iniciar Examen", share_app_btn:"📤 Compartir App", choose_scan:"Elegir Departamento",
-    skin_title:"Piel (Skin)", eye_title:"Ojos (Eye)", hair_title:"Cabello (Hair)", nail_title:"Uñas (Nails)",
-    open_lab:"Abrir Escáner →", back_btn:"Atrás", tab_skin:"🧴 Piel", tab_eye:"👁️ Ojos", tab_hair:"💇‍♂️ Cabello", tab_nail:"💅 Uñas",
-    patient_sec:"1. Datos del Paciente", lbl_p_name:"Nombre", lbl_f_name:"Nombre del Padre", lbl_village:"Pueblo / Ciudad",
-    lbl_mobile:"Móvil", lbl_problem:"¿Cuál es el problema?", cam_btn:"Cámara", gal_btn:"Galería",
-    analyze_btn:"Generar Informe IA", new_scan_btn:"Nuevo Examen", care_heading:"Guía de Salud",
-    rec_heading:"Registros Médicos", nav_home:"Inicio", nav_scan:"Escanear", nav_care:"Cuidado", nav_rec:"Registros"
-  },
-  fr: {
-    brand_sub:"GARDE SANTÉ INTELLIGENT", hero_title:"Analyse IA des Yeux, Peau, Cheveux et Ongles",
-    hero_desc:"Prenez une photo claire pour obtenir un rapport de laboratoire et un PDF dans votre langue.",
-    start_scan_btn:"📷 Démarrer", share_app_btn:"📤 Partager", choose_scan:"Choisir un Département",
-    skin_title:"Peau (Skin)", eye_title:"Yeux (Eye)", hair_title:"Cheveux (Hair)", nail_title:"Ongles (Nails)",
-    open_lab:"Ouvrir Scanner →", back_btn:"Retour", tab_skin:"🧴 Peau", tab_eye:"👁️ Yeux", tab_hair:"💇‍♂️ Cheveux", tab_nail:"💅 Ongles",
-    patient_sec:"1. Détails du Patient", lbl_p_name:"Nom", lbl_f_name:"Nom du Père", lbl_village:"Village / Ville",
-    lbl_mobile:"Mobile", lbl_problem:"Quel est le problème ?", cam_btn:"Caméra", gal_btn:"Galerie",
-    analyze_btn:"Générer Rapport IA", new_scan_btn:"Nouvel Examen", care_heading:"Guide de Soins",
-    rec_heading:"Dossiers Médicaux", nav_home:"Accueil", nav_scan:"Scanner", nav_care:"Soins", nav_rec:"Dossiers"
-  },
-  pt: {
-    brand_sub:"GUARDIÃO DE SAÚDE IA", hero_title:"Exame Inteligente IA de Olhos, Pele, Cabelo e Unhas",
-    hero_desc:"Tire uma foto nítida para obter relatórios laboratoriais e PDF no seu idioma.",
-    start_scan_btn:"📷 Iniciar Exame", share_app_btn:"📤 Compartilhar", choose_scan:"Escolher Departamento",
-    skin_title:"Pele (Skin)", eye_title:"Olhos (Eye)", hair_title:"Cabelo (Hair)", nail_title:"Unhas (Nails)",
-    open_lab:"Abrir Scanner →", back_btn:"Voltar", tab_skin:"🧴 Pele", tab_eye:"👁️ Olhos", tab_hair:"💇‍♂️ Cabelo", tab_nail:"💅 Unhas",
-    patient_sec:"1. Dados do Paciente", lbl_p_name:"Nome", lbl_f_name:"Nome do Pai", lbl_village:"Cidade / Vila",
-    lbl_mobile:"Celular", lbl_problem:"Qual é o problema?", cam_btn:"Câmera", gal_btn:"Galeria",
-    analyze_btn:"Gerar Relatório IA", new_scan_btn:"Novo Exame", care_heading:"Guia de Saúde",
-    rec_heading:"Registros", nav_home:"Início", nav_scan:"Escanear", nav_care:"Cuidados", nav_rec:"Registros"
-  },
-  ru: {
-    brand_sub:"УМНЫЙ ЗАЩИТНИК ЗДОРОВЬЯ", hero_title:"Умный ИИ-скрининг глаз, кожи, волос и ногтей",
-    hero_desc:"Сделайте четкое фото, чтобы получить лабораторный отчет и PDF на вашем языке.",
-    start_scan_btn:"📷 Начать проверку", share_app_btn:"📤 Поделиться", choose_scan:"Выберите раздел",
-    skin_title:"Кожа (Skin)", eye_title:"Глаза (Eye)", hair_title:"Волосы (Hair)", nail_title:"Ногти (Nails)",
-    open_lab:"Открыть →", back_btn:"Назад", tab_skin:"🧴 Кожа", tab_eye:"👁️ Глаза", tab_hair:"💇‍♂️ Волосы", tab_nail:"💅 Ногти",
-    patient_sec:"1. Данные пациента", lbl_p_name:"Имя", lbl_f_name:"Отчество", lbl_village:"Город / Село",
-    lbl_mobile:"Телефон", lbl_problem:"В чем проблема?", cam_btn:"Камера", gal_btn:"Галерея",
-    analyze_btn:"Создать ИИ-отчет", new_scan_btn:"Новая проверка", care_heading:"Руководство по уходу",
-    rec_heading:"Архив отчетов", nav_home:"Главная", nav_scan:"Скан", nav_care:"Уход", nav_rec:"Архив"
-  },
-  de: {
-    brand_sub:"SMARTER GESUNDHEITSSCHUTZ", hero_title:"Intelligentes KI-Screening für Augen, Haut, Haare & Nägel",
-    hero_desc:"Machen Sie ein klares Foto für Laborberichte und PDF-Export in Ihrer Sprache.",
-    start_scan_btn:"📷 Prüfung starten", share_app_btn:"📤 App teilen", choose_scan:"Abteilung wählen",
-    skin_title:"Haut (Skin)", eye_title:"Augen (Eye)", hair_title:"Haare (Hair)", nail_title:"Nägel (Nails)",
-    open_lab:"Scanner öffnen →", back_btn:"Zurück", tab_skin:"🧴 Haut", tab_eye:"👁️ Augen", tab_hair:"💇‍♂️ Haare", tab_nail:"💅 Nägel",
-    patient_sec:"1. Patientendaten", lbl_p_name:"Name", lbl_f_name:"Vatername", lbl_village:"Dorf / Stadt",
-    lbl_mobile:"Handynummer", lbl_problem:"Was ist das Problem?", cam_btn:"Kamera", gal_btn:"Galerie",
-    analyze_btn:"KI-Bericht erstellen", new_scan_btn:"Neuer Scan", care_heading:"Gesundheitsratgeber",
-    rec_heading:"Berichtsarchiv", nav_home:"Start", nav_scan:"Scan", nav_care:"Pflege", nav_rec:"Archiv"
-  },
-  ja: {
-    brand_sub:"スマート健康ガード", hero_title:"目・皮膚・髪・爪のスマートAIスクリーニング",
-    hero_desc:"鮮明な写真を撮影して、あなたの言語で検査レポートとPDFを作成します。",
-    start_scan_btn:"📷 検査を開始", share_app_btn:"📤 アプリを共有", choose_scan:"検査部門を選択",
-    skin_title:"皮膚 (Skin)", eye_title:"目 (Eye)", hair_title:"髪 (Hair)", nail_title:"爪 (Nails)",
-    open_lab:"スキャンを開く →", back_btn:"戻る", tab_skin:"🧴 皮膚", tab_eye:"👁️ 目", tab_hair:"💇‍♂️ 髪", tab_nail:"💅 爪",
-    patient_sec:"1. 患者情報", lbl_p_name:"氏名", lbl_f_name:"父親の名前", lbl_village:"市区町村",
-    lbl_mobile:"電話番号", lbl_problem:"症状は何ですか？", cam_btn:"カメラ", gal_btn:"ギャラリー",
-    analyze_btn:"AIレポート作成", new_scan_btn:"新しい検査", care_heading:"ケア＆健康ガイド",
-    rec_heading:"レポート記録", nav_home:"ホーム", nav_scan:"スキャン", nav_care:"ケア", nav_rec:"記録"
-  },
-  zh: {
-    brand_sub:"智能健康卫士", hero_title:"眼部、皮肤、头发和指甲的智能 AI 筛查",
-    hero_desc:"拍摄清晰照片，以您的母语获取实验室风格报告、PDF导出和护理建议。",
-    start_scan_btn:"📷 开始筛查", share_app_btn:"📤 分享应用", choose_scan:"选择检查科室",
-    skin_title:"皮肤 (Skin)", eye_title:"眼部 (Eye)", hair_title:"头发 (Hair)", nail_title:"指甲 (Nails)",
-    open_lab:"打开扫描 →", back_btn:"返回", tab_skin:"🧴 皮肤", tab_eye:"👁️ 眼部", tab_hair:"💇‍♂️ 头发", tab_nail:"💅 指甲",
-    patient_sec:"1. 患者信息", lbl_p_name:"姓名", lbl_f_name:"父亲姓名", lbl_village:"城市/乡村",
-    lbl_mobile:"手机号码", lbl_problem:"有什么症状？", cam_btn:"相机", gal_btn:"相册",
-    analyze_btn:"生成AI报告", new_scan_btn:"重新检查", care_heading:"护理与健康指南",
-    rec_heading:"报告记录", nav_home:"首页", nav_scan:"扫描", nav_care:"护理", nav_rec:"记录"
-  },
-  id: {
-    brand_sub:"PENJAGA KESEHATAN PINTAR", hero_title:"Pemeriksaan AI Cerdas untuk Mata, Kulit, Rambut & Kuku",
-    hero_desc:"Ambil foto yang jelas untuk mendapatkan laporan lab, PDF, dan saran perawatan.",
-    start_scan_btn:"📷 Mulai Pemeriksaan", share_app_btn:"📤 Bagikan", choose_scan:"Pilih Departemen",
-    skin_title:"Kulit (Skin)", eye_title:"Mata (Eye)", hair_title:"Rambut (Hair)", nail_title:"Kuku (Nails)",
-    open_lab:"Buka Pemindai →", back_btn:"Kembali", tab_skin:"🧴 Kulit", tab_eye:"👁️ Mata", tab_hair:"💇‍♂️ Rambut", tab_nail:"💅 Kuku",
-    patient_sec:"1. Data Pasien", lbl_p_name:"Nama Pasien", lbl_f_name:"Nama Ayah", lbl_village:"Desa / Kota",
-    lbl_mobile:"Nomor HP", lbl_problem:"Apa keluhannya?", cam_btn:"Kamera", gal_btn:"Galeri",
-    analyze_btn:"Buat Laporan AI", new_scan_btn:"Pemeriksaan Baru", care_heading:"Panduan Kesehatan",
-    rec_heading:"Catatan Laporan", nav_home:"Beranda", nav_scan:"Pindai", nav_care:"Perawatan", nav_rec:"Catatan"
-  },
-  tr: {
-    brand_sub:"AKILLI SAĞLIK KORUYUCU", hero_title:"Göz, Cilt, Saç ve Tırnak için Akıllı Yapay Zeka Taraması",
-    hero_desc:"Kendi dilinizde laboratuvar raporu, PDF ve bakım önerileri almak için net bir fotoğraf çekin.",
-    start_scan_btn:"📷 Taramayı Başlat", share_app_btn:"📤 Uygulamayı Paylaş", choose_scan:"Bölüm Seçin",
-    skin_title:"Cilt (Skin)", eye_title:"Göz (Eye)", hair_title:"Saç (Hair)", nail_title:"Tırnak (Nails)",
-    open_lab:"Tarayıcıyı Aç →", back_btn:"Geri", tab_skin:"🧴 Cilt", tab_eye:"👁️ Göz", tab_hair:"💇‍♂️ Saç", tab_nail:"💅 Tırnak",
-    patient_sec:"1. Hasta Bilgileri", lbl_p_name:"Hasta Adı", lbl_f_name:"Baba Adı", lbl_village:"Köy / Şehir",
-    lbl_mobile:"Telefon", lbl_problem:"Şikayetiniz nedir?", cam_btn:"Kamera", gal_btn:"Galeri",
-    analyze_btn:"AI Raporu Oluştur", new_scan_btn:"Yeni Tarama", care_heading:"Sağlık Rehberi",
-    rec_heading:"Rapor Kayıtları", nav_home:"Ana Sayfa", nav_scan:"Tara", nav_care:"Bakım", nav_rec:"Kayıtlar"
-  },
-  sw: {
-    brand_sub:"MLINZI WA AFYA WA AI", hero_title:"Uchunguzi wa AI wa Macho, Ngozi, Nywele na Kucha",
-    hero_desc:"Piga picha safi ili kupata ripoti ya maabara, PDF, na ushauri wa afya kwa lugha yako.",
-    start_scan_btn:"📷 Anza Uchunguzi", share_app_btn:"📤 Shiriki App", choose_scan:"Chagua Idara",
-    skin_title:"Ngozi (Skin)", eye_title:"Macho (Eye)", hair_title:"Nywele (Hair)", nail_title:"Kucha (Nails)",
-    open_lab:"Fungua →", back_btn:"Rudi", tab_skin:"🧴 Ngozi", tab_eye:"👁️ Macho", tab_hair:"💇‍♂️ Nywele", tab_nail:"💅 Kucha",
-    patient_sec:"1. Maelezo ya Mgonjwa", lbl_p_name:"Jina", lbl_f_name:"Jina la Baba", lbl_village:"Kijiji / Mji",
-    lbl_mobile:"Namba ya Simu", lbl_problem:"Tatizo ni nini?", cam_btn:"Kamera", gal_btn:"Galari",
-    analyze_btn:"Tengeneza Ripoti", new_scan_btn:"Uchunguzi Mpya", care_heading:"Mwongozo wa Afya",
-    rec_heading:"Kumbukumbu", nav_home:"Nyumbani", nav_scan:"Changanua", nav_care:"Utunzaji", nav_rec:"Rekodi"
-  }
-};
-
-Object.keys(extraLangPacks).forEach(code => {
-  fullTranslations[code] = { ...fullTranslations['en'], ...extraLangPacks[code] };
-});
-
+/* Complete localized symptom chips for major languages */
 const deptChipsDict = {
   hi: {
     skin: ['खुजली (Itching)', 'लाली / जलन (Redness)', 'दाद / गोल चकत्ते', 'सूखापन / पपड़ी', 'दाने / फुंसी', '3+ दिन पुराना'],
     eye: ['आंख में लाली', 'जलन / चुभन', 'पानी या मवाद', 'पलक पर सूजन', 'धुंधला दिखना', 'खुजली'],
     hair: ['डैंड्रफ / पपड़ी', 'बाल झड़ना', 'गोल पैच', 'स्कैल्प में खुजली', 'लाल दाने', 'रूखापन'],
     nail: ['पीला रंग', 'सफेद / फीका नाखून', 'नाखून टूटना', 'काली लकीर', 'नीलापन', 'सूजन या दर्द']
+  },
+  pa: {
+    skin: ['ਖਾਰਸ਼ (Itching)', 'ਲਾਲੀ / ਜਲਣ', 'ਦਾਦ / ਗੋਲ ਨਿਸ਼ਾਨ', 'ਖੁਸ਼ਕੀ / ਸਿੱਕਰੀ', 'ਦਾਣੇ / ਫਿਨਸੀਆਂ', '3+ ਦਿਨ ਪੁਰਾਣਾ'],
+    eye: ['ਅੱਖ ਵਿੱਚ ਲਾਲੀ', 'ਜਲਣ / ਚੁਭਣ', 'ਪਾਣੀ ਜਾਂ ਪਸ', 'ਪਲਕ ਤੇ ਸੋਜ', 'ਧੁੰਦਲਾ ਦਿਖਣਾ', 'ਖਾਰਸ਼'],
+    hair: ['ਸਿਕਰੀ (Dandruff)', 'ਵਾਲ ਝੜਨਾ', 'ਗੋਲ ਪੈਚ', 'ਸਕੈਲਪ ਖਾਰਸ਼', 'ਲਾਲ ਦਾਣੇ', 'ਖੁਸ਼ਕੀ'],
+    nail: ['ਪੀਲਾ ਰੰਗ', 'ਚਿੱਟਾ / ਫਿੱਕਾ ਨਹੁੰ', 'ਨਹੁੰ ਟੁੱਟਣਾ', 'ਕਾਲੀ ਲਕੀਰ', 'ਨੀਲਾਪਨ', 'ਸੋਜ ਜਾਂ ਦਰਦ']
+  },
+  zh: {
+    skin: ['瘙痒', '发红/灼热', '环状红斑', '干燥/脱皮', '痘痘/皮疹', '持续3天以上'],
+    eye: ['眼睛发红', '灼热/刺痛', '流泪/分泌物', '眼睑肿胀', '视力模糊', '眼睛发痒'],
+    hair: ['头皮屑', '脱发/掉发', '斑秃', '头皮瘙痒', '红色小疙瘩', '头皮干燥'],
+    nail: ['指甲发黄', '指甲苍白', '脆弱/变厚', '黑色条纹', '指甲发青', '疼痛/肿胀']
+  },
+  ar: {
+    skin: ['حكة', 'احمرار / حرقة', 'بقعة دائرية', 'جفاف / تقشر', 'حبوب / طفح', 'أكثر من 3 أيام'],
+    eye: ['احمرار العين', 'حرقة / تهيج', 'دموع / إفرازات', 'تورم الجفن', 'تشوش الرؤية', 'حكة بالعين'],
+    hair: ['قشرة الرأس', 'تساقط الشعر', 'بقع صلعاء', 'حكة الفروة', 'حبوب حمراء', 'جفاف الفروة'],
+    nail: ['اصفرار', 'شحوب الأظافر', 'تكسر / سماكة', 'خط داكن', 'لون مزرق', 'ألم / تورم']
   },
   en: {
     skin: ['Itching', 'Redness / Burning', 'Ringworm Patch', 'Dryness / Flaking', 'Pimples / Rash', '3+ Days Old'],
@@ -1757,8 +1532,13 @@ const deptChipsDict = {
   }
 };
 
-/* Persistent Language Storage */
-let currentLang = localStorage.getItem('ocuderma_lang') || 'hi';
+/* Load saved language immediately so refresh preserves choice */
+let currentLang = 'hi';
+try {
+  const saved = localStorage.getItem('ocuderma_lang');
+  if (saved) currentLang = saved;
+} catch (e) {}
+
 let currentType = 'skin';
 let base64Image = '';
 let currentReportObj = null;
@@ -1796,7 +1576,7 @@ function changeLanguage(lang) {
   });
 
   renderDeptChips();
-  if (document.getElementById('history').classList.contains('active')) renderHistory();
+  renderHistory();
 }
 
 function renderDeptChips() {
@@ -2134,14 +1914,14 @@ function shareCurrentReport() {
     navigator.share({ title: 'OcuDerma AI Lab Report #' + currentReportObj.id, text });
   } else {
     navigator.clipboard.writeText(text);
-    alert('Report copied! You can paste and share it on WhatsApp.');
+    alert('Report copied!');
   }
 }
 
 function copyCurrentReport() {
   if (!currentReportObj) return;
   navigator.clipboard.writeText(formatReportText(currentReportObj));
-  alert('Laboratory report copied!');
+  alert('Report copied!');
 }
 
 function shareApp() {
@@ -2168,10 +1948,13 @@ function renderHistory() {
   document.getElementById('hairScansCount').textContent = list.filter(i => i.type === 'hair').length;
   document.getElementById('nailScansCount').textContent = list.filter(i => i.type === 'nail').length;
 
+  const fallback = fullTranslations['en'];
+  const dict = fullTranslations[currentLang] || fallback;
+  const emptyTitle = dict['empty_rec_t'] || fallback['empty_rec_t'];
+  const emptyDesc = dict['empty_rec_d'] || fallback['empty_rec_d'];
+
   const container = document.getElementById('historyList');
   if (!list.length) {
-    const emptyTitle = currentLang === 'hi' ? 'अभी कोई लेब रिकॉर्ड सेव नहीं है' : 'No Lab Records Saved Yet';
-    const emptyDesc = currentLang === 'hi' ? 'जब आप त्वचा, नेत्र, बाल या नाखून की AI जांच करेंगे, तो उसकी पूरी रिपोर्ट यहां सेव हो जाएगी।' : 'Completed AI scan reports will automatically appear here.';
     container.innerHTML = `<div class="info-banner"><div class="ico">📂</div><div><b>${emptyTitle}</b><p>${emptyDesc}</p></div></div>`;
     return;
   }
@@ -2219,10 +2002,7 @@ window.addEventListener('popstate', () => {
   if (!document.getElementById('home').classList.contains('active')) showView('home');
 });
 
-/* Immediately apply persisted language on startup */
-document.addEventListener('DOMContentLoaded', () => {
-  changeLanguage(currentLang);
-});
+/* Apply persisted language immediately on startup */
 changeLanguage(currentLang);
 </script>
 </body>
