@@ -29,10 +29,10 @@ html,body{
   min-height:100dvh;
   background:var(--bg);
   color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  font-family:"Noto Sans Devanagari","Mukta",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
   font-size:15px;
-  font-weight:600;
-  font-style:italic;
+  font-weight:500;
+  font-style:normal;
   overflow-x:hidden;
 }
 button,input,select{font:inherit;color:var(--ink)}
@@ -107,8 +107,9 @@ header{
   font-size:12.5px;
   font-weight:800;
   outline:none;
-  max-width:132px;
+  max-width:104px;
 }
+@media(max-width:400px){.hdr-icon-btn{min-width:34px;height:36px;padding:0 6px}.lang-select{height:36px;padding:0 4px;font-size:11.5px}.header-tools{gap:4px}.brand-text b{font-size:16px}}
 .lang-select option{color:#020617;background:#ffffff}
 
 /* Main Content */
@@ -706,6 +707,73 @@ footer{
 .crop-controls label{font-size:12px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between}
 input[type="range"]{width:100%;accent-color:var(--green)}
 
+
+/* ===== Professional additions ===== */
+.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#14532D,#15803D 60%,#16A34A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.s-logo{width:92px;height:92px;border-radius:28px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:54px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:pop .6s ease}
+.splash h1{font-size:32px;margin-top:18px;letter-spacing:-.5px;font-weight:900}
+.splash p{margin-top:8px;font-size:14px;color:#DCFCE7;line-height:1.5;max-width:280px}
+.s-icons{display:flex;gap:14px;margin-top:22px;font-size:28px}
+.s-bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:28px;overflow:hidden}
+.s-bar i{display:block;height:100%;width:40%;background:#fff;border-radius:4px;animation:slide 1.1s infinite ease-in-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+
+.trust-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.trust-row span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:4px 10px;font-size:11.5px;font-weight:700;color:#fff}
+
+.api-banner{display:none;background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:18px;padding:14px;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.api-banner .ico{font-size:28px}
+.api-banner b{font-size:14px;display:block;font-weight:900;color:#78350F}
+.api-banner p{font-size:12px;color:#92400E;line-height:1.45;margin:2px 0 8px}
+.api-banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.api-banner button,.api-banner a{border:0;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
+.api-banner button{background:var(--green);color:#fff}
+.api-banner a{background:#fff;color:#78350F;border:1.5px solid #FDE68A}
+
+.tip-card{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.tip-card .ico{font-size:26px}
+.tip-card small{font-size:10.5px;letter-spacing:1px;font-weight:900;color:var(--green-dark);text-transform:uppercase;display:block}
+.tip-card p{font-size:13px;line-height:1.55;margin-top:3px;color:var(--ink-soft)}
+
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0;box-shadow:0 3px 8px rgba(21,128,61,.3)}
+.step b{font-size:14px;display:block;font-weight:800;color:var(--ink)}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+
+.alert-card{background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:18px;padding:14px}
+.alert-card b{color:#7F1D1D;font-size:14px;display:block;margin-bottom:6px;font-weight:900}
+.alert-card ul{padding-left:18px;font-size:12.5px;line-height:1.65;color:#450A0A}
+.alert-card .em{margin-top:8px;font-weight:900;color:#991B1B;font-size:12.5px}
+
+details.faq{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:0 14px;box-shadow:var(--shadow)}
+details.faq summary{padding:13px 0;font-weight:800;font-size:13.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;color:var(--ink)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--green);font-size:22px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq p{padding:0 0 13px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+
+.nutri{display:flex;flex-direction:column;gap:8px}
+.nutri-row{display:grid;grid-template-columns:78px 1fr;gap:10px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:10px;align-items:center}
+.nutri-row b{font-size:12.5px;color:var(--green-dark);font-weight:900}
+.nutri-row span{font-size:12px;line-height:1.5;color:var(--ink-soft)}
+.habit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.habit-box{background:#F0FDF4;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.habit-box span{font-size:24px;display:block;margin-bottom:3px}
+.habit-box b{font-size:12.5px;display:block;font-weight:800}
+.habit-box small{font-size:11px;color:var(--muted)}
+
+.about-foot{text-align:center;padding:10px 0 4px;color:var(--muted)}
+.about-foot .a-logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;margin:0 auto 8px;font-size:24px;font-weight:900}
+.about-foot b{display:block;color:var(--ink);font-size:15px;font-weight:900}
+.about-foot p{font-size:12px;line-height:1.5;margin-top:3px}
+.about-foot small{display:block;font-size:11px;margin-top:6px;color:#475569}
+.nav strong{display:flex}
+.nav svg{width:24px;height:24px}
+
 @media print {
   header, footer, .top-bar, .mode-switch-4, #scanFormArea, .lab-actions, .notice-box, #newScanBtn {
     display: none !important;
@@ -716,6 +784,17 @@ input[type="range"]{width:100%;accent-color:var(--green)}
 </style>
 </head>
 <body>
+<div class="splash" id="splash">
+  <div class="s-logo">✚</div>
+  <h1>OcuDerma AI</h1>
+  <p data-i18n="splash_tag">आंख • त्वचा • बाल • नाखून की स्मार्ट AI जांच</p>
+  <div class="s-icons"><span>👁️</span><span>🧴</span><span>💇‍♂️</span><span>💅</span></div>
+  <div class="s-bar"><i></i></div>
+</div>
+<script>
+(function(){var hide=function(){var s=document.getElementById('splash');if(s)s.classList.add('hide');};
+window.addEventListener('load',function(){setTimeout(hide,1500);});setTimeout(hide,4000);})();
+</script>
 <div class="app">
   <!-- Header -->
   <header>
@@ -769,11 +848,26 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         <div class="eyebrow" data-i18n="hero_tag">4-IN-1 AI DIAGNOSTIC LAB</div>
         <h1 data-i18n="hero_title">नेत्र, त्वचा, बाल और नाखून की स्मार्ट AI जांच</h1>
         <p data-i18n="hero_desc">फोटो खींचकर अपनी भाषा में लेबोरेटरी रिपोर्ट, PDF और प्राथमिक देखभाल सुझाव पाएं।</p>
+        <div class="trust-row"><span data-i18n="tr1">⚡ तुरंत रिपोर्ट</span><span data-i18n="tr2">🌍 20+ भाषाएं</span><span data-i18n="tr3">🔒 रिकॉर्ड फोन में सुरक्षित</span></div>
         <div class="hero-actions">
           <button class="hero-btn" onclick="openScan('skin')" data-i18n="start_scan_btn">📷 जांच शुरू करें</button>
           <button class="hero-btn-outline" onclick="shareApp()" data-i18n="share_app_btn">📤 ऐप शेयर करें</button>
         </div>
       </div>
+
+      <div class="api-banner" id="apiBanner">
+        <div class="ico">🔑</div>
+        <div>
+          <b data-i18n="api_b_t">AI जांच चालू करें</b>
+          <p data-i18n="api_b_d">जांच शुरू करने से पहले एक बार अपनी Google Gemini API Key जोड़ें।</p>
+          <div class="row">
+            <button onclick="openApiModal()" data-i18n="api_b_btn">🔑 Key जोड़ें</button>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="api_b_get">Key कैसे बनाएं?</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-card"><div class="ico">💡</div><div><small data-i18n="tip_lbl">आज की स्वास्थ्य सलाह</small><p class="js-tip"></p></div></div>
 
       <div>
         <div class="sec-head">
@@ -809,6 +903,22 @@ input[type="range"]{width:100%;accent-color:var(--green)}
             <span class="go" data-i18n="open_lab">स्कैन खोलें →</span>
           </button>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🧭 <span data-i18n="how_t">यह ऐप कैसे काम करता है?</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div><b data-i18n="hw1_t">फोटो लें</b><p data-i18n="hw1_d">प्रभावित हिस्से की साफ फोटो खींचें या गैलरी से चुनें।</p></div></div>
+          <div class="step"><div class="step-n">2</div><div><b data-i18n="hw2_t">AI जांच</b><p data-i18n="hw2_d">AI फोटो और आपके लक्षणों का विश्लेषण करता है।</p></div></div>
+          <div class="step"><div class="step-n">3</div><div><b data-i18n="hw3_t">रिपोर्ट पाएं</b><p data-i18n="hw3_d">अपनी भाषा में लेब रिपोर्ट, PDF और देखभाल के सुझाव पाएं।</p></div></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><strong>4</strong><span data-i18n="st_a">जांच विभाग</span></div>
+        <div class="stat-card"><strong>20+</strong><span data-i18n="st_b">भाषाएं</span></div>
+        <div class="stat-card"><strong>PDF</strong><span data-i18n="st_c">लेब रिपोर्ट</span></div>
+        <div class="stat-card"><strong>24×7</strong><span data-i18n="st_d">उपलब्ध</span></div>
       </div>
 
       <!-- Nail Color Quick Guide -->
@@ -857,12 +967,40 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         </div>
       </div>
 
+      <div class="alert-card">
+        <b data-i18n="rf_t">⚠️ इन स्थितियों में तुरंत डॉक्टर के पास जाएं</b>
+        <ul>
+          <li data-i18n="rf1">अचानक दिखना कम या बंद हो जाना</li>
+          <li data-i18n="rf2">आंख में चोट लगना या केमिकल गिरना</li>
+          <li data-i18n="rf3">तेज दर्द के साथ बुखार</li>
+          <li data-i18n="rf4">तेजी से फैलता लाल चकत्ता या सूजन</li>
+          <li data-i18n="rf5">चेहरे/होंठ पर सूजन के साथ सांस लेने में तकलीफ</li>
+        </ul>
+        <div class="em" data-i18n="rf_em">आपातकाल में 112 पर कॉल करें।</div>
+      </div>
+      <div>
+        <div class="sec-head"><h2 data-i18n="faq_t">अक्सर पूछे जाने वाले सवाल</h2></div>
+        <div class="faq-list">
+          <details class="faq"><summary data-i18n="q1">क्या यह ऐप डॉक्टर की जगह ले सकता है?</summary><p data-i18n="a1">नहीं। यह केवल शुरुआती शैक्षणिक स्क्रीनिंग देता है। सही निदान और इलाज के लिए योग्य डॉक्टर से मिलें।</p></details>
+          <details class="faq"><summary data-i18n="q2">मेरी रिपोर्ट और फोटो कहाँ सेव होती है?</summary><p data-i18n="a2">रिपोर्ट का रिकॉर्ड केवल आपके फोन में सेव रहता है (अधिकतम 20 रिपोर्ट)। जांच के समय फोटो और विवरण विश्लेषण के लिए Google Gemini AI को भेजे जाते हैं।</p></details>
+          <details class="faq"><summary data-i18n="q3">सही रिपोर्ट के लिए फोटो कैसे लें?</summary><p data-i18n="a3">दिन की रोशनी में, बिना फ्लैश के, प्रभावित हिस्से की नजदीक से साफ और स्थिर फोटो लें।</p></details>
+          <details class="faq"><summary data-i18n="q4">रिपोर्ट अपनी भाषा में कैसे पाएं?</summary><p data-i18n="a4">ऊपर दाईं ओर से अपनी भाषा चुनें। रिपोर्ट उसी भाषा में तैयार होगी।</p></details>
+        </div>
+      </div>
+
       <div class="info-banner">
         <div class="ico">🛡️</div>
         <div>
           <b data-i18n="safety_title">मेडिकल सुरक्षा अस्वीकरण</b>
           <p data-i18n="safety_desc">यह AI सिस्टम केवल शुरुआती शैक्षणिक स्क्रीनिंग रिपोर्ट तैयार करता है। सटीक इलाज के लिए विशेषज्ञ से मिलें।</p>
         </div>
+      </div>
+
+      <div class="about-foot">
+        <div class="a-logo">✚</div>
+        <b>OcuDerma AI</b>
+        <p data-i18n="ab_d">नेत्र • त्वचा • बाल • नाखून की स्मार्ट AI स्क्रीनिंग</p>
+        <small data-i18n="ab_v">संस्करण 2.0 • केवल शैक्षणिक उपयोग के लिए</small>
       </div>
     </section>
 
@@ -1052,6 +1190,30 @@ input[type="range"]{width:100%;accent-color:var(--green)}
       <div class="notice-box" id="scanNotice">
         ⚠️ <span data-i18n="upload_sub">अच्छी रोशनी में बिना फ्लैश के साफ फोटो लें।</span>
       </div>
+
+      <div class="card">
+        <div class="card-title">📸 <span data-i18n="tp_t">सही फोटो कैसे लें?</span></div>
+        <div class="routine-grid">
+          <div class="routine-box"><span>☀️</span><b data-i18n="tp1_t">अच्छी रोशनी</b><small data-i18n="tp1_d">दिन की प्राकृतिक रोशनी में फोटो लें।</small></div>
+          <div class="routine-box"><span>🔍</span><b data-i18n="tp2_t">नजदीक से</b><small data-i18n="tp2_d">प्रभावित हिस्सा फ्रेम में पूरा दिखे।</small></div>
+          <div class="routine-box"><span>🚫</span><b data-i18n="tp3_t">फ्लैश बंद</b><small data-i18n="tp3_d">फ्लैश और फिल्टर से रंग बदल जाता है।</small></div>
+          <div class="routine-box"><span>📐</span><b data-i18n="tp4_t">स्थिर हाथ</b><small data-i18n="tp4_d">फोटो धुंधली न हो, कैमरा स्थिर रखें।</small></div>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <b data-i18n="rf_t">⚠️ इन स्थितियों में तुरंत डॉक्टर के पास जाएं</b>
+        <ul>
+          <li data-i18n="rf1">अचानक दिखना कम या बंद हो जाना</li>
+          <li data-i18n="rf2">आंख में चोट लगना या केमिकल गिरना</li>
+          <li data-i18n="rf3">तेज दर्द के साथ बुखार</li>
+          <li data-i18n="rf4">तेजी से फैलता लाल चकत्ता या सूजन</li>
+          <li data-i18n="rf5">चेहरे/होंठ पर सूजन के साथ सांस लेने में तकलीफ</li>
+        </ul>
+        <div class="em" data-i18n="rf_em">आपातकाल में 112 पर कॉल करें।</div>
+      </div>
+
+      <div class="tip-card"><div class="ico">💡</div><div><small data-i18n="tip_lbl">आज की स्वास्थ्य सलाह</small><p class="js-tip"></p></div></div>
     </section>
 
     <!-- 3. FULL & RICH CARE GUIDE VIEW -->
@@ -1131,6 +1293,41 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-title">🥦 <span data-i18n="nut_t">कौन-सा पोषक तत्व क्या करता है?</span></div>
+        <div class="nutri">
+          <div class="nutri-row"><b>Vitamin A</b><span data-i18n="nu1">आंख और त्वचा के लिए • गाजर, पालक, पपीता</span></div>
+          <div class="nutri-row"><b>Vitamin C</b><span data-i18n="nu2">त्वचा और घाव भरने के लिए • आंवला, नींबू, संतरा</span></div>
+          <div class="nutri-row"><b>Vitamin E</b><span data-i18n="nu3">त्वचा और बालों के लिए • बादाम, सूरजमुखी के बीज</span></div>
+          <div class="nutri-row"><b>Biotin</b><span data-i18n="nu4">बाल और नाखून के लिए • अंडा, मेवे, दालें</span></div>
+          <div class="nutri-row"><b>Iron</b><span data-i18n="nu5">बाल और नाखून के लिए • चना, चुकंदर, हरी सब्जियां</span></div>
+          <div class="nutri-row"><b>Omega-3</b><span data-i18n="nu6">आंख और त्वचा के लिए • अखरोट, अलसी, मछली</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ <span data-i18n="hab_t">रोज की 3 अच्छी आदतें</span></div>
+        <div class="habit-grid">
+          <div class="habit-box"><span>💧</span><b data-i18n="hb1_t">पानी</b><small data-i18n="hb1_d">रोज 2–3 लीटर</small></div>
+          <div class="habit-box"><span>😴</span><b data-i18n="hb2_t">नींद</b><small data-i18n="hb2_d">7–8 घंटे</small></div>
+          <div class="habit-box"><span>🚶</span><b data-i18n="hb3_t">टहलना</b><small data-i18n="hb3_d">रोज 30 मिनट</small></div>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <b data-i18n="rf_t">⚠️ इन स्थितियों में तुरंत डॉक्टर के पास जाएं</b>
+        <ul>
+          <li data-i18n="rf1">अचानक दिखना कम या बंद हो जाना</li>
+          <li data-i18n="rf2">आंख में चोट लगना या केमिकल गिरना</li>
+          <li data-i18n="rf3">तेज दर्द के साथ बुखार</li>
+          <li data-i18n="rf4">तेजी से फैलता लाल चकत्ता या सूजन</li>
+          <li data-i18n="rf5">चेहरे/होंठ पर सूजन के साथ सांस लेने में तकलीफ</li>
+        </ul>
+        <div class="em" data-i18n="rf_em">आपातकाल में 112 पर कॉल करें।</div>
+      </div>
+
+      <div class="tip-card"><div class="ico">💡</div><div><small data-i18n="tip_lbl">आज की स्वास्थ्य सलाह</small><p class="js-tip"></p></div></div>
+
       <div class="card" style="text-align:center">
         <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:5px" data-i18n="share_card_t">दूसरों की मदद करें — ऐप शेयर करें</b>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px" data-i18n="share_card_d">अपने परिवार और दोस्तों को OcuDerma AI भेजें ताकि वे भी घर बैठे शुरुआती जांच कर सकें।</p>
@@ -1166,6 +1363,17 @@ input[type="range"]{width:100%;accent-color:var(--green)}
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-title">🗂️ <span data-i18n="rc_t">रिकॉर्ड कैसे काम करते हैं?</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div><b data-i18n="rc1_t">जांच करें</b><p data-i18n="rc1_d">हर जांच के बाद रिपोर्ट अपने आप यहाँ सेव हो जाती है (अधिकतम 20)।</p></div></div>
+          <div class="step"><div class="step-n">2</div><div><b data-i18n="rc2_t">कभी भी खोलें</b><p data-i18n="rc2_d">पुरानी रिपोर्ट खोलकर PDF बनाएं या प्रिंट करें।</p></div></div>
+          <div class="step"><div class="step-n">3</div><div><b data-i18n="rc3_t">डॉक्टर को भेजें</b><p data-i18n="rc3_d">WhatsApp या किसी भी ऐप से रिपोर्ट शेयर करें।</p></div></div>
+        </div>
+      </div>
+
+      <div class="tip-card"><div class="ico">💡</div><div><small data-i18n="tip_lbl">आज की स्वास्थ्य सलाह</small><p class="js-tip"></p></div></div>
+
       <div class="info-banner">
         <div class="ico">🔒</div>
         <div>
@@ -1173,25 +1381,32 @@ input[type="range"]{width:100%;accent-color:var(--green)}
           <p data-i18n="priv_d">आपकी सभी लेबोरेटरी रिपोर्ट केवल आपके फोन में सुरक्षित रहती हैं। आप किसी भी पुरानी रिपोर्ट को खोलकर PDF बना सकते हैं या शेयर कर सकते हैं।</p>
         </div>
       </div>
+
+      <div class="about-foot">
+        <div class="a-logo">✚</div>
+        <b>OcuDerma AI</b>
+        <p data-i18n="ab_d">नेत्र • त्वचा • बाल • नाखून की स्मार्ट AI स्क्रीनिंग</p>
+        <small data-i18n="ab_v">संस्करण 2.0 • केवल शैक्षणिक उपयोग के लिए</small>
+      </div>
     </section>
   </main>
 
   <!-- EXTRA LARGE FOOTER NAVIGATION MENU -->
   <footer>
     <button class="nav active" data-view="home" onclick="showView('home')">
-      <strong>⌂</strong>
+      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></strong>
       <span data-i18n="nav_home">होम</span>
     </button>
     <button class="nav" data-view="scan" onclick="openScan('skin')">
-      <strong>▣</strong>
+      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg></strong>
       <span data-i18n="nav_scan">स्कैन</span>
     </button>
     <button class="nav" data-view="care" onclick="showView('care')">
-      <strong>♡</strong>
+      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></strong>
       <span data-i18n="nav_care">देखभाल</span>
     </button>
     <button class="nav" data-view="history" onclick="showView('history')">
-      <strong>◷</strong>
+      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></strong>
       <span data-i18n="nav_rec">रिकॉर्ड</span>
     </button>
   </footer>
@@ -1288,7 +1503,90 @@ const fullTranslations = {
     empty_rec_t:"अभी कोई लेब रिकॉर्ड सेव नहीं है", empty_rec_d:"जब आप कोई AI जांच करेंगे, तो उसकी पूरी रिपोर्ट यहां सेव हो जाएगी।",
     new_check_t:"नई लेबोरेटरी जांच शुरू करें", new_check_d:"तुरंत फोटो अपलोड करें और PDF व शेयर करने योग्य रिपोर्ट पाएं।",
     priv_t:"100% ऑन-डिवाइस प्राइवेसी", priv_d:"आपकी सभी लेबोरेटरी रिपोर्ट केवल आपके फोन में सुरक्षित रहती हैं।",
-    nav_home:"होम", nav_scan:"स्कैन", nav_care:"देखभाल", nav_rec:"रिकॉर्ड"
+    nav_home:"होम", nav_scan:"स्कैन", nav_care:"देखभाल", nav_rec:"रिकॉर्ड",
+    /* --- v2 additions --- */
+    splash_tag: "आंख • त्वचा • बाल • नाखून की स्मार्ट AI जांच",
+    tr1: "⚡ तुरंत रिपोर्ट",
+    tr2: "🌍 20+ भाषाएं",
+    tr3: "🔒 रिकॉर्ड फोन में सुरक्षित",
+    api_b_t: "AI जांच चालू करें",
+    api_b_d: "जांच शुरू करने से पहले एक बार अपनी Google Gemini API Key जोड़ें।",
+    api_b_btn: "🔑 Key जोड़ें",
+    api_b_get: "Key कैसे बनाएं?",
+    tip_lbl: "आज की स्वास्थ्य सलाह",
+    tip1: "आंखें रगड़ने से इन्फेक्शन और जलन बढ़ सकती है। खुजली हो तो साफ ठंडे पानी से धोएं।",
+    tip2: "हर 20 मिनट स्क्रीन देखने के बाद 20 सेकंड दूर की चीज़ देखें (20-20-20 नियम)।",
+    tip3: "रोज़ पर्याप्त पानी पिएं। इससे त्वचा और आंखें दोनों स्वस्थ रहती हैं।",
+    tip4: "तौलिया, कंघी और रुमाल साझा न करें। इससे दाद और आंखों के इन्फेक्शन फैलते हैं।",
+    tip5: "नाखूनों में अचानक रंग या लकीर दिखे तो नज़रअंदाज़ न करें, डॉक्टर को दिखाएं।",
+    tip6: "हफ्ते में 2-3 बार हल्के शैम्पू से स्कैल्प साफ रखें।",
+    tip7: "बाहर निकलते समय धूप के चश्मे और सनस्क्रीन का उपयोग करें।",
+    how_t: "यह ऐप कैसे काम करता है?",
+    hw1_t: "फोटो लें",
+    hw1_d: "प्रभावित हिस्से की साफ फोटो खींचें या गैलरी से चुनें।",
+    hw2_t: "AI जांच",
+    hw2_d: "AI फोटो और आपके लक्षणों का विश्लेषण करता है।",
+    hw3_t: "रिपोर्ट पाएं",
+    hw3_d: "अपनी भाषा में लेब रिपोर्ट, PDF और देखभाल के सुझाव पाएं।",
+    st_a: "जांच विभाग",
+    st_b: "भाषाएं",
+    st_c: "लेब रिपोर्ट",
+    st_d: "उपलब्ध",
+    rf_t: "⚠️ इन स्थितियों में तुरंत डॉक्टर के पास जाएं",
+    rf1: "अचानक दिखना कम या बंद हो जाना",
+    rf2: "आंख में चोट लगना या केमिकल गिरना",
+    rf3: "तेज दर्द के साथ बुखार",
+    rf4: "तेजी से फैलता लाल चकत्ता या सूजन",
+    rf5: "चेहरे या होंठ पर सूजन के साथ सांस लेने में तकलीफ",
+    rf_em: "आपातकाल में 112 पर कॉल करें।",
+    faq_t: "अक्सर पूछे जाने वाले सवाल",
+    q1: "क्या यह ऐप डॉक्टर की जगह ले सकता है?",
+    a1: "नहीं। यह केवल शुरुआती शैक्षणिक स्क्रीनिंग देता है। सही निदान और इलाज के लिए योग्य डॉक्टर से मिलें।",
+    q2: "मेरी रिपोर्ट और फोटो कहाँ सेव होती है?",
+    a2: "रिपोर्ट का रिकॉर्ड केवल आपके फोन में सेव रहता है (अधिकतम 20 रिपोर्ट)। जांच के समय फोटो और विवरण विश्लेषण के लिए Google Gemini AI को भेजे जाते हैं।",
+    q3: "सही रिपोर्ट के लिए फोटो कैसे लें?",
+    a3: "दिन की रोशनी में, बिना फ्लैश के, प्रभावित हिस्से की नजदीक से साफ और स्थिर फोटो लें।",
+    q4: "रिपोर्ट अपनी भाषा में कैसे पाएं?",
+    a4: "ऊपर दाईं ओर से अपनी भाषा चुनें। रिपोर्ट उसी भाषा में तैयार होगी।",
+    ab_d: "नेत्र • त्वचा • बाल • नाखून की स्मार्ट AI स्क्रीनिंग",
+    ab_v: "संस्करण 2.0 • केवल शैक्षणिक उपयोग के लिए",
+    tp_t: "सही फोटो कैसे लें?",
+    tp1_t: "अच्छी रोशनी",
+    tp1_d: "दिन की प्राकृतिक रोशनी में फोटो लें।",
+    tp2_t: "नजदीक से",
+    tp2_d: "प्रभावित हिस्सा फ्रेम में पूरा दिखे।",
+    tp3_t: "फ्लैश बंद",
+    tp3_d: "फ्लैश और फिल्टर से रंग बदल जाता है।",
+    tp4_t: "स्थिर हाथ",
+    tp4_d: "फोटो धुंधली न हो, कैमरा स्थिर रखें।",
+    nut_t: "कौन-सा पोषक तत्व क्या करता है?",
+    nu1: "आंख और त्वचा के लिए • गाजर, पालक, पपीता",
+    nu2: "त्वचा और घाव भरने के लिए • आंवला, नींबू, संतरा",
+    nu3: "त्वचा और बालों के लिए • बादाम, सूरजमुखी के बीज",
+    nu4: "बाल और नाखून के लिए • अंडा, मेवे, दालें",
+    nu5: "बाल और नाखून के लिए • चना, चुकंदर, हरी सब्जियां",
+    nu6: "आंख और त्वचा के लिए • अखरोट, अलसी, मछली",
+    hab_t: "रोज की 3 अच्छी आदतें",
+    hb1_t: "पानी",
+    hb1_d: "रोज 2–3 लीटर",
+    hb2_t: "नींद",
+    hb2_d: "7–8 घंटे",
+    hb3_t: "टहलना",
+    hb3_d: "रोज 30 मिनट",
+    rc_t: "रिकॉर्ड कैसे काम करते हैं?",
+    rc1_t: "जांच करें",
+    rc1_d: "हर जांच के बाद रिपोर्ट अपने आप यहाँ सेव हो जाती है (अधिकतम 20)।",
+    rc2_t: "कभी भी खोलें",
+    rc2_d: "पुरानी रिपोर्ट खोलकर PDF बनाएं या प्रिंट करें।",
+    rc3_t: "डॉक्टर को भेजें",
+    rc3_d: "WhatsApp या किसी भी ऐप से रिपोर्ट शेयर करें।",
+    priv_t: "रिकॉर्ड आपके फोन में सुरक्षित",
+    priv_d: "आपकी पुरानी रिपोर्ट केवल आपके फोन में सेव रहती हैं। आप उन्हें कभी भी खोलकर PDF बना सकते हैं या शेयर कर सकते हैं।",
+    /* --- v2 additions --- */
+    api_desc: "AI लेबोरेटरी विश्लेषण चालू करने के लिए अपनी Gemini API Key दर्ज करें। यह सुरक्षित रूप से केवल आपके फोन में सेव रहेगी।",
+    crop_title: "✂️ फोटो क्रॉप और एडजस्ट करें",
+    crop_desc: "फोटो को उंगली से खिसकाएं (Drag) और नीचे स्लाइडर से ज़ूम सेट करें:",
+    crop_zoom_lbl: "🔍 ज़ूम (Zoom)",
   },
   en: {
     brand_sub:"SMART HEALTH GUARD", hero_tag:"4-IN-1 AI DIAGNOSTIC LAB",
@@ -1339,7 +1637,90 @@ const fullTranslations = {
     empty_rec_t:"No Lab Records Saved Yet", empty_rec_d:"Completed AI scan reports will automatically appear here.",
     new_check_t:"Start a New Laboratory Check", new_check_d:"Upload a photo now to get a shareable & printable PDF report.",
     priv_t:"100% On-Device Privacy", priv_d:"All your laboratory reports stay securely stored only on your phone.",
-    nav_home:"Home", nav_scan:"Scan", nav_care:"Care", nav_rec:"Records"
+    nav_home:"Home", nav_scan:"Scan", nav_care:"Care", nav_rec:"Records",
+    /* --- v2 additions --- */
+    splash_tag: "Smart AI screening for eyes, skin, hair & nails",
+    tr1: "⚡ Instant report",
+    tr2: "🌍 20+ languages",
+    tr3: "🔒 Records stay on your phone",
+    api_b_t: "Activate AI scanning",
+    api_b_d: "Add your Google Gemini API Key once before starting a scan.",
+    api_b_btn: "🔑 Add Key",
+    api_b_get: "How to get a Key?",
+    tip_lbl: "Today's health tip",
+    tip1: "Rubbing your eyes can spread infection and irritation. Rinse with clean cool water if itchy.",
+    tip2: "After every 20 minutes of screen time, look at something far away for 20 seconds (20-20-20 rule).",
+    tip3: "Drink enough water daily. It keeps both skin and eyes healthy.",
+    tip4: "Do not share towels, combs or handkerchiefs. Ringworm and eye infections spread this way.",
+    tip5: "If you notice a sudden colour change or dark streak in a nail, get it checked by a doctor.",
+    tip6: "Wash your scalp with a mild shampoo 2-3 times a week.",
+    tip7: "Use sunglasses and sunscreen when you go out in the sun.",
+    how_t: "How does this app work?",
+    hw1_t: "Take a photo",
+    hw1_d: "Take a clear photo of the affected area or pick one from your gallery.",
+    hw2_t: "AI analysis",
+    hw2_d: "AI analyses the photo together with your symptoms.",
+    hw3_t: "Get your report",
+    hw3_d: "Receive a lab report, PDF and care tips in your language.",
+    st_a: "Scan sections",
+    st_b: "Languages",
+    st_c: "Lab report",
+    st_d: "Available",
+    rf_t: "⚠️ See a doctor immediately if you have",
+    rf1: "Sudden loss or reduction of vision",
+    rf2: "Eye injury or chemical splash",
+    rf3: "Severe pain with fever",
+    rf4: "Rapidly spreading red rash or swelling",
+    rf5: "Swelling of face or lips with difficulty breathing",
+    rf_em: "In an emergency, call 112.",
+    faq_t: "Frequently asked questions",
+    q1: "Can this app replace a doctor?",
+    a1: "No. It only gives a preliminary educational screening. Please consult a qualified doctor for diagnosis and treatment.",
+    q2: "Where are my reports and photos saved?",
+    a2: "Report records are saved only on your phone (up to 20 reports). During a scan, the photo and details are sent to Google Gemini AI for analysis.",
+    q3: "How do I take a good photo?",
+    a3: "Use daylight, no flash, and take a close, sharp and steady photo of the affected area.",
+    q4: "How do I get the report in my language?",
+    a4: "Choose your language from the top-right menu. The report will be written in it.",
+    ab_d: "Smart AI screening for eyes, skin, hair & nails",
+    ab_v: "Version 2.0 • For educational use only",
+    tp_t: "How to take the right photo",
+    tp1_t: "Good light",
+    tp1_d: "Use natural daylight.",
+    tp2_t: "Close up",
+    tp2_d: "Keep the whole affected area in frame.",
+    tp3_t: "No flash",
+    tp3_d: "Flash and filters change colours.",
+    tp4_t: "Steady hand",
+    tp4_d: "Hold the camera still to avoid blur.",
+    nut_t: "What each nutrient does",
+    nu1: "Eyes & skin • carrot, spinach, papaya",
+    nu2: "Skin & healing • amla, lemon, orange",
+    nu3: "Skin & hair • almonds, sunflower seeds",
+    nu4: "Hair & nails • eggs, nuts, pulses",
+    nu5: "Hair & nails • chickpeas, beetroot, leafy greens",
+    nu6: "Eyes & skin • walnuts, flaxseed, fish",
+    hab_t: "3 good daily habits",
+    hb1_t: "Water",
+    hb1_d: "2–3 litres a day",
+    hb2_t: "Sleep",
+    hb2_d: "7–8 hours",
+    hb3_t: "Walking",
+    hb3_d: "30 min a day",
+    rc_t: "How records work",
+    rc1_t: "Run a scan",
+    rc1_d: "After each scan the report is saved here automatically (up to 20).",
+    rc2_t: "Open anytime",
+    rc2_d: "Open an old report to make a PDF or print it.",
+    rc3_t: "Send to doctor",
+    rc3_d: "Share the report on WhatsApp or any app.",
+    priv_t: "Records stay on your phone",
+    priv_d: "Your past reports are saved only on your phone. You can open them anytime to make a PDF or share them.",
+    /* --- v2 additions --- */
+    api_desc: "Enter your Gemini API Key to enable AI lab analysis. It is stored only on your phone.",
+    crop_title: "✂️ Crop and adjust photo",
+    crop_desc: "Drag the photo with your finger and set zoom with the slider below:",
+    crop_zoom_lbl: "🔍 Zoom",
   },
   gu: {
     brand_sub:"સ્માર્ટ આરોગ્ય રક્ષક", hero_tag:"4-IN-1 AI ડાયગ્નોસ્ટિક લેબ",
@@ -1390,7 +1771,89 @@ const fullTranslations = {
     empty_rec_t:"હજુ કોઈ લેબ રેકોર્ડ સેવ નથી", empty_rec_d:"તમે AI તપાસ કરશો ત્યારે તમારો રિપોર્ટ અહીં સેવ થઈ જશે.",
     new_check_t:"નવી લેબોરેટરી તપાસ શરૂ કરો", new_check_d:"તરત ફોટો અપલોડ કરો અને PDF રિપોર્ટ મેળવો.",
     priv_t:"100% ઓન-ડિવાઇસ પ્રાઇવસી", priv_d:"તમારા બધા રિપોર્ટ માત્ર તમારા ફોનમાં જ સુરક્ષિત રહે છે.",
-    nav_home:"હોમ", nav_scan:"સ્કેન", nav_care:"સંભાળ", nav_rec:"રેકોર્ડ"
+    nav_home:"હોમ", nav_scan:"સ્કેન", nav_care:"સંભાળ", nav_rec:"રેકોર્ડ",
+    /* --- v2 additions --- */
+    splash_tag: "આંખ, ત્વચા, વાળ અને નખની સ્માર્ટ AI તપાસ",
+    tr1: "⚡ તરત રિપોર્ટ",
+    tr2: "🌍 20+ ભાષાઓ",
+    tr3: "🔒 રેકોર્ડ તમારા ફોનમાં સુરક્ષિત",
+    api_b_t: "AI તપાસ ચાલુ કરો",
+    api_b_d: "તપાસ શરૂ કરતા પહેલા એકવાર તમારી Google Gemini API Key ઉમેરો.",
+    api_b_btn: "🔑 Key ઉમેરો",
+    api_b_get: "Key કેવી રીતે બનાવવી?",
+    tip_lbl: "આજની આરોગ્ય સલાહ",
+    tip1: "આંખો ઘસવાથી ઇન્ફેક્શન અને બળતરા વધી શકે છે. ખંજવાળ આવે તો સ્વચ્છ ઠંડા પાણીથી ધોવો.",
+    tip2: "દર 20 મિનિટ સ્ક્રીન જોયા પછી 20 સેકન્ડ દૂરની વસ્તુ જુઓ (20-20-20 નિયમ).",
+    tip3: "રોજ પૂરતું પાણી પીઓ. તેનાથી ત્વચા અને આંખો બંને સ્વસ્થ રહે છે.",
+    tip4: "ટુવાલ, કાંસકો અને રૂમાલ વહેંચશો નહીં. તેનાથી દાદર અને આંખના ઇન્ફેક્શન ફેલાય છે.",
+    tip5: "નખમાં અચાનક રંગ બદલાય કે કાળી રેખા દેખાય તો ડૉક્ટરને બતાવો.",
+    tip6: "અઠવાડિયામાં 2-3 વાર હળવા શેમ્પૂથી માથાની ચામડી સાફ કરો.",
+    tip7: "બહાર તડકામાં જતી વખતે ચશ્મા અને સનસ્ક્રીન વાપરો.",
+    how_t: "આ એપ કેવી રીતે કામ કરે છે?",
+    hw1_t: "ફોટો લો",
+    hw1_d: "અસરગ્રસ્ત ભાગનો સ્પષ્ટ ફોટો લો અથવા ગેલેરીમાંથી પસંદ કરો.",
+    hw2_t: "AI તપાસ",
+    hw2_d: "AI ફોટો અને તમારા લક્ષણોનું વિશ્લેષણ કરે છે.",
+    hw3_t: "રિપોર્ટ મેળવો",
+    hw3_d: "તમારી ભાષામાં લેબ રિપોર્ટ, PDF અને સંભાળની સલાહ મેળવો.",
+    st_a: "તપાસ વિભાગ",
+    st_b: "ભાષાઓ",
+    st_c: "લેબ રિપોર્ટ",
+    st_d: "ઉપલબ્ધ",
+    rf_t: "⚠️ આ સ્થિતિમાં તરત ડૉક્ટર પાસે જાઓ",
+    rf1: "અચાનક દેખાવાનું ઓછું અથવા બંધ થવું",
+    rf2: "આંખમાં ઈજા અથવા કેમિકલ પડવું",
+    rf3: "તીવ્ર દુખાવા સાથે તાવ",
+    rf4: "ઝડપથી ફેલાતી લાલ ફોડલીઓ અથવા સોજો",
+    rf5: "ચહેરા કે હોઠ પર સોજા સાથે શ્વાસ લેવામાં તકલીફ",
+    rf_em: "કટોકટીમાં તમારા સ્થાનિક ઇમરજન્સી નંબર પર કૉલ કરો (ભારતમાં 112).",
+    faq_t: "વારંવાર પૂછાતા પ્રશ્નો",
+    q1: "શું આ એપ ડૉક્ટરની જગ્યા લઈ શકે?",
+    a1: "ના. તે ફક્ત પ્રાથમિક શૈક્ષણિક સ્ક્રીનિંગ આપે છે. સાચા નિદાન અને સારવાર માટે લાયક ડૉક્ટરને મળો.",
+    q2: "મારા રિપોર્ટ અને ફોટા ક્યાં સેવ થાય છે?",
+    a2: "રિપોર્ટ રેકોર્ડ ફક્ત તમારા ફોનમાં સેવ રહે છે (વધુમાં વધુ 20). તપાસ વખતે ફોટો અને વિગતો વિશ્લેષણ માટે Google Gemini AI ને મોકલાય છે.",
+    q3: "સારો ફોટો કેવી રીતે લેવો?",
+    a3: "દિવસના પ્રકાશમાં, ફ્લેશ વગર, અસરગ્રસ્ત ભાગનો નજીકથી સ્પષ્ટ અને સ્થિર ફોટો લો.",
+    q4: "રિપોર્ટ મારી ભાષામાં કેવી રીતે મેળવું?",
+    a4: "ઉપર જમણી બાજુથી તમારી ભાષા પસંદ કરો. રિપોર્ટ તે જ ભાષામાં બનશે.",
+    ab_d: "આંખ, ત્વચા, વાળ અને નખની સ્માર્ટ AI સ્ક્રીનિંગ",
+    ab_v: "આવૃત્તિ 2.0 • ફક્ત શૈક્ષણિક ઉપયોગ માટે",
+    tp_t: "સાચો ફોટો કેવી રીતે લેવો?",
+    tp1_t: "સારો પ્રકાશ",
+    tp1_d: "દિવસનો કુદરતી પ્રકાશ વાપરો.",
+    tp2_t: "નજીકથી",
+    tp2_d: "અસરગ્રસ્ત ભાગ આખો ફ્રેમમાં દેખાય.",
+    tp3_t: "ફ્લેશ બંધ",
+    tp3_d: "ફ્લેશ અને ફિલ્ટરથી રંગ બદલાય છે.",
+    tp4_t: "સ્થિર હાથ",
+    tp4_d: "ફોટો ઝાંખો ન થાય તે માટે કૅમેરા સ્થિર રાખો.",
+    nut_t: "કયું પોષક તત્વ શું કરે છે?",
+    nu1: "આંખ અને ત્વચા માટે • ગાજર, પાલક, પપૈયું",
+    nu2: "ત્વચા અને ઘા રૂઝાવવા માટે • આમળા, લીંબુ, સંતરા",
+    nu3: "ત્વચા અને વાળ માટે • બદામ, સૂર્યમુખીના બીજ",
+    nu4: "વાળ અને નખ માટે • ઈંડા, સૂકોમેવો, કઠોળ",
+    nu5: "વાળ અને નખ માટે • ચણા, બીટ, લીલા શાકભાજી",
+    nu6: "આંખ અને ત્વચા માટે • અખરોટ, અળસી, માછલી",
+    hab_t: "રોજની 3 સારી ટેવો",
+    hb1_t: "પાણી",
+    hb1_d: "રોજ 2–3 લિટર",
+    hb2_t: "ઊંઘ",
+    hb2_d: "7–8 કલાક",
+    hb3_t: "ચાલવું",
+    hb3_d: "રોજ 30 મિનિટ",
+    rc_t: "રેકોર્ડ કેવી રીતે કામ કરે છે?",
+    rc1_t: "તપાસ કરો",
+    rc1_d: "દરેક તપાસ પછી રિપોર્ટ આપોઆપ અહીં સેવ થાય છે (વધુમાં વધુ 20).",
+    rc2_t: "ગમે ત્યારે ખોલો",
+    rc2_d: "જૂનો રિપોર્ટ ખોલીને PDF બનાવો અથવા પ્રિન્ટ કરો.",
+    rc3_t: "ડૉક્ટરને મોકલો",
+    rc3_d: "WhatsApp અથવા કોઈપણ એપથી રિપોર્ટ શેર કરો.",
+    priv_t: "રેકોર્ડ તમારા ફોનમાં સુરક્ષિત",
+    priv_d: "તમારા જૂના રિપોર્ટ ફક્ત તમારા ફોનમાં સેવ રહે છે. તમે ગમે ત્યારે ખોલીને PDF બનાવી કે શેર કરી શકો છો.",
+    api_desc: "AI લેબ વિશ્લેષણ ચાલુ કરવા તમારી Gemini API Key દાખલ કરો. તે ફક્ત તમારા ફોનમાં સેવ રહેશે.",
+    crop_title: "✂️ ફોટો ક્રોપ અને એડજસ્ટ કરો",
+    crop_desc: "ફોટોને આંગળીથી ખસેડો અને નીચેના સ્લાઇડરથી ઝૂમ સેટ કરો:",
+    crop_zoom_lbl: "🔍 ઝૂમ",
   },
   mr: {
     brand_sub:"स्मार्ट आरोग्य रक्षक", hero_tag:"4-IN-1 AI डायग्नोस्टिक लॅब",
@@ -1441,7 +1904,89 @@ const fullTranslations = {
     empty_rec_t:"अद्याप कोणताही लॅब रेकॉर्ड सेव्ह नाही", empty_rec_d:"तुम्ही AI तपासणी केल्यावर तुमचा रिपोर्ट येथे आपोआप सेव्ह होईल.",
     new_check_t:"नवीन लॅबोरेटरी तपासणी सुरू करा", new_check_d:"लगेच फोटो अपलोड करा आणि PDF रिपोर्ट मिळवा.",
     priv_t:"100% ऑन-डिव्हाइस प्रायव्हसी", priv_d:"तुमचे सर्व रिपोर्ट फक्त तुमच्या फोनमध्ये सुरक्षित राहतात.",
-    nav_home:"होम", nav_scan:"स्कॅन", nav_care:"काळजी", nav_rec:"रेकॉर्ड"
+    nav_home:"होम", nav_scan:"स्कॅन", nav_care:"काळजी", nav_rec:"रेकॉर्ड",
+    /* --- v2 additions --- */
+    splash_tag: "डोळे, त्वचा, केस आणि नखांची स्मार्ट AI तपासणी",
+    tr1: "⚡ त्वरित रिपोर्ट",
+    tr2: "🌍 20+ भाषा",
+    tr3: "🔒 रेकॉर्ड तुमच्या फोनमध्ये सुरक्षित",
+    api_b_t: "AI तपासणी सुरू करा",
+    api_b_d: "तपासणी सुरू करण्यापूर्वी एकदा तुमची Google Gemini API Key जोडा.",
+    api_b_btn: "🔑 Key जोडा",
+    api_b_get: "Key कशी बनवायची?",
+    tip_lbl: "आजचा आरोग्य सल्ला",
+    tip1: "डोळे चोळल्याने इन्फेक्शन आणि जळजळ वाढू शकते. खाज आल्यास स्वच्छ थंड पाण्याने धुवा.",
+    tip2: "दर 20 मिनिटे स्क्रीन पाहिल्यानंतर 20 सेकंद दूरची वस्तू पाहा (20-20-20 नियम).",
+    tip3: "रोज पुरेसे पाणी प्या. त्यामुळे त्वचा आणि डोळे दोन्ही निरोगी राहतात.",
+    tip4: "टॉवेल, कंगवा आणि रुमाल शेअर करू नका. त्यामुळे गजकर्ण आणि डोळ्यांचे इन्फेक्शन पसरते.",
+    tip5: "नखांचा रंग अचानक बदलला किंवा काळी रेषा दिसली तर डॉक्टरांना दाखवा.",
+    tip6: "आठवड्यातून 2-3 वेळा सौम्य शॅम्पूने टाळू स्वच्छ करा.",
+    tip7: "उन्हात बाहेर जाताना गॉगल आणि सनस्क्रीन वापरा.",
+    how_t: "हे ॲप कसे काम करते?",
+    hw1_t: "फोटो काढा",
+    hw1_d: "बाधित भागाचा स्पष्ट फोटो काढा किंवा गॅलरीतून निवडा.",
+    hw2_t: "AI तपासणी",
+    hw2_d: "AI फोटो आणि तुमच्या लक्षणांचे विश्लेषण करते.",
+    hw3_t: "रिपोर्ट मिळवा",
+    hw3_d: "तुमच्या भाषेत लॅब रिपोर्ट, PDF आणि काळजीचे सल्ले मिळवा.",
+    st_a: "तपासणी विभाग",
+    st_b: "भाषा",
+    st_c: "लॅब रिपोर्ट",
+    st_d: "उपलब्ध",
+    rf_t: "⚠️ या परिस्थितीत लगेच डॉक्टरांकडे जा",
+    rf1: "अचानक दिसणे कमी होणे किंवा बंद होणे",
+    rf2: "डोळ्याला दुखापत किंवा केमिकल पडणे",
+    rf3: "तीव्र वेदनेसह ताप",
+    rf4: "वेगाने पसरणारे लाल पुरळ किंवा सूज",
+    rf5: "चेहरा किंवा ओठांवर सूज आणि श्वास घेण्यास त्रास",
+    rf_em: "आणीबाणीत तुमच्या स्थानिक इमर्जन्सी नंबरवर कॉल करा (भारतात 112).",
+    faq_t: "नेहमी विचारले जाणारे प्रश्न",
+    q1: "हे ॲप डॉक्टरांची जागा घेऊ शकते का?",
+    a1: "नाही. हे फक्त प्राथमिक शैक्षणिक स्क्रीनिंग देते. अचूक निदान आणि उपचारांसाठी पात्र डॉक्टरांना भेटा.",
+    q2: "माझे रिपोर्ट आणि फोटो कुठे सेव्ह होतात?",
+    a2: "रिपोर्ट रेकॉर्ड फक्त तुमच्या फोनमध्ये सेव्ह राहतात (कमाल 20). तपासणीच्या वेळी फोटो आणि माहिती विश्लेषणासाठी Google Gemini AI ला पाठवली जाते.",
+    q3: "चांगला फोटो कसा काढावा?",
+    a3: "दिवसाच्या प्रकाशात, फ्लॅशशिवाय, बाधित भागाचा जवळून स्पष्ट आणि स्थिर फोटो काढा.",
+    q4: "रिपोर्ट माझ्या भाषेत कसा मिळवावा?",
+    a4: "वर उजवीकडून तुमची भाषा निवडा. रिपोर्ट त्याच भाषेत तयार होईल.",
+    ab_d: "डोळे, त्वचा, केस आणि नखांची स्मार्ट AI स्क्रीनिंग",
+    ab_v: "आवृत्ती 2.0 • फक्त शैक्षणिक वापरासाठी",
+    tp_t: "योग्य फोटो कसा काढावा?",
+    tp1_t: "चांगला प्रकाश",
+    tp1_d: "दिवसाचा नैसर्गिक प्रकाश वापरा.",
+    tp2_t: "जवळून",
+    tp2_d: "बाधित भाग पूर्ण फ्रेममध्ये दिसावा.",
+    tp3_t: "फ्लॅश बंद",
+    tp3_d: "फ्लॅश आणि फिल्टरमुळे रंग बदलतो.",
+    tp4_t: "स्थिर हात",
+    tp4_d: "फोटो धूसर होऊ नये म्हणून कॅमेरा स्थिर ठेवा.",
+    nut_t: "कोणते पोषक तत्त्व काय करते?",
+    nu1: "डोळे आणि त्वचेसाठी • गाजर, पालक, पपई",
+    nu2: "त्वचा आणि जखम भरण्यासाठी • आवळा, लिंबू, संत्री",
+    nu3: "त्वचा आणि केसांसाठी • बदाम, सूर्यफुलाच्या बिया",
+    nu4: "केस आणि नखांसाठी • अंडी, सुकामेवा, डाळी",
+    nu5: "केस आणि नखांसाठी • हरभरा, बीट, पालेभाज्या",
+    nu6: "डोळे आणि त्वचेसाठी • अक्रोड, जवस, मासे",
+    hab_t: "रोजच्या 3 चांगल्या सवयी",
+    hb1_t: "पाणी",
+    hb1_d: "रोज 2–3 लिटर",
+    hb2_t: "झोप",
+    hb2_d: "7–8 तास",
+    hb3_t: "चालणे",
+    hb3_d: "रोज 30 मिनिटे",
+    rc_t: "रेकॉर्ड कसे काम करतात?",
+    rc1_t: "तपासणी करा",
+    rc1_d: "प्रत्येक तपासणीनंतर रिपोर्ट आपोआप येथे सेव्ह होतो (कमाल 20).",
+    rc2_t: "केव्हाही उघडा",
+    rc2_d: "जुना रिपोर्ट उघडून PDF बनवा किंवा प्रिंट करा.",
+    rc3_t: "डॉक्टरांना पाठवा",
+    rc3_d: "WhatsApp किंवा कोणत्याही ॲपवरून रिपोर्ट शेअर करा.",
+    priv_t: "रेकॉर्ड तुमच्या फोनमध्ये सुरक्षित",
+    priv_d: "तुमचे जुने रिपोर्ट फक्त तुमच्या फोनमध्ये सेव्ह राहतात. तुम्ही ते केव्हाही उघडून PDF बनवू किंवा शेअर करू शकता.",
+    api_desc: "AI लॅब विश्लेषण सुरू करण्यासाठी तुमची Gemini API Key टाका. ती फक्त तुमच्या फोनमध्ये सेव्ह राहील.",
+    crop_title: "✂️ फोटो क्रॉप आणि अॅडजस्ट करा",
+    crop_desc: "फोटो बोटाने सरकवा आणि खालील स्लायडरने झूम सेट करा:",
+    crop_zoom_lbl: "🔍 झूम",
   },
   bn: {
     brand_sub:"স্মার্ট স্বাস্থ্য রক্ষক", hero_tag:"4-IN-1 AI ডায়াগনস্টিক ল্যাব",
@@ -1492,7 +2037,89 @@ const fullTranslations = {
     empty_rec_t:"এখনো কোনো ল্যাব রেকর্ড সেভ নেই", empty_rec_d:"আপনি AI পরীক্ষা করলে আপনার রিপোর্ট এখানে সেভ হয়ে যাবে।",
     new_check_t:"নতুন ল্যাবরেটরি পরীক্ষা শুরু করুন", new_check_d:"ছবি আপলোড করে PDF রিপোর্ট পান।",
     priv_t:"100% অন-ডিভাইস প্রাইভেসি", priv_d:"আপনার সমস্ত রিপোর্ট শুধুমাত্র আপনার ফোনেই সুরক্ষিত থাকে।",
-    nav_home:"হোম", nav_scan:"স্ক্যান", nav_care:"যত্ন", nav_rec:"রেকর্ড"
+    nav_home:"হোম", nav_scan:"স্ক্যান", nav_care:"যত্ন", nav_rec:"রেকর্ড",
+    /* --- v2 additions --- */
+    splash_tag: "চোখ, ত্বক, চুল ও নখের স্মার্ট AI পরীক্ষা",
+    tr1: "⚡ তাৎক্ষণিক রিপোর্ট",
+    tr2: "🌍 ২০+ ভাষা",
+    tr3: "🔒 রেকর্ড আপনার ফোনে সুরক্ষিত",
+    api_b_t: "AI পরীক্ষা চালু করুন",
+    api_b_d: "পরীক্ষা শুরুর আগে একবার আপনার Google Gemini API Key যোগ করুন।",
+    api_b_btn: "🔑 Key যোগ করুন",
+    api_b_get: "Key কীভাবে বানাবেন?",
+    tip_lbl: "আজকের স্বাস্থ্য পরামর্শ",
+    tip1: "চোখ কচলালে সংক্রমণ ও জ্বালা বাড়তে পারে। চুলকালে পরিষ্কার ঠান্ডা জলে ধুয়ে নিন।",
+    tip2: "প্রতি ২০ মিনিট স্ক্রিন দেখার পর ২০ সেকেন্ড দূরের কিছু দেখুন (২০-২০-২০ নিয়ম)।",
+    tip3: "প্রতিদিন পর্যাপ্ত জল পান করুন। এতে ত্বক ও চোখ দুটোই ভালো থাকে।",
+    tip4: "তোয়ালে, চিরুনি ও রুমাল ভাগ করবেন না। এতে দাদ ও চোখের সংক্রমণ ছড়ায়।",
+    tip5: "নখে হঠাৎ রং বদল বা কালো দাগ দেখলে ডাক্তার দেখান।",
+    tip6: "সপ্তাহে ২-৩ বার মৃদু শ্যাম্পু দিয়ে মাথার ত্বক পরিষ্কার করুন।",
+    tip7: "রোদে বের হলে সানগ্লাস ও সানস্ক্রিন ব্যবহার করুন।",
+    how_t: "এই অ্যাপ কীভাবে কাজ করে?",
+    hw1_t: "ছবি তুলুন",
+    hw1_d: "আক্রান্ত অংশের স্পষ্ট ছবি তুলুন বা গ্যালারি থেকে বেছে নিন।",
+    hw2_t: "AI পরীক্ষা",
+    hw2_d: "AI ছবি ও আপনার উপসর্গ বিশ্লেষণ করে।",
+    hw3_t: "রিপোর্ট পান",
+    hw3_d: "আপনার ভাষায় ল্যাব রিপোর্ট, PDF ও যত্নের পরামর্শ পান।",
+    st_a: "পরীক্ষা বিভাগ",
+    st_b: "ভাষা",
+    st_c: "ল্যাব রিপোর্ট",
+    st_d: "উপলব্ধ",
+    rf_t: "⚠️ এই অবস্থায় এখনই ডাক্তারের কাছে যান",
+    rf1: "হঠাৎ দৃষ্টি কমে যাওয়া বা চলে যাওয়া",
+    rf2: "চোখে আঘাত বা রাসায়নিক পড়া",
+    rf3: "তীব্র ব্যথার সাথে জ্বর",
+    rf4: "দ্রুত ছড়িয়ে পড়া লাল ফুসকুড়ি বা ফোলা",
+    rf5: "মুখ বা ঠোঁট ফুলে শ্বাসকষ্ট",
+    rf_em: "জরুরি অবস্থায় আপনার স্থানীয় ইমার্জেন্সি নম্বরে কল করুন (ভারতে ১১২)।",
+    faq_t: "সচরাচর জিজ্ঞাসা",
+    q1: "এই অ্যাপ কি ডাক্তারের বিকল্প হতে পারে?",
+    a1: "না। এটি শুধু প্রাথমিক শিক্ষামূলক স্ক্রিনিং দেয়। সঠিক রোগনির্ণয় ও চিকিৎসার জন্য যোগ্য ডাক্তারের কাছে যান।",
+    q2: "আমার রিপোর্ট ও ছবি কোথায় সেভ হয়?",
+    a2: "রিপোর্ট রেকর্ড শুধু আপনার ফোনে সেভ থাকে (সর্বোচ্চ ২০টি)। পরীক্ষার সময় ছবি ও তথ্য বিশ্লেষণের জন্য Google Gemini AI-তে পাঠানো হয়।",
+    q3: "ভালো ছবি কীভাবে তুলব?",
+    a3: "দিনের আলোয়, ফ্ল্যাশ ছাড়া, আক্রান্ত অংশের কাছ থেকে স্পষ্ট ও স্থির ছবি তুলুন।",
+    q4: "রিপোর্ট নিজের ভাষায় কীভাবে পাব?",
+    a4: "উপরে ডানদিক থেকে আপনার ভাষা বেছে নিন। রিপোর্ট সেই ভাষাতেই তৈরি হবে।",
+    ab_d: "চোখ, ত্বক, চুল ও নখের স্মার্ট AI স্ক্রিনিং",
+    ab_v: "সংস্করণ ২.০ • শুধুমাত্র শিক্ষামূলক ব্যবহারের জন্য",
+    tp_t: "সঠিক ছবি কীভাবে তুলবেন?",
+    tp1_t: "ভালো আলো",
+    tp1_d: "দিনের প্রাকৃতিক আলো ব্যবহার করুন।",
+    tp2_t: "কাছ থেকে",
+    tp2_d: "আক্রান্ত অংশ পুরোটা ফ্রেমে রাখুন।",
+    tp3_t: "ফ্ল্যাশ বন্ধ",
+    tp3_d: "ফ্ল্যাশ ও ফিল্টার রং বদলে দেয়।",
+    tp4_t: "স্থির হাত",
+    tp4_d: "ঝাপসা এড়াতে ক্যামেরা স্থির রাখুন।",
+    nut_t: "কোন পুষ্টি উপাদান কী করে?",
+    nu1: "চোখ ও ত্বকের জন্য • গাজর, পালংশাক, পেঁপে",
+    nu2: "ত্বক ও ক্ষত সারাতে • আমলকী, লেবু, কমলা",
+    nu3: "ত্বক ও চুলের জন্য • বাদাম, সূর্যমুখীর বীজ",
+    nu4: "চুল ও নখের জন্য • ডিম, বাদাম-বীজ, ডাল",
+    nu5: "চুল ও নখের জন্য • ছোলা, বিট, শাকসবজি",
+    nu6: "চোখ ও ত্বকের জন্য • আখরোট, তিসি, মাছ",
+    hab_t: "প্রতিদিনের ৩টি ভালো অভ্যাস",
+    hb1_t: "জল",
+    hb1_d: "দিনে ২–৩ লিটার",
+    hb2_t: "ঘুম",
+    hb2_d: "৭–৮ ঘণ্টা",
+    hb3_t: "হাঁটা",
+    hb3_d: "দিনে ৩০ মিনিট",
+    rc_t: "রেকর্ড কীভাবে কাজ করে?",
+    rc1_t: "পরীক্ষা করুন",
+    rc1_d: "প্রতিটি পরীক্ষার পর রিপোর্ট নিজে থেকেই এখানে সেভ হয় (সর্বোচ্চ ২০)।",
+    rc2_t: "যেকোনো সময় খুলুন",
+    rc2_d: "পুরনো রিপোর্ট খুলে PDF বানান বা প্রিন্ট করুন।",
+    rc3_t: "ডাক্তারকে পাঠান",
+    rc3_d: "WhatsApp বা যেকোনো অ্যাপে রিপোর্ট শেয়ার করুন।",
+    priv_t: "রেকর্ড আপনার ফোনে সুরক্ষিত",
+    priv_d: "আপনার পুরনো রিপোর্ট শুধু আপনার ফোনে সেভ থাকে। যেকোনো সময় খুলে PDF বানাতে বা শেয়ার করতে পারেন।",
+    api_desc: "AI ল্যাব বিশ্লেষণ চালু করতে আপনার Gemini API Key দিন। এটি শুধু আপনার ফোনে সেভ থাকবে।",
+    crop_title: "✂️ ছবি ক্রপ ও অ্যাডজাস্ট করুন",
+    crop_desc: "আঙুল দিয়ে ছবি সরান এবং নিচের স্লাইডার দিয়ে জুম ঠিক করুন:",
+    crop_zoom_lbl: "🔍 জুম",
   },
   pa: {
     brand_sub:"ਸਮਾਰਟ ਸਿਹਤ ਰੱਖਿਅਕ", hero_tag:"4-ਇਨ-1 AI ਡਾਇਗਨੌਸਟਿਕ ਲੈਬ",
@@ -1543,7 +2170,89 @@ const fullTranslations = {
     empty_rec_t:"ਅਜੇ ਕੋਈ ਲੈਬ ਰਿਕਾਰਡ ਸੇਵ ਨਹੀਂ ਹੈ", empty_rec_d:"ਜਦੋਂ ਤੁਸੀਂ ਕੋਈ AI ਜਾਂਚ ਕਰੋਗੇ, ਤਾਂ ਉਸਦੀ ਪੂਰੀ ਰਿਪੋਰਟ ਇੱਥੇ ਸੇਵ ਹੋ ਜਾਵੇਗੀ।",
     new_check_t:"ਨਵੀਂ ਲੈਬਾਰਟਰੀ ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ", new_check_d:"ਤੁਰੰਤ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ ਅਤੇ PDF ਰਿਪੋਰਟ ਪ੍ਰਾਪਤ ਕਰੋ।",
     priv_t:"100% ਔਨ-ਡਿਵਾਈਸ ਪ੍ਰਾਈਵੇਸੀ", priv_d:"ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਰਿਪੋਰਟਾਂ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੀਆਂ ਹਨ।",
-    nav_home:"ਹੋਮ", nav_scan:"ਸਕੈਨ", nav_care:"ਦੇਖਭਾਲ", nav_rec:"ਰਿਕਾਰਡ"
+    nav_home:"ਹੋਮ", nav_scan:"ਸਕੈਨ", nav_care:"ਦੇਖਭਾਲ", nav_rec:"ਰਿਕਾਰਡ",
+    /* --- v2 additions --- */
+    splash_tag: "ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸਮਾਰਟ AI ਜਾਂਚ",
+    tr1: "⚡ ਤੁਰੰਤ ਰਿਪੋਰਟ",
+    tr2: "🌍 20+ ਭਾਸ਼ਾਵਾਂ",
+    tr3: "🔒 ਰਿਕਾਰਡ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ",
+    api_b_t: "AI ਜਾਂਚ ਚਾਲੂ ਕਰੋ",
+    api_b_d: "ਜਾਂਚ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਵਾਰ ਆਪਣੀ Google Gemini API Key ਜੋੜੋ।",
+    api_b_btn: "🔑 Key ਜੋੜੋ",
+    api_b_get: "Key ਕਿਵੇਂ ਬਣਾਈਏ?",
+    tip_lbl: "ਅੱਜ ਦੀ ਸਿਹਤ ਸਲਾਹ",
+    tip1: "ਅੱਖਾਂ ਮਲਣ ਨਾਲ ਇਨਫੈਕਸ਼ਨ ਅਤੇ ਜਲਣ ਵਧ ਸਕਦੀ ਹੈ। ਖਾਰਸ਼ ਹੋਵੇ ਤਾਂ ਸਾਫ਼ ਠੰਡੇ ਪਾਣੀ ਨਾਲ ਧੋਵੋ।",
+    tip2: "ਹਰ 20 ਮਿੰਟ ਸਕ੍ਰੀਨ ਦੇਖਣ ਤੋਂ ਬਾਅਦ 20 ਸਕਿੰਟ ਦੂਰ ਦੀ ਚੀਜ਼ ਦੇਖੋ (20-20-20 ਨਿਯਮ)।",
+    tip3: "ਰੋਜ਼ ਕਾਫ਼ੀ ਪਾਣੀ ਪੀਓ। ਇਸ ਨਾਲ ਚਮੜੀ ਅਤੇ ਅੱਖਾਂ ਦੋਵੇਂ ਤੰਦਰੁਸਤ ਰਹਿੰਦੇ ਹਨ।",
+    tip4: "ਤੌਲੀਆ, ਕੰਘੀ ਅਤੇ ਰੁਮਾਲ ਸਾਂਝੇ ਨਾ ਕਰੋ। ਇਸ ਨਾਲ ਦਾਦ ਅਤੇ ਅੱਖਾਂ ਦੀ ਇਨਫੈਕਸ਼ਨ ਫੈਲਦੀ ਹੈ।",
+    tip5: "ਨਹੁੰ ਦਾ ਰੰਗ ਅਚਾਨਕ ਬਦਲੇ ਜਾਂ ਕਾਲੀ ਲਕੀਰ ਦਿਸੇ ਤਾਂ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਓ।",
+    tip6: "ਹਫ਼ਤੇ ਵਿੱਚ 2-3 ਵਾਰ ਹਲਕੇ ਸ਼ੈਂਪੂ ਨਾਲ ਸਿਰ ਦੀ ਚਮੜੀ ਸਾਫ਼ ਕਰੋ।",
+    tip7: "ਧੁੱਪ ਵਿੱਚ ਬਾਹਰ ਜਾਂਦੇ ਸਮੇਂ ਚਸ਼ਮਾ ਅਤੇ ਸਨਸਕ੍ਰੀਨ ਵਰਤੋ।",
+    how_t: "ਇਹ ਐਪ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ?",
+    hw1_t: "ਫੋਟੋ ਲਓ",
+    hw1_d: "ਪ੍ਰਭਾਵਿਤ ਹਿੱਸੇ ਦੀ ਸਾਫ਼ ਫੋਟੋ ਲਓ ਜਾਂ ਗੈਲਰੀ ਵਿੱਚੋਂ ਚੁਣੋ।",
+    hw2_t: "AI ਜਾਂਚ",
+    hw2_d: "AI ਫੋਟੋ ਅਤੇ ਤੁਹਾਡੇ ਲੱਛਣਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਦਾ ਹੈ।",
+    hw3_t: "ਰਿਪੋਰਟ ਪਾਓ",
+    hw3_d: "ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲੈਬ ਰਿਪੋਰਟ, PDF ਅਤੇ ਦੇਖਭਾਲ ਦੇ ਸੁਝਾਅ ਪਾਓ।",
+    st_a: "ਜਾਂਚ ਵਿਭਾਗ",
+    st_b: "ਭਾਸ਼ਾਵਾਂ",
+    st_c: "ਲੈਬ ਰਿਪੋਰਟ",
+    st_d: "ਉਪਲਬਧ",
+    rf_t: "⚠️ ਇਨ੍ਹਾਂ ਹਾਲਾਤਾਂ ਵਿੱਚ ਤੁਰੰਤ ਡਾਕਟਰ ਕੋਲ ਜਾਓ",
+    rf1: "ਅਚਾਨਕ ਨਜ਼ਰ ਘਟਣਾ ਜਾਂ ਬੰਦ ਹੋ ਜਾਣਾ",
+    rf2: "ਅੱਖ ਵਿੱਚ ਸੱਟ ਲੱਗਣਾ ਜਾਂ ਕੈਮੀਕਲ ਪੈਣਾ",
+    rf3: "ਤੇਜ਼ ਦਰਦ ਨਾਲ ਬੁਖ਼ਾਰ",
+    rf4: "ਤੇਜ਼ੀ ਨਾਲ ਫੈਲਦੇ ਲਾਲ ਦਾਣੇ ਜਾਂ ਸੋਜ",
+    rf5: "ਚਿਹਰੇ ਜਾਂ ਬੁੱਲ੍ਹਾਂ ਦੀ ਸੋਜ ਨਾਲ ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ਼",
+    rf_em: "ਐਮਰਜੈਂਸੀ ਵਿੱਚ ਆਪਣੇ ਸਥਾਨਕ ਐਮਰਜੈਂਸੀ ਨੰਬਰ ਤੇ ਕਾਲ ਕਰੋ (ਭਾਰਤ ਵਿੱਚ 112)।",
+    faq_t: "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ",
+    q1: "ਕੀ ਇਹ ਐਪ ਡਾਕਟਰ ਦੀ ਥਾਂ ਲੈ ਸਕਦੀ ਹੈ?",
+    a1: "ਨਹੀਂ। ਇਹ ਸਿਰਫ਼ ਮੁੱਢਲੀ ਵਿੱਦਿਅਕ ਸਕ੍ਰੀਨਿੰਗ ਦਿੰਦੀ ਹੈ। ਸਹੀ ਨਿਦਾਨ ਅਤੇ ਇਲਾਜ ਲਈ ਯੋਗ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।",
+    q2: "ਮੇਰੀ ਰਿਪੋਰਟ ਅਤੇ ਫੋਟੋ ਕਿੱਥੇ ਸੇਵ ਹੁੰਦੀ ਹੈ?",
+    a2: "ਰਿਪੋਰਟ ਰਿਕਾਰਡ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਰਹਿੰਦਾ ਹੈ (ਵੱਧ ਤੋਂ ਵੱਧ 20)। ਜਾਂਚ ਵੇਲੇ ਫੋਟੋ ਅਤੇ ਵੇਰਵੇ ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ Google Gemini AI ਨੂੰ ਭੇਜੇ ਜਾਂਦੇ ਹਨ।",
+    q3: "ਸਹੀ ਫੋਟੋ ਕਿਵੇਂ ਲਈਏ?",
+    a3: "ਦਿਨ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ, ਬਿਨਾਂ ਫਲੈਸ਼ ਦੇ, ਪ੍ਰਭਾਵਿਤ ਹਿੱਸੇ ਦੀ ਨੇੜਿਓਂ ਸਾਫ਼ ਅਤੇ ਸਥਿਰ ਫੋਟੋ ਲਓ।",
+    q4: "ਰਿਪੋਰਟ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਕਿਵੇਂ ਪਾਈਏ?",
+    a4: "ਉੱਪਰ ਸੱਜੇ ਪਾਸਿਓਂ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ। ਰਿਪੋਰਟ ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਬਣੇਗੀ।",
+    ab_d: "ਅੱਖਾਂ, ਚਮੜੀ, ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਦੀ ਸਮਾਰਟ AI ਸਕ੍ਰੀਨਿੰਗ",
+    ab_v: "ਵਰਜਨ 2.0 • ਸਿਰਫ਼ ਵਿੱਦਿਅਕ ਵਰਤੋਂ ਲਈ",
+    tp_t: "ਸਹੀ ਫੋਟੋ ਕਿਵੇਂ ਲਈਏ?",
+    tp1_t: "ਚੰਗੀ ਰੌਸ਼ਨੀ",
+    tp1_d: "ਦਿਨ ਦੀ ਕੁਦਰਤੀ ਰੌਸ਼ਨੀ ਵਰਤੋ।",
+    tp2_t: "ਨੇੜਿਓਂ",
+    tp2_d: "ਪ੍ਰਭਾਵਿਤ ਹਿੱਸਾ ਪੂਰਾ ਫ਼ਰੇਮ ਵਿੱਚ ਦਿਸੇ।",
+    tp3_t: "ਫਲੈਸ਼ ਬੰਦ",
+    tp3_d: "ਫਲੈਸ਼ ਅਤੇ ਫਿਲਟਰ ਨਾਲ ਰੰਗ ਬਦਲ ਜਾਂਦਾ ਹੈ।",
+    tp4_t: "ਸਥਿਰ ਹੱਥ",
+    tp4_d: "ਫੋਟੋ ਧੁੰਦਲੀ ਨਾ ਹੋਵੇ, ਕੈਮਰਾ ਸਥਿਰ ਰੱਖੋ।",
+    nut_t: "ਕਿਹੜਾ ਪੋਸ਼ਕ ਤੱਤ ਕੀ ਕਰਦਾ ਹੈ?",
+    nu1: "ਅੱਖਾਂ ਅਤੇ ਚਮੜੀ ਲਈ • ਗਾਜਰ, ਪਾਲਕ, ਪਪੀਤਾ",
+    nu2: "ਚਮੜੀ ਅਤੇ ਜ਼ਖ਼ਮ ਭਰਨ ਲਈ • ਆਂਵਲਾ, ਨਿੰਬੂ, ਸੰਤਰਾ",
+    nu3: "ਚਮੜੀ ਅਤੇ ਵਾਲਾਂ ਲਈ • ਬਦਾਮ, ਸੂਰਜਮੁਖੀ ਦੇ ਬੀਜ",
+    nu4: "ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਲਈ • ਆਂਡੇ, ਮੇਵੇ, ਦਾਲਾਂ",
+    nu5: "ਵਾਲਾਂ ਅਤੇ ਨਹੁੰਆਂ ਲਈ • ਛੋਲੇ, ਚੁਕੰਦਰ, ਹਰੀਆਂ ਸਬਜ਼ੀਆਂ",
+    nu6: "ਅੱਖਾਂ ਅਤੇ ਚਮੜੀ ਲਈ • ਅਖਰੋਟ, ਅਲਸੀ, ਮੱਛੀ",
+    hab_t: "ਰੋਜ਼ ਦੀਆਂ 3 ਚੰਗੀਆਂ ਆਦਤਾਂ",
+    hb1_t: "ਪਾਣੀ",
+    hb1_d: "ਰੋਜ਼ 2–3 ਲੀਟਰ",
+    hb2_t: "ਨੀਂਦ",
+    hb2_d: "7–8 ਘੰਟੇ",
+    hb3_t: "ਸੈਰ",
+    hb3_d: "ਰੋਜ਼ 30 ਮਿੰਟ",
+    rc_t: "ਰਿਕਾਰਡ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ?",
+    rc1_t: "ਜਾਂਚ ਕਰੋ",
+    rc1_d: "ਹਰ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਰਿਪੋਰਟ ਆਪਣੇ-ਆਪ ਇੱਥੇ ਸੇਵ ਹੋ ਜਾਂਦੀ ਹੈ (ਵੱਧ ਤੋਂ ਵੱਧ 20)।",
+    rc2_t: "ਕਦੇ ਵੀ ਖੋਲ੍ਹੋ",
+    rc2_d: "ਪੁਰਾਣੀ ਰਿਪੋਰਟ ਖੋਲ੍ਹ ਕੇ PDF ਬਣਾਓ ਜਾਂ ਪ੍ਰਿੰਟ ਕਰੋ।",
+    rc3_t: "ਡਾਕਟਰ ਨੂੰ ਭੇਜੋ",
+    rc3_d: "WhatsApp ਜਾਂ ਕਿਸੇ ਵੀ ਐਪ ਰਾਹੀਂ ਰਿਪੋਰਟ ਸਾਂਝੀ ਕਰੋ।",
+    priv_t: "ਰਿਕਾਰਡ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ",
+    priv_d: "ਤੁਹਾਡੀਆਂ ਪੁਰਾਣੀਆਂ ਰਿਪੋਰਟਾਂ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਰਹਿੰਦੀਆਂ ਹਨ। ਤੁਸੀਂ ਕਦੇ ਵੀ ਖੋਲ੍ਹ ਕੇ PDF ਬਣਾ ਜਾਂ ਸਾਂਝੀ ਕਰ ਸਕਦੇ ਹੋ।",
+    api_desc: "AI ਲੈਬ ਵਿਸ਼ਲੇਸ਼ਣ ਚਾਲੂ ਕਰਨ ਲਈ ਆਪਣੀ Gemini API Key ਦਰਜ ਕਰੋ। ਇਹ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਰਹੇਗੀ।",
+    crop_title: "✂️ ਫੋਟੋ ਕ੍ਰੌਪ ਅਤੇ ਐਡਜਸਟ ਕਰੋ",
+    crop_desc: "ਫੋਟੋ ਨੂੰ ਉਂਗਲ ਨਾਲ ਖਿਸਕਾਓ ਅਤੇ ਹੇਠਲੇ ਸਲਾਈਡਰ ਨਾਲ ਜ਼ੂਮ ਸੈੱਟ ਕਰੋ:",
+    crop_zoom_lbl: "🔍 ਜ਼ੂਮ",
   },
   ta: {
     brand_sub:"ஸ்மார்ட் சுகாதார காவலன்", hero_tag:"4-இன்-1 AI பரிசோதனை ஆய்வகம்",
@@ -1594,7 +2303,89 @@ const fullTranslations = {
     empty_rec_t:"பதிவுகள் எதுவும் இல்லை", empty_rec_d:"நீங்கள் செய்யும் AI பரிசோதனை அறிக்கைகள் இங்கு சேமிக்கப்படும்.",
     new_check_t:"புதிய பரிசோதனையைத் தொடங்கவும்", new_check_d:"புகைப்படம் பதிவேற்றி PDF அறிக்கை பெறுங்கள்.",
     priv_t:"100% தனிப்பட்ட பாதுகாப்பு", priv_d:"உங்கள் அறிக்கைகள் உங்கள் தொலைபேசியில் மட்டுமே பாதுகாப்பாக இருக்கும்.",
-    nav_home:"முகப்பு", nav_scan:"ஸ்கேன்", nav_care:"பராமரிப்பு", nav_rec:"பதிவுகள்"
+    nav_home:"முகப்பு", nav_scan:"ஸ்கேன்", nav_care:"பராமரிப்பு", nav_rec:"பதிவுகள்",
+    /* --- v2 additions --- */
+    splash_tag: "கண், தோல், முடி, நகங்களுக்கான ஸ்மார்ட் AI பரிசோதனை",
+    tr1: "⚡ உடனடி அறிக்கை",
+    tr2: "🌍 20+ மொழிகள்",
+    tr3: "🔒 பதிவுகள் உங்கள் போனில் பாதுகாப்பாக",
+    api_b_t: "AI பரிசோதனையை இயக்குங்கள்",
+    api_b_d: "பரிசோதனை தொடங்கும் முன் ஒருமுறை உங்கள் Google Gemini API Key-ஐச் சேர்க்கவும்.",
+    api_b_btn: "🔑 Key சேர்",
+    api_b_get: "Key எப்படி உருவாக்குவது?",
+    tip_lbl: "இன்றைய ஆரோக்கிய குறிப்பு",
+    tip1: "கண்களைத் தேய்த்தால் தொற்றும் எரிச்சலும் அதிகரிக்கலாம். அரிப்பு இருந்தால் சுத்தமான குளிர்ந்த நீரில் கழுவவும்.",
+    tip2: "ஒவ்வொரு 20 நிமிட திரைப் பார்வைக்குப் பிறகும் 20 விநாடி தொலைவில் உள்ளதைப் பாருங்கள் (20-20-20 விதி).",
+    tip3: "தினமும் போதுமான தண்ணீர் குடியுங்கள். இது தோல், கண் இரண்டிற்கும் நல்லது.",
+    tip4: "துண்டு, சீப்பு, கைக்குட்டையைப் பகிர வேண்டாம். இதனால் படர்தாமரை, கண் தொற்று பரவும்.",
+    tip5: "நகத்தில் திடீரென நிற மாற்றம் அல்லது கருப்புக் கோடு தெரிந்தால் மருத்துவரிடம் காட்டுங்கள்.",
+    tip6: "வாரத்தில் 2-3 முறை மென்மையான ஷாம்பூவால் உச்சந்தலையைச் சுத்தம் செய்யுங்கள்.",
+    tip7: "வெயிலில் செல்லும்போது கண்ணாடியும் சன்ஸ்கிரீனும் பயன்படுத்துங்கள்.",
+    how_t: "இந்த ஆப் எப்படி வேலை செய்கிறது?",
+    hw1_t: "புகைப்படம் எடுங்கள்",
+    hw1_d: "பாதிக்கப்பட்ட பகுதியின் தெளிவான புகைப்படம் எடுக்கவும் அல்லது கேலரியிலிருந்து தேர்ந்தெடுக்கவும்.",
+    hw2_t: "AI பரிசோதனை",
+    hw2_d: "AI புகைப்படத்தையும் உங்கள் அறிகுறிகளையும் பகுப்பாய்வு செய்கிறது.",
+    hw3_t: "அறிக்கை பெறுங்கள்",
+    hw3_d: "உங்கள் மொழியில் லேப் அறிக்கை, PDF, பராமரிப்பு குறிப்புகளைப் பெறுங்கள்.",
+    st_a: "பரிசோதனைப் பிரிவுகள்",
+    st_b: "மொழிகள்",
+    st_c: "லேப் அறிக்கை",
+    st_d: "கிடைக்கும்",
+    rf_t: "⚠️ இந்த நிலைகளில் உடனே மருத்துவரிடம் செல்லுங்கள்",
+    rf1: "திடீரென பார்வை குறைவது அல்லது இழப்பது",
+    rf2: "கண்ணில் காயம் அல்லது ரசாயனம் விழுதல்",
+    rf3: "கடுமையான வலியுடன் காய்ச்சல்",
+    rf4: "வேகமாகப் பரவும் சிவப்பு தடிப்பு அல்லது வீக்கம்",
+    rf5: "முகம் அல்லது உதடு வீக்கத்துடன் மூச்சுவிட சிரமம்",
+    rf_em: "அவசரத்தில் உங்கள் உள்ளூர் அவசர எண்ணை அழைக்கவும் (இந்தியாவில் 112).",
+    faq_t: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+    q1: "இந்த ஆப் மருத்துவருக்கு மாற்றாகுமா?",
+    a1: "இல்லை. இது ஆரம்பக் கல்விசார் பரிசோதனையை மட்டுமே தருகிறது. சரியான நோயறிதலுக்கும் சிகிச்சைக்கும் தகுதியான மருத்துவரை அணுகுங்கள்.",
+    q2: "என் அறிக்கைகளும் புகைப்படங்களும் எங்கே சேமிக்கப்படுகின்றன?",
+    a2: "அறிக்கைப் பதிவுகள் உங்கள் போனில் மட்டுமே சேமிக்கப்படும் (அதிகபட்சம் 20). பரிசோதனையின்போது புகைப்படமும் விவரங்களும் பகுப்பாய்வுக்காக Google Gemini AI-க்கு அனுப்பப்படும்.",
+    q3: "நல்ல புகைப்படம் எடுப்பது எப்படி?",
+    a3: "பகல் வெளிச்சத்தில், ஃபிளாஷ் இல்லாமல், பாதிக்கப்பட்ட பகுதியை அருகில் இருந்து தெளிவாக, அசையாமல் எடுக்கவும்.",
+    q4: "அறிக்கையை என் மொழியில் பெறுவது எப்படி?",
+    a4: "மேலே வலது புறத்தில் உங்கள் மொழியைத் தேர்ந்தெடுங்கள். அறிக்கை அதே மொழியில் உருவாகும்.",
+    ab_d: "கண், தோல், முடி, நகங்களுக்கான ஸ்மார்ட் AI ஸ்கிரீனிங்",
+    ab_v: "பதிப்பு 2.0 • கல்வி பயன்பாட்டிற்கு மட்டும்",
+    tp_t: "சரியான புகைப்படம் எடுப்பது எப்படி?",
+    tp1_t: "நல்ல வெளிச்சம்",
+    tp1_d: "பகல் இயற்கை வெளிச்சத்தைப் பயன்படுத்துங்கள்.",
+    tp2_t: "அருகில்",
+    tp2_d: "பாதிக்கப்பட்ட பகுதி முழுவதும் பிரேமில் தெரிய வேண்டும்.",
+    tp3_t: "ஃபிளாஷ் வேண்டாம்",
+    tp3_d: "ஃபிளாஷும் ஃபில்டரும் நிறத்தை மாற்றும்.",
+    tp4_t: "அசையாத கை",
+    tp4_d: "மங்கலாகாமல் இருக்க கேமராவை நிலையாகப் பிடியுங்கள்.",
+    nut_t: "எந்த ஊட்டச்சத்து என்ன செய்கிறது?",
+    nu1: "கண், தோலுக்கு • கேரட், கீரை, பப்பாளி",
+    nu2: "தோல், காயம் ஆறுவதற்கு • நெல்லிக்காய், எலுமிச்சை, ஆரஞ்சு",
+    nu3: "தோல், முடிக்கு • பாதாம், சூரியகாந்தி விதைகள்",
+    nu4: "முடி, நகங்களுக்கு • முட்டை, கொட்டைகள், பருப்பு வகைகள்",
+    nu5: "முடி, நகங்களுக்கு • கொண்டைக்கடலை, பீட்ரூட், கீரை காய்கறிகள்",
+    nu6: "கண், தோலுக்கு • வால்நட், ஆளிவிதை, மீன்",
+    hab_t: "தினமும் 3 நல்ல பழக்கங்கள்",
+    hb1_t: "தண்ணீர்",
+    hb1_d: "தினமும் 2–3 லிட்டர்",
+    hb2_t: "தூக்கம்",
+    hb2_d: "7–8 மணி நேரம்",
+    hb3_t: "நடைப்பயிற்சி",
+    hb3_d: "தினமும் 30 நிமிடம்",
+    rc_t: "பதிவுகள் எப்படி வேலை செய்கின்றன?",
+    rc1_t: "பரிசோதனை செய்யுங்கள்",
+    rc1_d: "ஒவ்வொரு பரிசோதனைக்குப் பிறகும் அறிக்கை தானாகவே இங்கே சேமிக்கப்படும் (அதிகபட்சம் 20).",
+    rc2_t: "எப்போது வேண்டுமானாலும் திறக்கவும்",
+    rc2_d: "பழைய அறிக்கையைத் திறந்து PDF உருவாக்கவும் அல்லது அச்சிடவும்.",
+    rc3_t: "மருத்துவருக்கு அனுப்புங்கள்",
+    rc3_d: "WhatsApp அல்லது எந்த ஆப்பிலும் அறிக்கையைப் பகிருங்கள்.",
+    priv_t: "பதிவுகள் உங்கள் போனில் பாதுகாப்பாக",
+    priv_d: "உங்கள் பழைய அறிக்கைகள் உங்கள் போனில் மட்டுமே சேமிக்கப்படும். எப்போது வேண்டுமானாலும் திறந்து PDF உருவாக்கலாம் அல்லது பகிரலாம்.",
+    api_desc: "AI லேப் பகுப்பாய்வை இயக்க உங்கள் Gemini API Key-ஐ உள்ளிடவும். இது உங்கள் போனில் மட்டுமே சேமிக்கப்படும்.",
+    crop_title: "✂️ புகைப்படத்தை வெட்டி சரிசெய்யவும்",
+    crop_desc: "புகைப்படத்தை விரலால் நகர்த்தி, கீழே உள்ள ஸ்லைடரால் ஜூம் அமைக்கவும்:",
+    crop_zoom_lbl: "🔍 ஜூம்",
   },
   te: {
     brand_sub:"స్మార్ట్ ఆరోగ్య రక్షకుడు", hero_tag:"4-ఇన్-1 AI డయాగ్నోస్టిక్ ల్యాబ్",
@@ -1645,7 +2436,89 @@ const fullTranslations = {
     empty_rec_t:"ఇంకా రికార్డులు లేవు", empty_rec_d:"మీరు చేసే AI పరీక్షల నివేదికలు ఇక్కడ కనిపిస్తాయి.",
     new_check_t:"కొత్త పరీక్ష ప్రారంభించండి", new_check_d:"ఫోటో అప్‌లోడ్ చేసి PDF రిపోర్ట్ పొందండి.",
     priv_t:"100% మీ ఫోన్‌లోనే భద్రం", priv_d:"మీ నివేదికలు మీ ఫోన్‌లో మాత్రమే సురక్షితంగా ఉంటాయి.",
-    nav_home:"హోమ్", nav_scan:"స్కాన్", nav_care:"సంరక్షణ", nav_rec:"రికార్డులు"
+    nav_home:"హోమ్", nav_scan:"స్కాన్", nav_care:"సంరక్షణ", nav_rec:"రికార్డులు",
+    /* --- v2 additions --- */
+    splash_tag: "కళ్ళు, చర్మం, జుట్టు, గోళ్ల స్మార్ట్ AI పరీక్ష",
+    tr1: "⚡ తక్షణ నివేదిక",
+    tr2: "🌍 20+ భాషలు",
+    tr3: "🔒 రికార్డులు మీ ఫోన్‌లో సురక్షితం",
+    api_b_t: "AI పరీక్షను ప్రారంభించండి",
+    api_b_d: "పరీక్ష మొదలుపెట్టే ముందు ఒకసారి మీ Google Gemini API Key జోడించండి.",
+    api_b_btn: "🔑 Key జోడించండి",
+    api_b_get: "Key ఎలా తయారు చేయాలి?",
+    tip_lbl: "నేటి ఆరోగ్య సూచన",
+    tip1: "కళ్ళు నలపడం వల్ల ఇన్ఫెక్షన్, మంట పెరగవచ్చు. దురదగా ఉంటే శుభ్రమైన చల్లని నీటితో కడగండి.",
+    tip2: "ప్రతి 20 నిమిషాల స్క్రీన్ చూసిన తర్వాత 20 సెకన్లు దూరంగా ఉన్నదాన్ని చూడండి (20-20-20 నియమం).",
+    tip3: "రోజూ తగినంత నీరు తాగండి. ఇది చర్మం, కళ్ళు రెండింటికీ మంచిది.",
+    tip4: "తువ్వాలు, దువ్వెన, రుమాలు ఇతరులతో పంచుకోకండి. దీనివల్ల తామర, కంటి ఇన్ఫెక్షన్లు వ్యాపిస్తాయి.",
+    tip5: "గోళ్ళ రంగు హఠాత్తుగా మారినా, నల్లని గీత కనిపించినా డాక్టర్‌కు చూపించండి.",
+    tip6: "వారానికి 2-3 సార్లు తేలికపాటి షాంపూతో తలచర్మం శుభ్రం చేయండి.",
+    tip7: "ఎండలో బయటకు వెళ్లేటప్పుడు కళ్లద్దాలు, సన్‌స్క్రీన్ వాడండి.",
+    how_t: "ఈ యాప్ ఎలా పనిచేస్తుంది?",
+    hw1_t: "ఫోటో తీయండి",
+    hw1_d: "ప్రభావిత భాగం యొక్క స్పష్టమైన ఫోటో తీయండి లేదా గ్యాలరీ నుండి ఎంచుకోండి.",
+    hw2_t: "AI పరీక్ష",
+    hw2_d: "AI ఫోటోను, మీ లక్షణాలను విశ్లేషిస్తుంది.",
+    hw3_t: "నివేదిక పొందండి",
+    hw3_d: "మీ భాషలో ల్యాబ్ నివేదిక, PDF, సంరక్షణ సూచనలు పొందండి.",
+    st_a: "పరీక్ష విభాగాలు",
+    st_b: "భాషలు",
+    st_c: "ల్యాబ్ నివేదిక",
+    st_d: "అందుబాటులో",
+    rf_t: "⚠️ ఈ పరిస్థితుల్లో వెంటనే డాక్టర్‌ను కలవండి",
+    rf1: "హఠాత్తుగా చూపు తగ్గడం లేదా పోవడం",
+    rf2: "కంటికి గాయం లేదా రసాయనం పడటం",
+    rf3: "తీవ్రమైన నొప్పితో జ్వరం",
+    rf4: "వేగంగా వ్యాపించే ఎర్రటి దద్దుర్లు లేదా వాపు",
+    rf5: "ముఖం లేదా పెదవుల వాపుతో శ్వాస తీసుకోవడంలో ఇబ్బంది",
+    rf_em: "అత్యవసర పరిస్థితిలో మీ స్థానిక ఎమర్జెన్సీ నంబర్‌కు కాల్ చేయండి (భారత్‌లో 112).",
+    faq_t: "తరచుగా అడిగే ప్రశ్నలు",
+    q1: "ఈ యాప్ డాక్టర్‌కు ప్రత్యామ్నాయం కాగలదా?",
+    a1: "కాదు. ఇది ప్రాథమిక విద్యాపరమైన స్క్రీనింగ్ మాత్రమే ఇస్తుంది. సరైన నిర్ధారణ, చికిత్స కోసం అర్హత గల డాక్టర్‌ను సంప్రదించండి.",
+    q2: "నా నివేదికలు, ఫోటోలు ఎక్కడ సేవ్ అవుతాయి?",
+    a2: "నివేదిక రికార్డులు మీ ఫోన్‌లో మాత్రమే సేవ్ అవుతాయి (గరిష్టంగా 20). పరీక్ష సమయంలో ఫోటో, వివరాలు విశ్లేషణ కోసం Google Gemini AI కి పంపబడతాయి.",
+    q3: "మంచి ఫోటో ఎలా తీయాలి?",
+    a3: "పగటి వెలుతురులో, ఫ్లాష్ లేకుండా, ప్రభావిత భాగాన్ని దగ్గరగా స్పష్టంగా, స్థిరంగా ఫోటో తీయండి.",
+    q4: "నివేదికను నా భాషలో ఎలా పొందాలి?",
+    a4: "పైన కుడి వైపున మీ భాషను ఎంచుకోండి. నివేదిక అదే భాషలో తయారవుతుంది.",
+    ab_d: "కళ్ళు, చర్మం, జుట్టు, గోళ్ల స్మార్ట్ AI స్క్రీనింగ్",
+    ab_v: "వెర్షన్ 2.0 • కేవలం విద్యా ఉపయోగం కోసం",
+    tp_t: "సరైన ఫోటో ఎలా తీయాలి?",
+    tp1_t: "మంచి వెలుతురు",
+    tp1_d: "పగటి సహజ వెలుతురు వాడండి.",
+    tp2_t: "దగ్గరగా",
+    tp2_d: "ప్రభావిత భాగం మొత్తం ఫ్రేమ్‌లో కనిపించాలి.",
+    tp3_t: "ఫ్లాష్ వద్దు",
+    tp3_d: "ఫ్లాష్, ఫిల్టర్లు రంగును మారుస్తాయి.",
+    tp4_t: "స్థిరమైన చేయి",
+    tp4_d: "ఫోటో మసకబారకుండా కెమెరాను స్థిరంగా పట్టుకోండి.",
+    nut_t: "ఏ పోషకం ఏమి చేస్తుంది?",
+    nu1: "కళ్ళు, చర్మం కోసం • క్యారెట్, పాలకూర, బొప్పాయి",
+    nu2: "చర్మం, గాయాలు మానడానికి • ఉసిరి, నిమ్మ, నారింజ",
+    nu3: "చర్మం, జుట్టు కోసం • బాదం, పొద్దుతిరుగుడు గింజలు",
+    nu4: "జుట్టు, గోళ్ల కోసం • గుడ్లు, గింజలు, పప్పులు",
+    nu5: "జుట్టు, గోళ్ల కోసం • శనగలు, బీట్‌రూట్, ఆకుకూరలు",
+    nu6: "కళ్ళు, చర్మం కోసం • వాల్‌నట్, అవిసె గింజలు, చేపలు",
+    hab_t: "రోజూ 3 మంచి అలవాట్లు",
+    hb1_t: "నీరు",
+    hb1_d: "రోజుకు 2–3 లీటర్లు",
+    hb2_t: "నిద్ర",
+    hb2_d: "7–8 గంటలు",
+    hb3_t: "నడక",
+    hb3_d: "రోజుకు 30 నిమిషాలు",
+    rc_t: "రికార్డులు ఎలా పనిచేస్తాయి?",
+    rc1_t: "పరీక్ష చేయండి",
+    rc1_d: "ప్రతి పరీక్ష తర్వాత నివేదిక ఆటోమేటిక్‌గా ఇక్కడ సేవ్ అవుతుంది (గరిష్టంగా 20).",
+    rc2_t: "ఎప్పుడైనా తెరవండి",
+    rc2_d: "పాత నివేదికను తెరిచి PDF తయారు చేయండి లేదా ప్రింట్ చేయండి.",
+    rc3_t: "డాక్టర్‌కు పంపండి",
+    rc3_d: "WhatsApp లేదా ఏదైనా యాప్‌లో నివేదికను షేర్ చేయండి.",
+    priv_t: "రికార్డులు మీ ఫోన్‌లో సురక్షితం",
+    priv_d: "మీ పాత నివేదికలు మీ ఫోన్‌లో మాత్రమే సేవ్ అవుతాయి. వాటిని ఎప్పుడైనా తెరిచి PDF చేయవచ్చు లేదా షేర్ చేయవచ్చు.",
+    api_desc: "AI ల్యాబ్ విశ్లేషణను ప్రారంభించడానికి మీ Gemini API Key నమోదు చేయండి. ఇది మీ ఫోన్‌లో మాత్రమే సేవ్ అవుతుంది.",
+    crop_title: "✂️ ఫోటోను క్రాప్ చేసి సర్దుబాటు చేయండి",
+    crop_desc: "ఫోటోను వేలితో జరపండి, కింద ఉన్న స్లైడర్‌తో జూమ్ సెట్ చేయండి:",
+    crop_zoom_lbl: "🔍 జూమ్",
   },
   ur: {
     brand_sub:"اسمارٹ ہیلتھ گارڈ", hero_tag:"4-IN-1 AI ڈائیگنوسٹک لیب",
@@ -1696,7 +2569,89 @@ const fullTranslations = {
     empty_rec_t:"ابھی کوئی لیب ریکارڈ محفوظ نہیں ہے", empty_rec_d:"جب آپ کوئی AI معائنہ کریں گے تو اس کی رپورٹ یہاں محفوظ ہو جائے گی۔",
     new_check_t:"نیا لیبارٹری معائنہ شروع کریں", new_check_d:"تصویر اپ لوڈ کریں اور PDF رپورٹ حاصل کریں۔",
     priv_t:"100% آن ڈیوائس پرائیویسی", priv_d:"آپ کی تمام رپورٹس صرف آپ کے فون میں محفوظ رہتی ہیں۔",
-    nav_home:"ہوم", nav_scan:"اسکین", nav_care:"دیکھ بھال", nav_rec:"ریکارڈ"
+    nav_home:"ہوم", nav_scan:"اسکین", nav_care:"دیکھ بھال", nav_rec:"ریکارڈ",
+    /* --- v2 additions --- */
+    splash_tag: "آنکھ، جلد، بال اور ناخن کی اسمارٹ AI جانچ",
+    tr1: "⚡ فوری رپورٹ",
+    tr2: "🌍 20+ زبانیں",
+    tr3: "🔒 ریکارڈ آپ کے فون میں محفوظ",
+    api_b_t: "AI جانچ فعال کریں",
+    api_b_d: "جانچ شروع کرنے سے پہلے ایک بار اپنی Google Gemini API Key شامل کریں۔",
+    api_b_btn: "🔑 Key شامل کریں",
+    api_b_get: "Key کیسے بنائیں؟",
+    tip_lbl: "آج کی صحت کی نصیحت",
+    tip1: "آنکھیں رگڑنے سے انفیکشن اور جلن بڑھ سکتی ہے۔ خارش ہو تو صاف ٹھنڈے پانی سے دھوئیں۔",
+    tip2: "ہر 20 منٹ اسکرین دیکھنے کے بعد 20 سیکنڈ دور کی چیز دیکھیں (20-20-20 اصول)۔",
+    tip3: "روزانہ کافی پانی پئیں۔ اس سے جلد اور آنکھیں دونوں صحت مند رہتی ہیں۔",
+    tip4: "تولیہ، کنگھی اور رومال شیئر نہ کریں۔ اس سے داد اور آنکھوں کے انفیکشن پھیلتے ہیں۔",
+    tip5: "ناخن کا رنگ اچانک بدلے یا کالی لکیر نظر آئے تو ڈاکٹر کو دکھائیں۔",
+    tip6: "ہفتے میں 2-3 بار ہلکے شیمپو سے سر کی جلد صاف کریں۔",
+    tip7: "دھوپ میں نکلتے وقت دھوپ کا چشمہ اور سن اسکرین استعمال کریں۔",
+    how_t: "یہ ایپ کیسے کام کرتی ہے؟",
+    hw1_t: "تصویر لیں",
+    hw1_d: "متاثرہ حصے کی صاف تصویر لیں یا گیلری سے منتخب کریں۔",
+    hw2_t: "AI جانچ",
+    hw2_d: "AI تصویر اور آپ کی علامات کا تجزیہ کرتا ہے۔",
+    hw3_t: "رپورٹ حاصل کریں",
+    hw3_d: "اپنی زبان میں لیب رپورٹ، PDF اور دیکھ بھال کے مشورے حاصل کریں۔",
+    st_a: "جانچ کے شعبے",
+    st_b: "زبانیں",
+    st_c: "لیب رپورٹ",
+    st_d: "دستیاب",
+    rf_t: "⚠️ ان حالات میں فوراً ڈاکٹر کے پاس جائیں",
+    rf1: "اچانک بینائی کم ہونا یا ختم ہو جانا",
+    rf2: "آنکھ میں چوٹ لگنا یا کیمیکل پڑنا",
+    rf3: "شدید درد کے ساتھ بخار",
+    rf4: "تیزی سے پھیلتے سرخ دانے یا سوجن",
+    rf5: "چہرے یا ہونٹوں کی سوجن کے ساتھ سانس لینے میں دشواری",
+    rf_em: "ایمرجنسی میں اپنے مقامی ایمرجنسی نمبر پر کال کریں (بھارت میں 112)۔",
+    faq_t: "اکثر پوچھے جانے والے سوالات",
+    q1: "کیا یہ ایپ ڈاکٹر کی جگہ لے سکتی ہے؟",
+    a1: "نہیں۔ یہ صرف ابتدائی تعلیمی اسکریننگ دیتی ہے۔ درست تشخیص اور علاج کے لیے مستند ڈاکٹر سے ملیں۔",
+    q2: "میری رپورٹس اور تصاویر کہاں محفوظ ہوتی ہیں؟",
+    a2: "رپورٹ کا ریکارڈ صرف آپ کے فون میں محفوظ رہتا ہے (زیادہ سے زیادہ 20)۔ جانچ کے وقت تصویر اور تفصیلات تجزیے کے لیے Google Gemini AI کو بھیجی جاتی ہیں۔",
+    q3: "اچھی تصویر کیسے لیں؟",
+    a3: "دن کی روشنی میں، فلیش کے بغیر، متاثرہ حصے کی قریب سے صاف اور مستحکم تصویر لیں۔",
+    q4: "رپورٹ اپنی زبان میں کیسے حاصل کریں؟",
+    a4: "اوپر دائیں جانب سے اپنی زبان منتخب کریں۔ رپورٹ اسی زبان میں تیار ہوگی۔",
+    ab_d: "آنکھ، جلد، بال اور ناخن کی اسمارٹ AI اسکریننگ",
+    ab_v: "ورژن 2.0 • صرف تعلیمی استعمال کے لیے",
+    tp_t: "درست تصویر کیسے لیں؟",
+    tp1_t: "اچھی روشنی",
+    tp1_d: "دن کی قدرتی روشنی استعمال کریں۔",
+    tp2_t: "قریب سے",
+    tp2_d: "متاثرہ حصہ پورا فریم میں نظر آئے۔",
+    tp3_t: "فلیش بند",
+    tp3_d: "فلیش اور فلٹر رنگ بدل دیتے ہیں۔",
+    tp4_t: "مستحکم ہاتھ",
+    tp4_d: "تصویر دھندلی نہ ہو، کیمرا مستحکم رکھیں۔",
+    nut_t: "کون سا غذائی جز کیا کرتا ہے؟",
+    nu1: "آنکھ اور جلد کے لیے • گاجر، پالک، پپیتا",
+    nu2: "جلد اور زخم بھرنے کے لیے • آملہ، لیموں، سنگترہ",
+    nu3: "جلد اور بالوں کے لیے • بادام، سورج مکھی کے بیج",
+    nu4: "بال اور ناخن کے لیے • انڈے، میوے، دالیں",
+    nu5: "بال اور ناخن کے لیے • چنے، چقندر، ہری سبزیاں",
+    nu6: "آنکھ اور جلد کے لیے • اخروٹ، السی، مچھلی",
+    hab_t: "روزانہ کی 3 اچھی عادتیں",
+    hb1_t: "پانی",
+    hb1_d: "روزانہ 2–3 لیٹر",
+    hb2_t: "نیند",
+    hb2_d: "7–8 گھنٹے",
+    hb3_t: "چہل قدمی",
+    hb3_d: "روزانہ 30 منٹ",
+    rc_t: "ریکارڈ کیسے کام کرتے ہیں؟",
+    rc1_t: "جانچ کریں",
+    rc1_d: "ہر جانچ کے بعد رپورٹ خود بخود یہاں محفوظ ہو جاتی ہے (زیادہ سے زیادہ 20)۔",
+    rc2_t: "کبھی بھی کھولیں",
+    rc2_d: "پرانی رپورٹ کھول کر PDF بنائیں یا پرنٹ کریں۔",
+    rc3_t: "ڈاکٹر کو بھیجیں",
+    rc3_d: "WhatsApp یا کسی بھی ایپ سے رپورٹ شیئر کریں۔",
+    priv_t: "ریکارڈ آپ کے فون میں محفوظ",
+    priv_d: "آپ کی پرانی رپورٹس صرف آپ کے فون میں محفوظ رہتی ہیں۔ آپ انہیں کبھی بھی کھول کر PDF بنا یا شیئر کر سکتے ہیں۔",
+    api_desc: "AI لیب تجزیہ فعال کرنے کے لیے اپنی Gemini API Key درج کریں۔ یہ صرف آپ کے فون میں محفوظ رہے گی۔",
+    crop_title: "✂️ تصویر کراپ اور ایڈجسٹ کریں",
+    crop_desc: "تصویر کو انگلی سے کھسکائیں اور نیچے سلائیڈر سے زوم سیٹ کریں:",
+    crop_zoom_lbl: "🔍 زوم",
   },
   ar: {
     brand_sub:"حارس الصحة الذكي", hero_tag:"مختبر التشخيص الذكي 4 في 1",
@@ -1747,7 +2702,89 @@ const fullTranslations = {
     empty_rec_t:"لا توجد تقارير محفوظة حتى الآن", empty_rec_d:"ستظهر تقارير الفحص المكتملة تلقائياً هنا.",
     new_check_t:"ابدأ فحصاً مخبرياً جديداً", new_check_d:"ارفع صورة الآن واحصل على تقرير PDF.",
     priv_t:"خصوصية 100% على جهازك", priv_d:"تبقى جميع تقاريرك محفوظة بأمان على هاتفك فقط.",
-    nav_home:"الرئيسية", nav_scan:"فحص", nav_care:"العناية", nav_rec:"السجلات"
+    nav_home:"الرئيسية", nav_scan:"فحص", nav_care:"العناية", nav_rec:"السجلات",
+    /* --- v2 additions --- */
+    splash_tag: "فحص ذكي بالذكاء الاصطناعي للعين والجلد والشعر والأظافر",
+    tr1: "⚡ تقرير فوري",
+    tr2: "🌍 أكثر من 20 لغة",
+    tr3: "🔒 السجلات محفوظة على هاتفك",
+    api_b_t: "فعّل الفحص بالذكاء الاصطناعي",
+    api_b_d: "أضف مفتاح Google Gemini API الخاص بك مرة واحدة قبل بدء الفحص.",
+    api_b_btn: "🔑 إضافة المفتاح",
+    api_b_get: "كيف أحصل على مفتاح؟",
+    tip_lbl: "نصيحة اليوم الصحية",
+    tip1: "فرك العينين قد يزيد العدوى والتهيج. إذا شعرت بحكة فاغسلهما بماء نظيف بارد.",
+    tip2: "بعد كل 20 دقيقة أمام الشاشة انظر إلى شيء بعيد لمدة 20 ثانية (قاعدة 20-20-20).",
+    tip3: "اشرب كمية كافية من الماء يوميًا، فهذا مفيد للجلد والعينين معًا.",
+    tip4: "لا تتشارك المناشف والأمشاط والمناديل، فهكذا تنتشر الفطريات الجلدية وعدوى العين.",
+    tip5: "إذا لاحظت تغيرًا مفاجئًا في لون الظفر أو خطًا داكنًا فاعرضه على طبيب.",
+    tip6: "اغسل فروة الرأس بشامبو لطيف مرتين أو ثلاث مرات أسبوعيًا.",
+    tip7: "استخدم النظارات الشمسية وواقي الشمس عند الخروج في الشمس.",
+    how_t: "كيف يعمل هذا التطبيق؟",
+    hw1_t: "التقط صورة",
+    hw1_d: "التقط صورة واضحة للمنطقة المصابة أو اخترها من المعرض.",
+    hw2_t: "فحص الذكاء الاصطناعي",
+    hw2_d: "يحلل الذكاء الاصطناعي الصورة مع الأعراض التي تذكرها.",
+    hw3_t: "احصل على التقرير",
+    hw3_d: "احصل على تقرير مخبري وملف PDF ونصائح عناية بلغتك.",
+    st_a: "أقسام الفحص",
+    st_b: "اللغات",
+    st_c: "تقرير مخبري",
+    st_d: "متاح",
+    rf_t: "⚠️ راجع الطبيب فورًا في هذه الحالات",
+    rf1: "فقدان البصر أو ضعفه فجأة",
+    rf2: "إصابة في العين أو دخول مادة كيميائية",
+    rf3: "ألم شديد مع حمى",
+    rf4: "طفح أحمر أو تورم ينتشر بسرعة",
+    rf5: "تورم الوجه أو الشفتين مع صعوبة في التنفس",
+    rf_em: "في حالات الطوارئ اتصل برقم الطوارئ المحلي (112 في الهند).",
+    faq_t: "الأسئلة الشائعة",
+    q1: "هل يمكن لهذا التطبيق أن يحل محل الطبيب؟",
+    a1: "لا. فهو يقدم فحصًا أوليًا تعليميًا فقط. للتشخيص والعلاج الصحيحين راجع طبيبًا مؤهلًا.",
+    q2: "أين تُحفظ تقاريري وصوري؟",
+    a2: "تُحفظ سجلات التقارير على هاتفك فقط (حتى 20 تقريرًا). أثناء الفحص تُرسل الصورة والتفاصيل إلى Google Gemini AI للتحليل.",
+    q3: "كيف ألتقط صورة جيدة؟",
+    a3: "استخدم ضوء النهار دون فلاش والتقط صورة قريبة وواضحة وثابتة للمنطقة المصابة.",
+    q4: "كيف أحصل على التقرير بلغتي؟",
+    a4: "اختر لغتك من القائمة أعلى اليمين وسيُكتب التقرير بها.",
+    ab_d: "فحص ذكي بالذكاء الاصطناعي للعين والجلد والشعر والأظافر",
+    ab_v: "الإصدار 2.0 • للاستخدام التعليمي فقط",
+    tp_t: "كيف تلتقط الصورة الصحيحة؟",
+    tp1_t: "إضاءة جيدة",
+    tp1_d: "استخدم ضوء النهار الطبيعي.",
+    tp2_t: "من قريب",
+    tp2_d: "اجعل المنطقة المصابة كاملة داخل الإطار.",
+    tp3_t: "بدون فلاش",
+    tp3_d: "الفلاش والفلاتر تغيّر الألوان.",
+    tp4_t: "يد ثابتة",
+    tp4_d: "أمسك الكاميرا بثبات لتجنب الاهتزاز.",
+    nut_t: "ماذا يفعل كل عنصر غذائي؟",
+    nu1: "للعين والجلد • الجزر، السبانخ، البابايا",
+    nu2: "للجلد والتئام الجروح • الأملا (عنب الثعلب الهندي)، الليمون، البرتقال",
+    nu3: "للجلد والشعر • اللوز، بذور عباد الشمس",
+    nu4: "للشعر والأظافر • البيض، المكسرات، البقوليات",
+    nu5: "للشعر والأظافر • الحمص، الشمندر، الخضار الورقية",
+    nu6: "للعين والجلد • الجوز، بذور الكتان، السمك",
+    hab_t: "3 عادات يومية جيدة",
+    hb1_t: "الماء",
+    hb1_d: "2–3 لترات يوميًا",
+    hb2_t: "النوم",
+    hb2_d: "7–8 ساعات",
+    hb3_t: "المشي",
+    hb3_d: "30 دقيقة يوميًا",
+    rc_t: "كيف تعمل السجلات؟",
+    rc1_t: "أجرِ فحصًا",
+    rc1_d: "بعد كل فحص يُحفظ التقرير هنا تلقائيًا (حتى 20).",
+    rc2_t: "افتحه في أي وقت",
+    rc2_d: "افتح تقريرًا قديمًا لإنشاء PDF أو طباعته.",
+    rc3_t: "أرسله إلى الطبيب",
+    rc3_d: "شارك التقرير عبر WhatsApp أو أي تطبيق.",
+    priv_t: "السجلات محفوظة على هاتفك",
+    priv_d: "تُحفظ تقاريرك السابقة على هاتفك فقط. يمكنك فتحها في أي وقت لإنشاء PDF أو مشاركتها.",
+    api_desc: "أدخل مفتاح Gemini API لتفعيل التحليل المخبري بالذكاء الاصطناعي. يُحفظ على هاتفك فقط.",
+    crop_title: "✂️ اقتصاص الصورة وضبطها",
+    crop_desc: "حرّك الصورة بإصبعك واضبط التكبير بالمنزلق أدناه:",
+    crop_zoom_lbl: "🔍 تكبير",
   },
   zh: {
     brand_sub:"智能健康卫士", hero_tag:"4合1 AI 诊断实验室",
@@ -1798,7 +2835,89 @@ const fullTranslations = {
     empty_rec_t:"暂无保存的实验室记录", empty_rec_d:"完成 AI 检查后，您的完整报告将自动保存在此处。",
     new_check_t:"开始新的实验室检查", new_check_d:"立即上传照片，获取可分享和打印的 PDF 报告。",
     priv_t:"100% 本地设备隐私保护", priv_d:"您的所有检查报告仅安全存储在您的手机本地。",
-    nav_home:"首页", nav_scan:"扫描", nav_care:"护理", nav_rec:"记录"
+    nav_home:"首页", nav_scan:"扫描", nav_care:"护理", nav_rec:"记录",
+    /* --- v2 additions --- */
+    splash_tag: "眼睛、皮肤、头发和指甲的智能 AI 检测",
+    tr1: "⚡ 即时报告",
+    tr2: "🌍 20+ 种语言",
+    tr3: "🔒 记录安全保存在您的手机中",
+    api_b_t: "启用 AI 检测",
+    api_b_d: "开始检测前，请先添加一次您的 Google Gemini API Key。",
+    api_b_btn: "🔑 添加 Key",
+    api_b_get: "如何获取 Key？",
+    tip_lbl: "今日健康小贴士",
+    tip1: "揉眼睛可能加重感染和刺激。如果发痒，请用干净的凉水冲洗。",
+    tip2: "每看屏幕 20 分钟，就看 20 秒远处的物体（20-20-20 法则）。",
+    tip3: "每天喝足够的水，这对皮肤和眼睛都有好处。",
+    tip4: "不要共用毛巾、梳子和手帕，癣和眼部感染会这样传播。",
+    tip5: "如果发现指甲颜色突然改变或出现黑线，请去看医生。",
+    tip6: "每周用温和的洗发水清洁头皮 2-3 次。",
+    tip7: "外出晒太阳时请使用太阳镜和防晒霜。",
+    how_t: "这个应用如何工作？",
+    hw1_t: "拍照",
+    hw1_d: "拍摄患处的清晰照片，或从相册中选择。",
+    hw2_t: "AI 检测",
+    hw2_d: "AI 会结合照片和您的症状进行分析。",
+    hw3_t: "获取报告",
+    hw3_d: "用您的语言获得检验报告、PDF 和护理建议。",
+    st_a: "检测科目",
+    st_b: "语言",
+    st_c: "检验报告",
+    st_d: "随时可用",
+    rf_t: "⚠️ 出现以下情况请立即就医",
+    rf1: "视力突然下降或丧失",
+    rf2: "眼睛受伤或溅入化学物质",
+    rf3: "剧烈疼痛并伴有发烧",
+    rf4: "迅速扩散的红疹或肿胀",
+    rf5: "面部或嘴唇肿胀并呼吸困难",
+    rf_em: "紧急情况下请拨打当地急救电话（印度为 112）。",
+    faq_t: "常见问题",
+    q1: "这个应用能代替医生吗？",
+    a1: "不能。它只提供初步的教育性筛查。准确的诊断和治疗请咨询有资质的医生。",
+    q2: "我的报告和照片保存在哪里？",
+    a2: "报告记录仅保存在您的手机中（最多 20 份）。检测时，照片和详细信息会发送给 Google Gemini AI 进行分析。",
+    q3: "如何拍出好照片？",
+    a3: "在日光下不开闪光灯，近距离拍摄患处，保证清晰稳定。",
+    q4: "如何获得本国语言的报告？",
+    a4: "从右上角选择您的语言，报告就会用该语言生成。",
+    ab_d: "眼睛、皮肤、头发和指甲的智能 AI 筛查",
+    ab_v: "版本 2.0 • 仅供教育用途",
+    tp_t: "如何拍出合适的照片？",
+    tp1_t: "光线充足",
+    tp1_d: "使用自然日光。",
+    tp2_t: "靠近拍摄",
+    tp2_d: "让整个患处都在画面内。",
+    tp3_t: "关闭闪光灯",
+    tp3_d: "闪光灯和滤镜会改变颜色。",
+    tp4_t: "手要稳",
+    tp4_d: "保持相机稳定，避免模糊。",
+    nut_t: "各种营养素有什么作用？",
+    nu1: "护眼护肤 • 胡萝卜、菠菜、木瓜",
+    nu2: "护肤和促进伤口愈合 • 余甘子、柠檬、橙子",
+    nu3: "护肤护发 • 杏仁、葵花籽",
+    nu4: "护发护甲 • 鸡蛋、坚果、豆类",
+    nu5: "护发护甲 • 鹰嘴豆、甜菜根、绿叶蔬菜",
+    nu6: "护眼护肤 • 核桃、亚麻籽、鱼",
+    hab_t: "每天 3 个好习惯",
+    hb1_t: "喝水",
+    hb1_d: "每天 2–3 升",
+    hb2_t: "睡眠",
+    hb2_d: "7–8 小时",
+    hb3_t: "散步",
+    hb3_d: "每天 30 分钟",
+    rc_t: "记录如何工作？",
+    rc1_t: "进行检测",
+    rc1_d: "每次检测后，报告会自动保存在这里（最多 20 份）。",
+    rc2_t: "随时打开",
+    rc2_d: "打开旧报告即可生成 PDF 或打印。",
+    rc3_t: "发给医生",
+    rc3_d: "通过 WhatsApp 或任何应用分享报告。",
+    priv_t: "记录保存在您的手机中",
+    priv_d: "您过去的报告只保存在手机里。您可以随时打开它们生成 PDF 或分享。",
+    api_desc: "输入您的 Gemini API Key 以启用 AI 检验分析。它只会保存在您的手机中。",
+    crop_title: "✂️ 裁剪并调整照片",
+    crop_desc: "用手指拖动照片，并用下方滑块设置缩放：",
+    crop_zoom_lbl: "🔍 缩放",
   },
   ja: {
     brand_sub:"スマート健康ガード", hero_tag:"4-IN-1 AI 診断ラボ",
@@ -1849,7 +2968,89 @@ const fullTranslations = {
     empty_rec_t:"保存されたレポートはありません", empty_rec_d:"検査を完了するとここに履歴が表示されます。",
     new_check_t:"新しい検査を開始", new_check_d:"写真をアップしてPDFレポートを作成。",
     priv_t:"端末内プライバシー保護", priv_d:"データは外部サーバーではなくお使いの端末に保存されます。",
-    nav_home:"ホーム", nav_scan:"スキャン", nav_care:"ケア", nav_rec:"記録"
+    nav_home:"ホーム", nav_scan:"スキャン", nav_care:"ケア", nav_rec:"記録",
+    /* --- v2 additions --- */
+    splash_tag: "目・肌・髪・爪のスマートAIチェック",
+    tr1: "⚡ すぐにレポート",
+    tr2: "🌍 20以上の言語",
+    tr3: "🔒 記録はスマホ内に安全に保存",
+    api_b_t: "AIチェックを有効にする",
+    api_b_d: "チェックを始める前に、Google Gemini APIキーを一度追加してください。",
+    api_b_btn: "🔑 キーを追加",
+    api_b_get: "キーの取得方法は？",
+    tip_lbl: "今日の健康ヒント",
+    tip1: "目をこすると感染や刺激が悪化することがあります。かゆいときはきれいな冷水で洗いましょう。",
+    tip2: "画面を20分見たら、20秒間遠くを見ましょう（20-20-20ルール）。",
+    tip3: "毎日十分に水を飲みましょう。肌にも目にも良い習慣です。",
+    tip4: "タオル・くし・ハンカチは共有しないでください。白癬や目の感染症が広がります。",
+    tip5: "爪の色が急に変わったり黒い線が出たりしたら、医師に相談しましょう。",
+    tip6: "週に2〜3回、低刺激のシャンプーで頭皮を洗いましょう。",
+    tip7: "日差しの中に出るときは、サングラスと日焼け止めを使いましょう。",
+    how_t: "このアプリの仕組み",
+    hw1_t: "写真を撮る",
+    hw1_d: "患部をはっきり撮影するか、ギャラリーから選びます。",
+    hw2_t: "AIチェック",
+    hw2_d: "AIが写真と症状を合わせて分析します。",
+    hw3_t: "レポートを受け取る",
+    hw3_d: "あなたの言語で検査レポート、PDF、ケアのヒントが届きます。",
+    st_a: "チェック部門",
+    st_b: "言語",
+    st_c: "検査レポート",
+    st_d: "利用可能",
+    rf_t: "⚠️ 次の場合はすぐに医師の診察を",
+    rf1: "突然の視力低下または失明",
+    rf2: "目のけがや薬品が入った",
+    rf3: "強い痛みと発熱",
+    rf4: "急速に広がる赤い発疹や腫れ",
+    rf5: "顔や唇の腫れと呼吸困難",
+    rf_em: "緊急時はお住まいの地域の緊急番号に電話してください（インドでは112）。",
+    faq_t: "よくある質問",
+    q1: "このアプリは医師の代わりになりますか？",
+    a1: "いいえ。教育目的の初期スクリーニングを提供するだけです。正確な診断と治療は資格のある医師にご相談ください。",
+    q2: "レポートと写真はどこに保存されますか？",
+    a2: "レポートの記録はスマホ内にのみ保存されます（最大20件）。チェック時には、写真と入力内容が分析のためにGoogle Gemini AIへ送信されます。",
+    q3: "きれいな写真の撮り方は？",
+    a3: "日中の自然光で、フラッシュなしで、患部を近くからはっきり、ぶれないように撮影してください。",
+    q4: "レポートを自分の言語で受け取るには？",
+    a4: "右上のメニューから言語を選ぶと、その言語でレポートが作成されます。",
+    ab_d: "目・肌・髪・爪のスマートAIスクリーニング",
+    ab_v: "バージョン2.0 • 教育目的のみ",
+    tp_t: "正しい写真の撮り方",
+    tp1_t: "明るい光",
+    tp1_d: "自然な日光を使いましょう。",
+    tp2_t: "近くから",
+    tp2_d: "患部全体がフレームに入るようにします。",
+    tp3_t: "フラッシュなし",
+    tp3_d: "フラッシュやフィルターは色を変えてしまいます。",
+    tp4_t: "手ぶれ防止",
+    tp4_d: "ぶれないようカメラを安定させましょう。",
+    nut_t: "栄養素ごとの働き",
+    nu1: "目と肌に • にんじん、ほうれん草、パパイヤ",
+    nu2: "肌と傷の治りに • アムラ、レモン、オレンジ",
+    nu3: "肌と髪に • アーモンド、ひまわりの種",
+    nu4: "髪と爪に • 卵、ナッツ、豆類",
+    nu5: "髪と爪に • ひよこ豆、ビーツ、葉野菜",
+    nu6: "目と肌に • くるみ、亜麻仁、魚",
+    hab_t: "毎日の3つの良い習慣",
+    hb1_t: "水分",
+    hb1_d: "1日2〜3リットル",
+    hb2_t: "睡眠",
+    hb2_d: "7〜8時間",
+    hb3_t: "ウォーキング",
+    hb3_d: "1日30分",
+    rc_t: "記録の仕組み",
+    rc1_t: "チェックする",
+    rc1_d: "チェックのたびにレポートが自動でここに保存されます（最大20件）。",
+    rc2_t: "いつでも開く",
+    rc2_d: "過去のレポートを開いてPDF作成や印刷ができます。",
+    rc3_t: "医師に送る",
+    rc3_d: "WhatsAppなど好きなアプリでレポートを共有できます。",
+    priv_t: "記録はスマホ内に安全に保存",
+    priv_d: "過去のレポートはスマホ内にのみ保存されます。いつでも開いてPDF作成や共有ができます。",
+    api_desc: "AI検査分析を有効にするには、Gemini APIキーを入力してください。キーはスマホ内にのみ保存されます。",
+    crop_title: "✂️ 写真をトリミング・調整",
+    crop_desc: "指で写真を動かし、下のスライダーでズームを調整してください：",
+    crop_zoom_lbl: "🔍 ズーム",
   },
   fr: {
     brand_sub:"GARDE SANTÉ INTELLIGENT", hero_tag:"LABORATOIRE IA 4-EN-1",
@@ -1900,7 +3101,89 @@ const fullTranslations = {
     empty_rec_t:"Aucun dossier enregistré", empty_rec_d:"Vos rapports d'analyse IA apparaîtront automatiquement ici.",
     new_check_t:"Démarrer un Nouvel Examen", new_check_d:"Téléchargez une photo pour obtenir un rapport PDF.",
     priv_t:"Confidentialité 100% Locale", priv_d:"Tous vos rapports restent stockés uniquement sur votre téléphone.",
-    nav_home:"Accueil", nav_scan:"Scanner", nav_care:"Soins", nav_rec:"Dossiers"
+    nav_home:"Accueil", nav_scan:"Scanner", nav_care:"Soins", nav_rec:"Dossiers",
+    /* --- v2 additions --- */
+    splash_tag: "Dépistage intelligent par IA des yeux, de la peau, des cheveux et des ongles",
+    tr1: "⚡ Rapport instantané",
+    tr2: "🌍 Plus de 20 langues",
+    tr3: "🔒 Dossiers conservés sur votre téléphone",
+    api_b_t: "Activer l'analyse par IA",
+    api_b_d: "Ajoutez une fois votre clé API Google Gemini avant de lancer une analyse.",
+    api_b_btn: "🔑 Ajouter la clé",
+    api_b_get: "Comment obtenir une clé ?",
+    tip_lbl: "Conseil santé du jour",
+    tip1: "Se frotter les yeux peut aggraver l'infection et l'irritation. En cas de démangeaisons, rincez à l'eau propre et fraîche.",
+    tip2: "Toutes les 20 minutes devant l'écran, regardez au loin pendant 20 secondes (règle 20-20-20).",
+    tip3: "Buvez suffisamment d'eau chaque jour. C'est bon pour la peau comme pour les yeux.",
+    tip4: "Ne partagez ni serviettes, ni peignes, ni mouchoirs. La teigne et les infections oculaires se transmettent ainsi.",
+    tip5: "Si la couleur d'un ongle change brusquement ou si une ligne foncée apparaît, consultez un médecin.",
+    tip6: "Lavez le cuir chevelu avec un shampooing doux 2 à 3 fois par semaine.",
+    tip7: "Portez des lunettes de soleil et de la crème solaire au soleil.",
+    how_t: "Comment fonctionne cette appli ?",
+    hw1_t: "Prenez une photo",
+    hw1_d: "Prenez une photo nette de la zone touchée ou choisissez-en une dans la galerie.",
+    hw2_t: "Analyse par IA",
+    hw2_d: "L'IA analyse la photo ainsi que vos symptômes.",
+    hw3_t: "Recevez votre rapport",
+    hw3_d: "Obtenez un rapport de laboratoire, un PDF et des conseils de soins dans votre langue.",
+    st_a: "Sections d'analyse",
+    st_b: "Langues",
+    st_c: "Rapport de labo",
+    st_d: "Disponible",
+    rf_t: "⚠️ Consultez un médecin immédiatement en cas de",
+    rf1: "Perte ou baisse brutale de la vision",
+    rf2: "Blessure à l'œil ou projection de produit chimique",
+    rf3: "Douleur intense avec fièvre",
+    rf4: "Éruption rouge ou gonflement qui s'étend rapidement",
+    rf5: "Gonflement du visage ou des lèvres avec difficulté à respirer",
+    rf_em: "En cas d'urgence, appelez votre numéro d'urgence local (112 en Inde).",
+    faq_t: "Questions fréquentes",
+    q1: "Cette appli peut-elle remplacer un médecin ?",
+    a1: "Non. Elle ne propose qu'un dépistage éducatif préliminaire. Pour un diagnostic et un traitement fiables, consultez un médecin qualifié.",
+    q2: "Où sont enregistrés mes rapports et mes photos ?",
+    a2: "Les dossiers de rapports sont conservés uniquement sur votre téléphone (20 maximum). Pendant une analyse, la photo et les informations sont envoyées à Google Gemini AI pour analyse.",
+    q3: "Comment prendre une bonne photo ?",
+    a3: "Utilisez la lumière du jour, sans flash, et prenez une photo proche, nette et stable de la zone touchée.",
+    q4: "Comment obtenir le rapport dans ma langue ?",
+    a4: "Choisissez votre langue dans le menu en haut à droite. Le rapport sera rédigé dans cette langue.",
+    ab_d: "Dépistage intelligent par IA des yeux, de la peau, des cheveux et des ongles",
+    ab_v: "Version 2.0 • À usage éducatif uniquement",
+    tp_t: "Comment prendre la bonne photo",
+    tp1_t: "Bonne lumière",
+    tp1_d: "Utilisez la lumière naturelle du jour.",
+    tp2_t: "De près",
+    tp2_d: "Gardez toute la zone touchée dans le cadre.",
+    tp3_t: "Sans flash",
+    tp3_d: "Le flash et les filtres modifient les couleurs.",
+    tp4_t: "Main stable",
+    tp4_d: "Tenez l'appareil immobile pour éviter le flou.",
+    nut_t: "Rôle de chaque nutriment",
+    nu1: "Yeux et peau • carotte, épinards, papaye",
+    nu2: "Peau et cicatrisation • amla, citron, orange",
+    nu3: "Peau et cheveux • amandes, graines de tournesol",
+    nu4: "Cheveux et ongles • œufs, noix, légumineuses",
+    nu5: "Cheveux et ongles • pois chiches, betterave, légumes verts",
+    nu6: "Yeux et peau • noix, graines de lin, poisson",
+    hab_t: "3 bonnes habitudes quotidiennes",
+    hb1_t: "Eau",
+    hb1_d: "2 à 3 litres par jour",
+    hb2_t: "Sommeil",
+    hb2_d: "7 à 8 heures",
+    hb3_t: "Marche",
+    hb3_d: "30 min par jour",
+    rc_t: "Comment fonctionnent les dossiers",
+    rc1_t: "Faites une analyse",
+    rc1_d: "Après chaque analyse, le rapport est enregistré ici automatiquement (20 maximum).",
+    rc2_t: "Ouvrez à tout moment",
+    rc2_d: "Ouvrez un ancien rapport pour créer un PDF ou l'imprimer.",
+    rc3_t: "Envoyez au médecin",
+    rc3_d: "Partagez le rapport par WhatsApp ou n'importe quelle appli.",
+    priv_t: "Dossiers conservés sur votre téléphone",
+    priv_d: "Vos anciens rapports sont enregistrés uniquement sur votre téléphone. Vous pouvez les ouvrir à tout moment pour créer un PDF ou les partager.",
+    api_desc: "Saisissez votre clé API Gemini pour activer l'analyse de laboratoire par IA. Elle reste uniquement sur votre téléphone.",
+    crop_title: "✂️ Recadrer et ajuster la photo",
+    crop_desc: "Faites glisser la photo avec le doigt et réglez le zoom avec le curseur :",
+    crop_zoom_lbl: "🔍 Zoom",
   },
   ru: {
     brand_sub:"УМНЫЙ ЗАЩИТНИК ЗДОРОВЬЯ", hero_tag:"ИИ-ЛАБОРАТОРИЯ 4-В-1",
@@ -1951,7 +3234,89 @@ const fullTranslations = {
     empty_rec_t:"Сохраненных отчетов пока нет", empty_rec_d:"Ваши завершенные ИИ-отчеты автоматически появятся здесь.",
     new_check_t:"Начать новую проверку", new_check_d:"Загрузите фото и получите PDF-отчет.",
     priv_t:"100% конфиденциальность", priv_d:"Все ваши отчеты хранятся только на вашем телефоне.",
-    nav_home:"Главная", nav_scan:"Скан", nav_care:"Уход", nav_rec:"Архив"
+    nav_home:"Главная", nav_scan:"Скан", nav_care:"Уход", nav_rec:"Архив",
+    /* --- v2 additions --- */
+    splash_tag: "Умная ИИ-проверка глаз, кожи, волос и ногтей",
+    tr1: "⚡ Мгновенный отчёт",
+    tr2: "🌍 Более 20 языков",
+    tr3: "🔒 Записи хранятся на вашем телефоне",
+    api_b_t: "Включите ИИ-проверку",
+    api_b_d: "Перед началом проверки один раз добавьте свой ключ Google Gemini API.",
+    api_b_btn: "🔑 Добавить ключ",
+    api_b_get: "Как получить ключ?",
+    tip_lbl: "Совет дня о здоровье",
+    tip1: "Если тереть глаза, инфекция и раздражение могут усилиться. При зуде промойте их чистой прохладной водой.",
+    tip2: "После каждых 20 минут перед экраном смотрите вдаль 20 секунд (правило 20-20-20).",
+    tip3: "Пейте достаточно воды каждый день. Это полезно и для кожи, и для глаз.",
+    tip4: "Не делитесь полотенцами, расчёсками и платками. Так распространяются грибок и инфекции глаз.",
+    tip5: "Если цвет ногтя внезапно изменился или появилась тёмная полоса, покажитесь врачу.",
+    tip6: "Мойте кожу головы мягким шампунем 2–3 раза в неделю.",
+    tip7: "На солнце носите солнцезащитные очки и используйте солнцезащитный крем.",
+    how_t: "Как работает это приложение?",
+    hw1_t: "Сделайте фото",
+    hw1_d: "Сделайте чёткое фото пораженного участка или выберите его из галереи.",
+    hw2_t: "ИИ-анализ",
+    hw2_d: "ИИ анализирует фото вместе с вашими симптомами.",
+    hw3_t: "Получите отчёт",
+    hw3_d: "Получите лабораторный отчёт, PDF и советы по уходу на своём языке.",
+    st_a: "Разделы проверки",
+    st_b: "Языки",
+    st_c: "Лабораторный отчёт",
+    st_d: "Доступно",
+    rf_t: "⚠️ Немедленно обратитесь к врачу, если есть",
+    rf1: "Внезапная потеря или ухудшение зрения",
+    rf2: "Травма глаза или попадание химиката",
+    rf3: "Сильная боль с температурой",
+    rf4: "Быстро распространяющаяся красная сыпь или отёк",
+    rf5: "Отёк лица или губ с затруднённым дыханием",
+    rf_em: "В экстренной ситуации позвоните по местному номеру экстренных служб (112 в Индии).",
+    faq_t: "Частые вопросы",
+    q1: "Может ли это приложение заменить врача?",
+    a1: "Нет. Оно даёт только предварительную образовательную проверку. Для точного диагноза и лечения обратитесь к квалифицированному врачу.",
+    q2: "Где сохраняются мои отчёты и фото?",
+    a2: "Записи отчётов хранятся только на вашем телефоне (до 20). Во время проверки фото и данные отправляются в Google Gemini AI для анализа.",
+    q3: "Как сделать хорошее фото?",
+    a3: "Снимайте при дневном свете, без вспышки, крупным планом — чётко и без дрожания.",
+    q4: "Как получить отчёт на своём языке?",
+    a4: "Выберите язык в меню вверху справа. Отчёт будет составлен на этом языке.",
+    ab_d: "Умная ИИ-проверка глаз, кожи, волос и ногтей",
+    ab_v: "Версия 2.0 • Только для образовательных целей",
+    tp_t: "Как сделать правильное фото",
+    tp1_t: "Хороший свет",
+    tp1_d: "Используйте естественный дневной свет.",
+    tp2_t: "Крупным планом",
+    tp2_d: "Весь пораженный участок должен быть в кадре.",
+    tp3_t: "Без вспышки",
+    tp3_d: "Вспышка и фильтры искажают цвета.",
+    tp4_t: "Твёрдая рука",
+    tp4_d: "Держите камеру неподвижно, чтобы не было размытия.",
+    nut_t: "Что делает каждое питательное вещество",
+    nu1: "Глаза и кожа • морковь, шпинат, папайя",
+    nu2: "Кожа и заживление • амла, лимон, апельсин",
+    nu3: "Кожа и волосы • миндаль, семена подсолнечника",
+    nu4: "Волосы и ногти • яйца, орехи, бобовые",
+    nu5: "Волосы и ногти • нут, свёкла, листовые овощи",
+    nu6: "Глаза и кожа • грецкие орехи, лён, рыба",
+    hab_t: "3 полезные привычки на каждый день",
+    hb1_t: "Вода",
+    hb1_d: "2–3 литра в день",
+    hb2_t: "Сон",
+    hb2_d: "7–8 часов",
+    hb3_t: "Ходьба",
+    hb3_d: "30 минут в день",
+    rc_t: "Как работают записи",
+    rc1_t: "Проведите проверку",
+    rc1_d: "После каждой проверки отчёт автоматически сохраняется здесь (до 20).",
+    rc2_t: "Открывайте в любой момент",
+    rc2_d: "Откройте старый отчёт, чтобы создать PDF или распечатать.",
+    rc3_t: "Отправьте врачу",
+    rc3_d: "Поделитесь отчётом через WhatsApp или любое приложение.",
+    priv_t: "Записи хранятся на вашем телефоне",
+    priv_d: "Ваши прошлые отчёты сохраняются только на телефоне. Вы можете в любой момент открыть их, чтобы создать PDF или поделиться.",
+    api_desc: "Введите ключ Gemini API, чтобы включить ИИ-анализ. Он хранится только на вашем телефоне.",
+    crop_title: "✂️ Обрезка и настройка фото",
+    crop_desc: "Перемещайте фото пальцем и настройте масштаб ползунком ниже:",
+    crop_zoom_lbl: "🔍 Масштаб",
   },
   de: {
     brand_sub:"SMARTER GESUNDHEITSSCHUTZ", hero_tag:"4-IN-1 KI-DIAGNOSELABOR",
@@ -2002,7 +3367,89 @@ const fullTranslations = {
     empty_rec_t:"Noch keine Berichte gespeichert", empty_rec_d:"Abgeschlossene KI-Berichte erscheinen hier automatisch.",
     new_check_t:"Neue Laborprüfung starten", new_check_d:"Foto hochladen und PDF-Bericht erhalten.",
     priv_t:"100% Datenschutz lokal", priv_d:"Alle Berichte bleiben sicher auf Ihrem Gerät.",
-    nav_home:"Start", nav_scan:"Scan", nav_care:"Pflege", nav_rec:"Archiv"
+    nav_home:"Start", nav_scan:"Scan", nav_care:"Pflege", nav_rec:"Archiv",
+    /* --- v2 additions --- */
+    splash_tag: "Intelligenter KI-Check für Augen, Haut, Haare und Nägel",
+    tr1: "⚡ Sofortiger Bericht",
+    tr2: "🌍 Über 20 Sprachen",
+    tr3: "🔒 Aufzeichnungen bleiben auf Ihrem Handy",
+    api_b_t: "KI-Scan aktivieren",
+    api_b_d: "Fügen Sie vor dem ersten Scan einmalig Ihren Google-Gemini-API-Schlüssel hinzu.",
+    api_b_btn: "🔑 Schlüssel hinzufügen",
+    api_b_get: "Wie bekomme ich einen Schlüssel?",
+    tip_lbl: "Gesundheitstipp des Tages",
+    tip1: "Augenreiben kann Infektionen und Reizungen verschlimmern. Bei Juckreiz mit sauberem, kaltem Wasser spülen.",
+    tip2: "Schauen Sie nach 20 Minuten Bildschirmzeit 20 Sekunden in die Ferne (20-20-20-Regel).",
+    tip3: "Trinken Sie täglich genug Wasser. Das tut Haut und Augen gut.",
+    tip4: "Teilen Sie keine Handtücher, Kämme oder Taschentücher. So verbreiten sich Pilz- und Augeninfektionen.",
+    tip5: "Verändert sich die Nagelfarbe plötzlich oder erscheint ein dunkler Streifen, gehen Sie zum Arzt.",
+    tip6: "Waschen Sie die Kopfhaut 2–3 Mal pro Woche mit mildem Shampoo.",
+    tip7: "Tragen Sie in der Sonne Sonnenbrille und Sonnencreme.",
+    how_t: "Wie funktioniert diese App?",
+    hw1_t: "Foto aufnehmen",
+    hw1_d: "Machen Sie ein scharfes Foto der betroffenen Stelle oder wählen Sie eines aus der Galerie.",
+    hw2_t: "KI-Analyse",
+    hw2_d: "Die KI analysiert das Foto zusammen mit Ihren Symptomen.",
+    hw3_t: "Bericht erhalten",
+    hw3_d: "Erhalten Sie Laborbericht, PDF und Pflegetipps in Ihrer Sprache.",
+    st_a: "Scan-Bereiche",
+    st_b: "Sprachen",
+    st_c: "Laborbericht",
+    st_d: "Verfügbar",
+    rf_t: "⚠️ Sofort zum Arzt bei",
+    rf1: "Plötzlichem Sehverlust oder Sehverschlechterung",
+    rf2: "Augenverletzung oder Chemikalienspritzer",
+    rf3: "Starken Schmerzen mit Fieber",
+    rf4: "Sich schnell ausbreitendem roten Ausschlag oder Schwellung",
+    rf5: "Schwellung von Gesicht oder Lippen mit Atemnot",
+    rf_em: "Rufen Sie im Notfall die örtliche Notrufnummer an (112 in Indien).",
+    faq_t: "Häufige Fragen",
+    q1: "Kann diese App einen Arzt ersetzen?",
+    a1: "Nein. Sie bietet nur ein vorläufiges Bildungs-Screening. Für Diagnose und Behandlung wenden Sie sich an einen qualifizierten Arzt.",
+    q2: "Wo werden meine Berichte und Fotos gespeichert?",
+    a2: "Berichte werden nur auf Ihrem Handy gespeichert (maximal 20). Beim Scan werden Foto und Angaben zur Analyse an Google Gemini AI gesendet.",
+    q3: "Wie mache ich ein gutes Foto?",
+    a3: "Bei Tageslicht, ohne Blitz, aus der Nähe, scharf und ruhig fotografieren.",
+    q4: "Wie erhalte ich den Bericht in meiner Sprache?",
+    a4: "Wählen Sie oben rechts Ihre Sprache. Der Bericht wird in dieser Sprache erstellt.",
+    ab_d: "Intelligentes KI-Screening für Augen, Haut, Haare und Nägel",
+    ab_v: "Version 2.0 • Nur für Bildungszwecke",
+    tp_t: "So gelingt das richtige Foto",
+    tp1_t: "Gutes Licht",
+    tp1_d: "Natürliches Tageslicht verwenden.",
+    tp2_t: "Aus der Nähe",
+    tp2_d: "Die ganze betroffene Stelle im Bild halten.",
+    tp3_t: "Ohne Blitz",
+    tp3_d: "Blitz und Filter verändern die Farben.",
+    tp4_t: "Ruhige Hand",
+    tp4_d: "Kamera ruhig halten, um Unschärfe zu vermeiden.",
+    nut_t: "Was jeder Nährstoff bewirkt",
+    nu1: "Augen & Haut • Karotte, Spinat, Papaya",
+    nu2: "Haut & Wundheilung • Amla, Zitrone, Orange",
+    nu3: "Haut & Haare • Mandeln, Sonnenblumenkerne",
+    nu4: "Haare & Nägel • Eier, Nüsse, Hülsenfrüchte",
+    nu5: "Haare & Nägel • Kichererbsen, Rote Bete, Blattgemüse",
+    nu6: "Augen & Haut • Walnüsse, Leinsamen, Fisch",
+    hab_t: "3 gute Gewohnheiten für jeden Tag",
+    hb1_t: "Wasser",
+    hb1_d: "2–3 Liter täglich",
+    hb2_t: "Schlaf",
+    hb2_d: "7–8 Stunden",
+    hb3_t: "Gehen",
+    hb3_d: "30 Min. täglich",
+    rc_t: "So funktionieren die Aufzeichnungen",
+    rc1_t: "Scan durchführen",
+    rc1_d: "Nach jedem Scan wird der Bericht automatisch hier gespeichert (maximal 20).",
+    rc2_t: "Jederzeit öffnen",
+    rc2_d: "Öffnen Sie einen alten Bericht, um ein PDF zu erstellen oder zu drucken.",
+    rc3_t: "An den Arzt senden",
+    rc3_d: "Teilen Sie den Bericht per WhatsApp oder jeder anderen App.",
+    priv_t: "Aufzeichnungen bleiben auf Ihrem Handy",
+    priv_d: "Ihre früheren Berichte werden nur auf Ihrem Handy gespeichert. Sie können sie jederzeit öffnen, als PDF speichern oder teilen.",
+    api_desc: "Geben Sie Ihren Gemini-API-Schlüssel ein, um die KI-Laboranalyse zu aktivieren. Er wird nur auf Ihrem Handy gespeichert.",
+    crop_title: "✂️ Foto zuschneiden und anpassen",
+    crop_desc: "Verschieben Sie das Foto mit dem Finger und stellen Sie unten den Zoom ein:",
+    crop_zoom_lbl: "🔍 Zoom",
   },
   tr: {
     brand_sub:"AKILLI SAĞLIK KORUYUCU", hero_tag:"4-İ-1 YAPAY ZEKA LABORATUVARI",
@@ -2053,7 +3500,89 @@ const fullTranslations = {
     empty_rec_t:"Henüz kayıtlı rapor yok", empty_rec_d:"Tamamlanan AI raporları burada görünür.",
     new_check_t:"Yeni Laboratuvar Taraması", new_check_d:"Fotoğraf yükleyin ve PDF rapor alın.",
     priv_t:"%100 Cihaz İçi Gizlilik", priv_d:"Tüm raporlar yalnızca telefonunuzda saklanır.",
-    nav_home:"Ana Sayfa", nav_scan:"Tara", nav_care:"Bakım", nav_rec:"Kayıtlar"
+    nav_home:"Ana Sayfa", nav_scan:"Tara", nav_care:"Bakım", nav_rec:"Kayıtlar",
+    /* --- v2 additions --- */
+    splash_tag: "Gözler, cilt, saç ve tırnaklar için akıllı yapay zekâ taraması",
+    tr1: "⚡ Anında rapor",
+    tr2: "🌍 20+ dil",
+    tr3: "🔒 Kayıtlar telefonunuzda güvende",
+    api_b_t: "Yapay zekâ taramasını etkinleştirin",
+    api_b_d: "Taramaya başlamadan önce Google Gemini API anahtarınızı bir kez ekleyin.",
+    api_b_btn: "🔑 Anahtar ekle",
+    api_b_get: "Anahtar nasıl alınır?",
+    tip_lbl: "Bugünün sağlık ipucu",
+    tip1: "Gözleri ovuşturmak enfeksiyonu ve tahrişi artırabilir. Kaşıntı varsa temiz soğuk suyla yıkayın.",
+    tip2: "Ekrana 20 dakika baktıktan sonra 20 saniye uzaktaki bir şeye bakın (20-20-20 kuralı).",
+    tip3: "Her gün yeterince su için. Hem cilt hem gözler için faydalıdır.",
+    tip4: "Havlu, tarak ve mendili paylaşmayın. Mantar ve göz enfeksiyonları böyle bulaşır.",
+    tip5: "Tırnak renginde ani değişiklik veya koyu çizgi fark ederseniz doktora gösterin.",
+    tip6: "Saç derisini haftada 2-3 kez hafif bir şampuanla yıkayın.",
+    tip7: "Güneşe çıkarken güneş gözlüğü ve güneş kremi kullanın.",
+    how_t: "Bu uygulama nasıl çalışır?",
+    hw1_t: "Fotoğraf çekin",
+    hw1_d: "Etkilenen bölgenin net bir fotoğrafını çekin veya galeriden seçin.",
+    hw2_t: "Yapay zekâ analizi",
+    hw2_d: "Yapay zekâ, fotoğrafı belirtilerinizle birlikte analiz eder.",
+    hw3_t: "Raporunuzu alın",
+    hw3_d: "Kendi dilinizde laboratuvar raporu, PDF ve bakım önerileri alın.",
+    st_a: "Tarama bölümleri",
+    st_b: "Diller",
+    st_c: "Laboratuvar raporu",
+    st_d: "Kullanılabilir",
+    rf_t: "⚠️ Şu durumlarda hemen doktora gidin",
+    rf1: "Ani görme kaybı veya azalması",
+    rf2: "Göz yaralanması veya kimyasal madde sıçraması",
+    rf3: "Ateşle birlikte şiddetli ağrı",
+    rf4: "Hızla yayılan kırmızı döküntü veya şişlik",
+    rf5: "Yüz veya dudakta şişlik ve nefes darlığı",
+    rf_em: "Acil durumda yerel acil durum numaranızı arayın (Hindistan'da 112).",
+    faq_t: "Sık sorulan sorular",
+    q1: "Bu uygulama doktorun yerini tutabilir mi?",
+    a1: "Hayır. Yalnızca ön eğitim amaçlı tarama sunar. Doğru tanı ve tedavi için yetkili bir doktora başvurun.",
+    q2: "Raporlarım ve fotoğraflarım nerede saklanıyor?",
+    a2: "Rapor kayıtları yalnızca telefonunuzda saklanır (en fazla 20). Tarama sırasında fotoğraf ve bilgiler analiz için Google Gemini AI'ya gönderilir.",
+    q3: "İyi bir fotoğraf nasıl çekilir?",
+    a3: "Gün ışığında, flaşsız, etkilenen bölgeyi yakından net ve sabit şekilde çekin.",
+    q4: "Raporu kendi dilimde nasıl alırım?",
+    a4: "Sağ üstteki menüden dilinizi seçin. Rapor o dilde hazırlanır.",
+    ab_d: "Gözler, cilt, saç ve tırnaklar için akıllı yapay zekâ taraması",
+    ab_v: "Sürüm 2.0 • Yalnızca eğitim amaçlıdır",
+    tp_t: "Doğru fotoğraf nasıl çekilir",
+    tp1_t: "İyi ışık",
+    tp1_d: "Doğal gün ışığını kullanın.",
+    tp2_t: "Yakından",
+    tp2_d: "Etkilenen bölgenin tamamı kadrajda olsun.",
+    tp3_t: "Flaş kapalı",
+    tp3_d: "Flaş ve filtreler renkleri değiştirir.",
+    tp4_t: "Sabit el",
+    tp4_d: "Bulanıklığı önlemek için kamerayı sabit tutun.",
+    nut_t: "Her besin öğesi ne işe yarar?",
+    nu1: "Göz ve cilt için • havuç, ıspanak, papaya",
+    nu2: "Cilt ve yara iyileşmesi için • amla, limon, portakal",
+    nu3: "Cilt ve saç için • badem, ay çekirdeği",
+    nu4: "Saç ve tırnak için • yumurta, kuruyemiş, baklagiller",
+    nu5: "Saç ve tırnak için • nohut, pancar, yeşil yapraklı sebzeler",
+    nu6: "Göz ve cilt için • ceviz, keten tohumu, balık",
+    hab_t: "Her gün 3 iyi alışkanlık",
+    hb1_t: "Su",
+    hb1_d: "Günde 2–3 litre",
+    hb2_t: "Uyku",
+    hb2_d: "7–8 saat",
+    hb3_t: "Yürüyüş",
+    hb3_d: "Günde 30 dk",
+    rc_t: "Kayıtlar nasıl çalışır?",
+    rc1_t: "Tarama yapın",
+    rc1_d: "Her taramadan sonra rapor otomatik olarak buraya kaydedilir (en fazla 20).",
+    rc2_t: "İstediğiniz zaman açın",
+    rc2_d: "Eski bir raporu açıp PDF oluşturun veya yazdırın.",
+    rc3_t: "Doktora gönderin",
+    rc3_d: "Raporu WhatsApp veya herhangi bir uygulamayla paylaşın.",
+    priv_t: "Kayıtlar telefonunuzda güvende",
+    priv_d: "Geçmiş raporlarınız yalnızca telefonunuzda saklanır. İstediğiniz zaman açıp PDF oluşturabilir veya paylaşabilirsiniz.",
+    api_desc: "Yapay zekâ laboratuvar analizini etkinleştirmek için Gemini API anahtarınızı girin. Yalnızca telefonunuzda saklanır.",
+    crop_title: "✂️ Fotoğrafı kırp ve ayarla",
+    crop_desc: "Fotoğrafı parmağınızla kaydırın ve alttaki kaydırıcıyla yakınlaştırmayı ayarlayın:",
+    crop_zoom_lbl: "🔍 Yakınlaştırma",
   },
   sw: {
     brand_sub:"MLINZI WA AFYA WA AI", hero_tag:"MAABARA YA AI 4-KWA-1",
@@ -2104,7 +3633,89 @@ const fullTranslations = {
     empty_rec_t:"Hakuna ripoti zilizohifadhiwa bado", empty_rec_d:"Ripoti zilizokamilika zitaonekana hapa.",
     new_check_t:"Anza Uchunguzi Mpya", new_check_d:"Pakia picha na upate ripoti ya PDF.",
     priv_t:"Faragha 100% Kwenye Simu", priv_d:"Ripoti zako zote zinahifadhiwa kwenye simu yako pekee.",
-    nav_home:"Nyumbani", nav_scan:"Changanua", nav_care:"Utunzaji", nav_rec:"Rekodi"
+    nav_home:"Nyumbani", nav_scan:"Changanua", nav_care:"Utunzaji", nav_rec:"Rekodi",
+    /* --- v2 additions --- */
+    splash_tag: "Uchunguzi mahiri wa AI kwa macho, ngozi, nywele na kucha",
+    tr1: "⚡ Ripoti ya papo hapo",
+    tr2: "🌍 Lugha 20+",
+    tr3: "🔒 Rekodi zinahifadhiwa kwenye simu yako",
+    api_b_t: "Washa uchunguzi wa AI",
+    api_b_d: "Ongeza Google Gemini API Key yako mara moja kabla ya kuanza uchunguzi.",
+    api_b_btn: "🔑 Ongeza Key",
+    api_b_get: "Jinsi ya kupata Key?",
+    tip_lbl: "Ushauri wa afya wa leo",
+    tip1: "Kusugua macho kunaweza kuongeza maambukizi na muwasho. Ukiwashwa, yaoshe kwa maji safi baridi.",
+    tip2: "Baada ya kila dakika 20 za kutazama skrini, tazama kitu cha mbali kwa sekunde 20 (kanuni ya 20-20-20).",
+    tip3: "Kunywa maji ya kutosha kila siku. Ni mazuri kwa ngozi na macho.",
+    tip4: "Usishiriki taulo, kitana wala leso. Upele wa fangasi na maambukizi ya macho huenea hivyo.",
+    tip5: "Ukiona rangi ya ukucha ikibadilika ghafla au mstari mweusi, mwone daktari.",
+    tip6: "Osha ngozi ya kichwa kwa shampoo laini mara 2-3 kwa wiki.",
+    tip7: "Tumia miwani ya jua na kinga ya jua unapotoka kwenye jua.",
+    how_t: "Programu hii inafanyaje kazi?",
+    hw1_t: "Piga picha",
+    hw1_d: "Piga picha wazi ya sehemu iliyoathirika au chagua kutoka kwenye ghala.",
+    hw2_t: "Uchambuzi wa AI",
+    hw2_d: "AI huchambua picha pamoja na dalili zako.",
+    hw3_t: "Pata ripoti",
+    hw3_d: "Pata ripoti ya maabara, PDF na vidokezo vya utunzaji kwa lugha yako.",
+    st_a: "Sehemu za uchunguzi",
+    st_b: "Lugha",
+    st_c: "Ripoti ya maabara",
+    st_d: "Inapatikana",
+    rf_t: "⚠️ Mwone daktari mara moja ukiwa na",
+    rf1: "Kupoteza au kupungua kwa uwezo wa kuona ghafla",
+    rf2: "Jeraha la jicho au kemikali kuingia",
+    rf3: "Maumivu makali yenye homa",
+    rf4: "Vipele vyekundu au uvimbe unaoenea haraka",
+    rf5: "Uvimbe wa uso au midomo na shida ya kupumua",
+    rf_em: "Katika dharura, piga simu kwa namba ya dharura ya eneo lako (112 nchini India).",
+    faq_t: "Maswali yanayoulizwa mara kwa mara",
+    q1: "Je, programu hii inaweza kuchukua nafasi ya daktari?",
+    a1: "Hapana. Inatoa uchunguzi wa awali wa kielimu tu. Kwa utambuzi na matibabu sahihi, mwone daktari aliyehitimu.",
+    q2: "Ripoti na picha zangu zinahifadhiwa wapi?",
+    a2: "Rekodi za ripoti zinahifadhiwa kwenye simu yako pekee (hadi 20). Wakati wa uchunguzi, picha na maelezo hutumwa kwa Google Gemini AI kwa uchambuzi.",
+    q3: "Nitapigaje picha nzuri?",
+    a3: "Tumia mwanga wa mchana, bila flash, piga picha ya karibu iliyo wazi na tulivu ya sehemu iliyoathirika.",
+    q4: "Nitapataje ripoti kwa lugha yangu?",
+    a4: "Chagua lugha yako kwenye menyu ya juu kulia. Ripoti itaandikwa kwa lugha hiyo.",
+    ab_d: "Uchunguzi mahiri wa AI kwa macho, ngozi, nywele na kucha",
+    ab_v: "Toleo 2.0 • Kwa matumizi ya kielimu pekee",
+    tp_t: "Jinsi ya kupiga picha sahihi",
+    tp1_t: "Mwanga mzuri",
+    tp1_d: "Tumia mwanga wa asili wa mchana.",
+    tp2_t: "Karibu",
+    tp2_d: "Hakikisha sehemu yote iliyoathirika iko kwenye fremu.",
+    tp3_t: "Bila flash",
+    tp3_d: "Flash na vichujio hubadilisha rangi.",
+    tp4_t: "Mkono tulivu",
+    tp4_d: "Shikilia kamera kwa utulivu ili picha isiwe na ukungu.",
+    nut_t: "Kila virutubisho hufanya nini",
+    nu1: "Macho na ngozi • karoti, mchicha, papai",
+    nu2: "Ngozi na kupona kwa vidonda • amla, limau, chungwa",
+    nu3: "Ngozi na nywele • lozi, mbegu za alizeti",
+    nu4: "Nywele na kucha • mayai, karanga, kunde",
+    nu5: "Nywele na kucha • dengu, bitiruti, mboga za majani",
+    nu6: "Macho na ngozi • jozi, mbegu za kitani, samaki",
+    hab_t: "Tabia 3 nzuri za kila siku",
+    hb1_t: "Maji",
+    hb1_d: "Lita 2–3 kwa siku",
+    hb2_t: "Usingizi",
+    hb2_d: "Saa 7–8",
+    hb3_t: "Kutembea",
+    hb3_d: "Dakika 30 kwa siku",
+    rc_t: "Rekodi zinafanyaje kazi",
+    rc1_t: "Fanya uchunguzi",
+    rc1_d: "Baada ya kila uchunguzi, ripoti huhifadhiwa hapa kiotomatiki (hadi 20).",
+    rc2_t: "Fungua wakati wowote",
+    rc2_d: "Fungua ripoti ya zamani kutengeneza PDF au kuichapisha.",
+    rc3_t: "Mtumie daktari",
+    rc3_d: "Shiriki ripoti kupitia WhatsApp au programu yoyote.",
+    priv_t: "Rekodi zinahifadhiwa kwenye simu yako",
+    priv_d: "Ripoti zako za zamani huhifadhiwa kwenye simu yako pekee. Unaweza kuzifungua wakati wowote kutengeneza PDF au kuzishiriki.",
+    api_desc: "Weka Gemini API Key yako ili kuwasha uchambuzi wa maabara wa AI. Inahifadhiwa kwenye simu yako pekee.",
+    crop_title: "✂️ Kata na rekebisha picha",
+    crop_desc: "Buruta picha kwa kidole na weka ukuzaji kwa kitelezi hapa chini:",
+    crop_zoom_lbl: "🔍 Kuza",
   },
   es: {
     brand_sub:"GUARDIÁN DE SALUD IA", hero_tag:"LABORATORIO IA 4-EN-1",
@@ -2155,7 +3766,89 @@ const fullTranslations = {
     empty_rec_t:"Aún no hay informes guardados", empty_rec_d:"Tus informes completados aparecerán aquí.",
     new_check_t:"Iniciar Nuevo Examen", new_check_d:"Sube una foto y obtén un informe PDF.",
     priv_t:"Privacidad 100% Local", priv_d:"Todos tus informes se guardan solo en tu teléfono.",
-    nav_home:"Inicio", nav_scan:"Escanear", nav_care:"Cuidado", nav_rec:"Registros"
+    nav_home:"Inicio", nav_scan:"Escanear", nav_care:"Cuidado", nav_rec:"Registros",
+    /* --- v2 additions --- */
+    splash_tag: "Revisión inteligente con IA de ojos, piel, cabello y uñas",
+    tr1: "⚡ Informe instantáneo",
+    tr2: "🌍 Más de 20 idiomas",
+    tr3: "🔒 Registros guardados en tu teléfono",
+    api_b_t: "Activa el análisis con IA",
+    api_b_d: "Añade una vez tu clave API de Google Gemini antes de empezar un análisis.",
+    api_b_btn: "🔑 Añadir clave",
+    api_b_get: "¿Cómo obtener una clave?",
+    tip_lbl: "Consejo de salud de hoy",
+    tip1: "Frotarse los ojos puede aumentar la infección y la irritación. Si pican, lávalos con agua limpia y fría.",
+    tip2: "Cada 20 minutos frente a la pantalla, mira algo lejano durante 20 segundos (regla 20-20-20).",
+    tip3: "Bebe suficiente agua cada día. Es bueno tanto para la piel como para los ojos.",
+    tip4: "No compartas toallas, peines ni pañuelos. Así se propagan la tiña y las infecciones oculares.",
+    tip5: "Si notas un cambio brusco de color o una línea oscura en una uña, consulta a un médico.",
+    tip6: "Lava el cuero cabelludo con un champú suave 2-3 veces por semana.",
+    tip7: "Usa gafas de sol y protector solar cuando salgas al sol.",
+    how_t: "¿Cómo funciona esta app?",
+    hw1_t: "Toma una foto",
+    hw1_d: "Toma una foto nítida de la zona afectada o elígela de la galería.",
+    hw2_t: "Análisis con IA",
+    hw2_d: "La IA analiza la foto junto con tus síntomas.",
+    hw3_t: "Recibe tu informe",
+    hw3_d: "Obtén un informe de laboratorio, PDF y consejos de cuidado en tu idioma.",
+    st_a: "Secciones de análisis",
+    st_b: "Idiomas",
+    st_c: "Informe de laboratorio",
+    st_d: "Disponible",
+    rf_t: "⚠️ Acude al médico de inmediato si tienes",
+    rf1: "Pérdida o disminución repentina de la visión",
+    rf2: "Lesión ocular o salpicadura de un producto químico",
+    rf3: "Dolor intenso con fiebre",
+    rf4: "Sarpullido rojo o hinchazón que se extiende rápido",
+    rf5: "Hinchazón de cara o labios con dificultad para respirar",
+    rf_em: "En una emergencia, llama a tu número de emergencias local (112 en la India).",
+    faq_t: "Preguntas frecuentes",
+    q1: "¿Puede esta app reemplazar a un médico?",
+    a1: "No. Solo ofrece un cribado educativo preliminar. Para un diagnóstico y tratamiento correctos, consulta a un médico cualificado.",
+    q2: "¿Dónde se guardan mis informes y fotos?",
+    a2: "Los registros de informes se guardan solo en tu teléfono (hasta 20). Durante un análisis, la foto y los datos se envían a Google Gemini AI para su análisis.",
+    q3: "¿Cómo tomo una buena foto?",
+    a3: "Usa luz natural, sin flash, y toma una foto cercana, nítida y estable de la zona afectada.",
+    q4: "¿Cómo obtengo el informe en mi idioma?",
+    a4: "Elige tu idioma en el menú superior derecho. El informe se redactará en ese idioma.",
+    ab_d: "Cribado inteligente con IA de ojos, piel, cabello y uñas",
+    ab_v: "Versión 2.0 • Solo para uso educativo",
+    tp_t: "Cómo tomar la foto correcta",
+    tp1_t: "Buena luz",
+    tp1_d: "Usa luz natural del día.",
+    tp2_t: "De cerca",
+    tp2_d: "Que toda la zona afectada quede en el encuadre.",
+    tp3_t: "Sin flash",
+    tp3_d: "El flash y los filtros cambian los colores.",
+    tp4_t: "Pulso firme",
+    tp4_d: "Mantén la cámara quieta para evitar el desenfoque.",
+    nut_t: "Qué hace cada nutriente",
+    nu1: "Ojos y piel • zanahoria, espinaca, papaya",
+    nu2: "Piel y cicatrización • grosella india, limón, naranja",
+    nu3: "Piel y cabello • almendras, semillas de girasol",
+    nu4: "Cabello y uñas • huevos, frutos secos, legumbres",
+    nu5: "Cabello y uñas • garbanzos, remolacha, verduras de hoja",
+    nu6: "Ojos y piel • nueces, linaza, pescado",
+    hab_t: "3 buenos hábitos diarios",
+    hb1_t: "Agua",
+    hb1_d: "2–3 litros al día",
+    hb2_t: "Sueño",
+    hb2_d: "7–8 horas",
+    hb3_t: "Caminar",
+    hb3_d: "30 min al día",
+    rc_t: "Cómo funcionan los registros",
+    rc1_t: "Haz un análisis",
+    rc1_d: "Tras cada análisis, el informe se guarda aquí automáticamente (hasta 20).",
+    rc2_t: "Ábrelo cuando quieras",
+    rc2_d: "Abre un informe antiguo para crear un PDF o imprimirlo.",
+    rc3_t: "Envíalo al médico",
+    rc3_d: "Comparte el informe por WhatsApp o cualquier app.",
+    priv_t: "Registros guardados en tu teléfono",
+    priv_d: "Tus informes anteriores se guardan solo en tu teléfono. Puedes abrirlos en cualquier momento para crear un PDF o compartirlos.",
+    api_desc: "Introduce tu clave API de Gemini para activar el análisis de laboratorio con IA. Se guarda solo en tu teléfono.",
+    crop_title: "✂️ Recortar y ajustar la foto",
+    crop_desc: "Arrastra la foto con el dedo y ajusta el zoom con el control deslizante:",
+    crop_zoom_lbl: "🔍 Zoom",
   },
   pt: {
     brand_sub:"GUARDIÃO DE SAÚDE IA", hero_tag:"LABORATÓRIO IA 4-EM-1",
@@ -2206,7 +3899,89 @@ const fullTranslations = {
     empty_rec_t:"Nenhum relatório salvo ainda", empty_rec_d:"Seus relatórios concluídos aparecerão aqui.",
     new_check_t:"Iniciar Novo Exame", new_check_d:"Envie uma foto e obtenha um relatório em PDF.",
     priv_t:"Privacidade 100% Local", priv_d:"Todos os relatórios ficam salvos apenas no seu aparelho.",
-    nav_home:"Início", nav_scan:"Escanear", nav_care:"Cuidados", nav_rec:"Registros"
+    nav_home:"Início", nav_scan:"Escanear", nav_care:"Cuidados", nav_rec:"Registros",
+    /* --- v2 additions --- */
+    splash_tag: "Triagem inteligente com IA para olhos, pele, cabelo e unhas",
+    tr1: "⚡ Relatório instantâneo",
+    tr2: "🌍 Mais de 20 idiomas",
+    tr3: "🔒 Registros guardados no seu celular",
+    api_b_t: "Ative a análise com IA",
+    api_b_d: "Adicione uma vez sua chave de API do Google Gemini antes de iniciar uma análise.",
+    api_b_btn: "🔑 Adicionar chave",
+    api_b_get: "Como obter uma chave?",
+    tip_lbl: "Dica de saúde de hoje",
+    tip1: "Esfregar os olhos pode piorar a infecção e a irritação. Se coçar, lave com água limpa e fria.",
+    tip2: "A cada 20 minutos de tela, olhe para algo distante por 20 segundos (regra 20-20-20).",
+    tip3: "Beba bastante água todos os dias. Faz bem à pele e aos olhos.",
+    tip4: "Não compartilhe toalhas, pentes nem lenços. Assim se espalham micoses e infecções oculares.",
+    tip5: "Se notar mudança repentina de cor ou uma linha escura na unha, procure um médico.",
+    tip6: "Lave o couro cabeludo com xampu suave 2 a 3 vezes por semana.",
+    tip7: "Use óculos escuros e protetor solar ao sair no sol.",
+    how_t: "Como este app funciona?",
+    hw1_t: "Tire uma foto",
+    hw1_d: "Tire uma foto nítida da área afetada ou escolha uma da galeria.",
+    hw2_t: "Análise com IA",
+    hw2_d: "A IA analisa a foto junto com os seus sintomas.",
+    hw3_t: "Receba seu relatório",
+    hw3_d: "Receba um relatório de laboratório, PDF e dicas de cuidados no seu idioma.",
+    st_a: "Seções de análise",
+    st_b: "Idiomas",
+    st_c: "Relatório de laboratório",
+    st_d: "Disponível",
+    rf_t: "⚠️ Procure um médico imediatamente se tiver",
+    rf1: "Perda ou diminuição repentina da visão",
+    rf2: "Lesão no olho ou respingo de produto químico",
+    rf3: "Dor intensa com febre",
+    rf4: "Erupção vermelha ou inchaço que se espalha rápido",
+    rf5: "Inchaço no rosto ou nos lábios com dificuldade para respirar",
+    rf_em: "Em emergências, ligue para o número de emergência local (112 na Índia).",
+    faq_t: "Perguntas frequentes",
+    q1: "Este app pode substituir um médico?",
+    a1: "Não. Ele oferece apenas uma triagem educativa preliminar. Para diagnóstico e tratamento corretos, consulte um médico qualificado.",
+    q2: "Onde meus relatórios e fotos são salvos?",
+    a2: "Os registros dos relatórios ficam apenas no seu celular (até 20). Durante a análise, a foto e os detalhes são enviados ao Google Gemini AI para análise.",
+    q3: "Como tirar uma boa foto?",
+    a3: "Use luz natural, sem flash, e tire uma foto próxima, nítida e estável da área afetada.",
+    q4: "Como receber o relatório no meu idioma?",
+    a4: "Escolha seu idioma no menu superior direito. O relatório será escrito nesse idioma.",
+    ab_d: "Triagem inteligente com IA para olhos, pele, cabelo e unhas",
+    ab_v: "Versão 2.0 • Somente para uso educacional",
+    tp_t: "Como tirar a foto certa",
+    tp1_t: "Boa luz",
+    tp1_d: "Use a luz natural do dia.",
+    tp2_t: "De perto",
+    tp2_d: "Mantenha toda a área afetada no enquadramento.",
+    tp3_t: "Sem flash",
+    tp3_d: "O flash e os filtros alteram as cores.",
+    tp4_t: "Mão firme",
+    tp4_d: "Segure a câmera parada para evitar desfoque.",
+    nut_t: "O que cada nutriente faz",
+    nu1: "Olhos e pele • cenoura, espinafre, mamão",
+    nu2: "Pele e cicatrização • amla, limão, laranja",
+    nu3: "Pele e cabelo • amêndoas, sementes de girassol",
+    nu4: "Cabelo e unhas • ovos, oleaginosas, leguminosas",
+    nu5: "Cabelo e unhas • grão-de-bico, beterraba, verduras folhosas",
+    nu6: "Olhos e pele • nozes, linhaça, peixe",
+    hab_t: "3 bons hábitos diários",
+    hb1_t: "Água",
+    hb1_d: "2 a 3 litros por dia",
+    hb2_t: "Sono",
+    hb2_d: "7 a 8 horas",
+    hb3_t: "Caminhada",
+    hb3_d: "30 min por dia",
+    rc_t: "Como os registros funcionam",
+    rc1_t: "Faça uma análise",
+    rc1_d: "Após cada análise, o relatório é salvo aqui automaticamente (até 20).",
+    rc2_t: "Abra quando quiser",
+    rc2_d: "Abra um relatório antigo para gerar um PDF ou imprimir.",
+    rc3_t: "Envie ao médico",
+    rc3_d: "Compartilhe o relatório pelo WhatsApp ou qualquer app.",
+    priv_t: "Registros guardados no seu celular",
+    priv_d: "Seus relatórios anteriores ficam salvos apenas no seu celular. Você pode abri-los a qualquer momento para gerar um PDF ou compartilhar.",
+    api_desc: "Insira sua chave de API do Gemini para ativar a análise laboratorial com IA. Ela fica salva apenas no seu celular.",
+    crop_title: "✂️ Cortar e ajustar a foto",
+    crop_desc: "Arraste a foto com o dedo e ajuste o zoom no controle deslizante abaixo:",
+    crop_zoom_lbl: "🔍 Zoom",
   },
   id: {
     brand_sub:"PENJAGA KESEHATAN PINTAR", hero_tag:"LABORATORIUM AI 4-DALAM-1",
@@ -2257,7 +4032,89 @@ const fullTranslations = {
     empty_rec_t:"Belum ada laporan tersimpan", empty_rec_d:"Laporan pemeriksaan AI akan muncul di sini.",
     new_check_t:"Mulai Pemeriksaan Baru", new_check_d:"Unggah foto dan dapatkan laporan PDF.",
     priv_t:"Privasi 100% di Perangkat", priv_d:"Semua laporan tersimpan aman hanya di ponsel Anda.",
-    nav_home:"Beranda", nav_scan:"Pindai", nav_care:"Perawatan", nav_rec:"Catatan"
+    nav_home:"Beranda", nav_scan:"Pindai", nav_care:"Perawatan", nav_rec:"Catatan",
+    /* --- v2 additions --- */
+    splash_tag: "Pemeriksaan AI pintar untuk mata, kulit, rambut, dan kuku",
+    tr1: "⚡ Laporan instan",
+    tr2: "🌍 20+ bahasa",
+    tr3: "🔒 Catatan tersimpan di ponsel Anda",
+    api_b_t: "Aktifkan pemindaian AI",
+    api_b_d: "Tambahkan Google Gemini API Key Anda sekali sebelum memulai pemindaian.",
+    api_b_btn: "🔑 Tambah Key",
+    api_b_get: "Cara mendapatkan Key?",
+    tip_lbl: "Tips sehat hari ini",
+    tip1: "Mengucek mata dapat memperparah infeksi dan iritasi. Jika gatal, bilas dengan air bersih yang dingin.",
+    tip2: "Setiap 20 menit menatap layar, lihat benda yang jauh selama 20 detik (aturan 20-20-20).",
+    tip3: "Minumlah air yang cukup setiap hari. Baik untuk kulit maupun mata.",
+    tip4: "Jangan berbagi handuk, sisir, atau saputangan. Kurap dan infeksi mata menular lewat cara ini.",
+    tip5: "Jika warna kuku tiba-tiba berubah atau muncul garis gelap, periksakan ke dokter.",
+    tip6: "Cuci kulit kepala dengan sampo lembut 2-3 kali seminggu.",
+    tip7: "Gunakan kacamata hitam dan tabir surya saat berada di bawah terik matahari.",
+    how_t: "Bagaimana aplikasi ini bekerja?",
+    hw1_t: "Ambil foto",
+    hw1_d: "Ambil foto yang jelas dari area yang terdampak atau pilih dari galeri.",
+    hw2_t: "Analisis AI",
+    hw2_d: "AI menganalisis foto beserta gejala yang Anda sebutkan.",
+    hw3_t: "Dapatkan laporan",
+    hw3_d: "Terima laporan lab, PDF, dan tips perawatan dalam bahasa Anda.",
+    st_a: "Bagian pemindaian",
+    st_b: "Bahasa",
+    st_c: "Laporan lab",
+    st_d: "Tersedia",
+    rf_t: "⚠️ Segera ke dokter jika mengalami",
+    rf1: "Penglihatan tiba-tiba menurun atau hilang",
+    rf2: "Cedera mata atau terkena bahan kimia",
+    rf3: "Nyeri hebat disertai demam",
+    rf4: "Ruam merah atau bengkak yang menyebar cepat",
+    rf5: "Bengkak pada wajah atau bibir disertai sesak napas",
+    rf_em: "Dalam keadaan darurat, hubungi nomor darurat setempat (112 di India).",
+    faq_t: "Pertanyaan umum",
+    q1: "Apakah aplikasi ini bisa menggantikan dokter?",
+    a1: "Tidak. Aplikasi ini hanya memberikan skrining edukatif awal. Untuk diagnosis dan pengobatan yang tepat, temui dokter yang berkualifikasi.",
+    q2: "Di mana laporan dan foto saya disimpan?",
+    a2: "Catatan laporan hanya tersimpan di ponsel Anda (maksimal 20). Saat pemindaian, foto dan detail dikirim ke Google Gemini AI untuk dianalisis.",
+    q3: "Bagaimana cara mengambil foto yang baik?",
+    a3: "Gunakan cahaya siang, tanpa blitz, dan ambil foto jarak dekat yang jelas dan stabil.",
+    q4: "Bagaimana mendapatkan laporan dalam bahasa saya?",
+    a4: "Pilih bahasa Anda dari menu kanan atas. Laporan akan dibuat dalam bahasa tersebut.",
+    ab_d: "Skrining AI pintar untuk mata, kulit, rambut, dan kuku",
+    ab_v: "Versi 2.0 • Hanya untuk tujuan edukasi",
+    tp_t: "Cara mengambil foto yang tepat",
+    tp1_t: "Cahaya bagus",
+    tp1_d: "Gunakan cahaya alami siang hari.",
+    tp2_t: "Jarak dekat",
+    tp2_d: "Pastikan seluruh area terdampak masuk dalam bingkai.",
+    tp3_t: "Tanpa blitz",
+    tp3_d: "Blitz dan filter mengubah warna.",
+    tp4_t: "Tangan stabil",
+    tp4_d: "Tahan kamera agar tidak buram.",
+    nut_t: "Fungsi tiap nutrisi",
+    nu1: "Mata & kulit • wortel, bayam, pepaya",
+    nu2: "Kulit & penyembuhan luka • amla, lemon, jeruk",
+    nu3: "Kulit & rambut • almond, biji bunga matahari",
+    nu4: "Rambut & kuku • telur, kacang-kacangan, polong-polongan",
+    nu5: "Rambut & kuku • buncis, bit, sayuran hijau",
+    nu6: "Mata & kulit • kenari, biji rami, ikan",
+    hab_t: "3 kebiasaan baik setiap hari",
+    hb1_t: "Air",
+    hb1_d: "2–3 liter sehari",
+    hb2_t: "Tidur",
+    hb2_d: "7–8 jam",
+    hb3_t: "Jalan kaki",
+    hb3_d: "30 menit sehari",
+    rc_t: "Cara kerja catatan",
+    rc1_t: "Lakukan pemindaian",
+    rc1_d: "Setelah setiap pemindaian, laporan otomatis tersimpan di sini (maksimal 20).",
+    rc2_t: "Buka kapan saja",
+    rc2_d: "Buka laporan lama untuk membuat PDF atau mencetaknya.",
+    rc3_t: "Kirim ke dokter",
+    rc3_d: "Bagikan laporan lewat WhatsApp atau aplikasi apa pun.",
+    priv_t: "Catatan tersimpan di ponsel Anda",
+    priv_d: "Laporan lama Anda hanya tersimpan di ponsel. Anda bisa membukanya kapan saja untuk membuat PDF atau membagikannya.",
+    api_desc: "Masukkan Gemini API Key Anda untuk mengaktifkan analisis lab AI. Key hanya disimpan di ponsel Anda.",
+    crop_title: "✂️ Potong dan atur foto",
+    crop_desc: "Geser foto dengan jari dan atur zoom dengan penggeser di bawah:",
+    crop_zoom_lbl: "🔍 Zoom",
   }
 };
 
@@ -2431,6 +4288,23 @@ function changeLanguage(lang) {
 
   renderDeptChips();
   renderHistory();
+  renderTip();
+}
+
+function renderTip() {
+  const fb = fullTranslations['en'];
+  const d = fullTranslations[currentLang] || fb;
+  const n = (Math.floor(Date.now() / 86400000) % 7) + 1;
+  const txt = d['tip' + n] || fb['tip' + n] || '';
+  document.querySelectorAll('.js-tip').forEach(el => el.textContent = txt);
+}
+
+function updateApiBanner() {
+  const b = document.getElementById('apiBanner');
+  if (!b) return;
+  let has = false;
+  try { has = !!localStorage.getItem('ocuderma_gemini_key'); } catch (e) {}
+  b.style.display = has ? 'none' : 'flex';
 }
 
 function renderDeptChips() {
@@ -2600,6 +4474,7 @@ function saveApiKey() {
     localStorage.setItem('ocuderma_gemini_key', k);
     closeApiModal();
     alert('API Key Saved!');
+    updateApiBanner();
   }
 }
 
@@ -2857,6 +4732,7 @@ window.addEventListener('popstate', () => {
 });
 
 /* Apply persisted language immediately on startup */
+updateApiBanner();
 changeLanguage(currentLang);
 </script>
 </body>
